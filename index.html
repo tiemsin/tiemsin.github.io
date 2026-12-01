@@ -559,7 +559,7 @@ const GAMES = [
     desc: "The classic snake game with a shiny metallic twist. Eat, grow, and don't hit yourself!",
     controls: "Arrow keys / WASD · Swipe on mobile · Space to pause",
     type: "embed",
-    url: "snake.html?v=2",
+    url: "snake.html",
     added: "2026-12-01",
     plays: 1200,
     featured: true
@@ -767,7 +767,8 @@ const GAMES = [
     modalTitle.textContent = g.title;
     modalFrame.innerHTML = "";
     var f = document.createElement("iframe");
-    f.src = g.url;
+    // Always fetch a fresh copy of the game (avoids old saved versions)
+    f.src = g.url + (g.url.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
     f.title = g.title;
     f.setAttribute("allow", "fullscreen; gamepad; autoplay");
     // Give the game keyboard focus as soon as it loads, so arrow keys work right away
