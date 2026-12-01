@@ -37,28 +37,45 @@
   function showMute(){ sndBtn.textContent=muted?"🔇":"🔊"; }
   function audio(){
     if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
-    if(AC&&AC.state==="suspended"){ try{AC.resume();}catch(e){} }
     return AC;
   }
+  // Browsers keep audio locked until the player does something on the page.
+  // Unlock it on the very first click, tap or key press.
+  function unlock(){
+    var a=audio(); if(!a) return;
+    try{
+      if(a.state!=="running" && a.resume) a.resume();
+      var b=a.createBuffer(1,1,22050), src=a.createBufferSource();
+      src.buffer=b; src.connect(a.destination); src.start(0);
+    }catch(e){}
+  }
+  ["pointerdown","keydown","touchstart"].forEach(function(ev){
+    window.addEventListener(ev,unlock,{passive:true});
+  });
   function beep(freq,dur,type,vol,delay,slideTo){
     if(muted) return;
     var a=audio(); if(!a) return;
-    var t=a.currentTime+(delay||0), o=a.createOscillator(), g=a.createGain();
-    o.type=type||"square";
-    o.frequency.setValueAtTime(freq,t);
-    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
-    g.gain.setValueAtTime(vol||0.07,t);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    o.connect(g); g.connect(a.destination);
-    o.start(t); o.stop(t+dur+0.02);
+    function play(){
+      var t=a.currentTime+(delay||0), o=a.createOscillator(), g=a.createGain();
+      o.type=type||"square";
+      o.frequency.setValueAtTime(freq,t);
+      if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+      g.gain.setValueAtTime(vol||0.18,t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(g); g.connect(a.destination);
+      o.start(t); o.stop(t+dur+0.02);
+    }
+    if(a.state==="running"){ play(); }
+    else if(a.resume){ a.resume().then(play).catch(function(){}); }
+    else { play(); }
   }
-  function sfxStart(){ beep(440,.09,"square",.06,0); beep(660,.09,"square",.06,.09); beep(880,.14,"square",.06,.18); }
-  function sfxEat(){ beep(660,.07,"square",.06,0); beep(990,.1,"square",.06,.06); }
-  function sfxOver(){ beep(320,.55,"sawtooth",.08,0,70); }
+  function sfxStart(){ beep(440,.1,"square",.16,0); beep(660,.1,"square",.16,.1); beep(880,.16,"square",.16,.2); }
+  function sfxEat(){ beep(660,.08,"square",.2,0); beep(990,.12,"square",.2,.07); }
+  function sfxOver(){ beep(320,.6,"sawtooth",.22,0,70); }
   function toggleMute(){
     muted=!muted; showMute();
     try{ localStorage.setItem("snake-muted",muted?"1":"0"); }catch(e){}
-    if(!muted) beep(660,.08,"square",.06,0);
+    if(!muted) beep(660,.12,"square",.2,0);
   }
   sndBtn.addEventListener("click",function(e){ e.stopPropagation(); toggleMute(); });
   showMute();
