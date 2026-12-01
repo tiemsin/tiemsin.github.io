@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teams-In — Play. Learn. Level up.</title>
+  <meta name="description" content="Teams-In: free arcade and educational games you can play instantly in your browser. No downloads, no sign-up.">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!--
+    ===== GOOGLE ADSENSE =====
+    You do NOT need to edit anything here.
+    Put your AdSense publisher ID in:  js/ads-config.js
+    The site loads the AdSense script automatically once the ID is filled in.
+  -->
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="Teams-In home">
+      <span class="logo-mark">🎮</span>
+      <span class="logo-text">TEAMS<span>-IN</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <label class="search">
+      <span class="sr-only">Search games</span>
+      <input id="search" type="search" placeholder="Search games…" autocomplete="off">
+    </label>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ INTRO ============ -->
+  <section class="wrap intro">
+    <h1>Teams-In</h1>
+    <p class="tagline">Play. Learn. Level up.</p>
+    <p class="intro-sub">Free arcade and educational games that run right in your browser.</p>
+  </section>
+
+  <!-- ============ AD SLOT 1: TOP BANNER (728x90 desktop / 320x100 mobile) ============ -->
+  <div class="wrap">
+    <aside class="ad-slot ad-banner" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-inner" id="ad-top" data-ad="top">
+        <!-- Ads load automatically when you set your ID in js/ads-config.js -->
+        <div class="ad-placeholder">Ad space · 728 × 90</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============ HERO / FEATURED ============ -->
+  <section class="hero wrap" id="featured" aria-live="polite"></section>
+
+  <!-- ============ GAMES + RIGHT-SIDE AD COLUMN ============ -->
+  <section class="wrap layout" id="games">
+    <div class="layout-main">
+      <div class="section-head">
+        <h2>All Games</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter by genre"></div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No games match your search. Try something else!</p>
+    </div>
+
+    <!-- ===== RIGHT SIDE: AD SPACE ===== -->
+    <aside class="layout-side">
+      <!-- AD SLOT 2: RIGHT SIDE (300x250) -->
+      <div class="ad-slot ad-rect" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-inner" id="ad-side" data-ad="side">
+          <div class="ad-placeholder">Ad space · 300 × 250</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🔥 Most Popular</h3>
+        <ol class="toplist" id="toplist"></ol>
+      </div>
+
+      <div class="panel">
+        <h3>⭐ Newest</h3>
+        <ol class="toplist" id="newlist"></ol>
+      </div>
+
+      <!-- AD SLOT 3: RIGHT SIDE TALL (300x600) -->
+      <div class="ad-slot ad-tall" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-inner" id="ad-side-2" data-ad="sideTall">
+          <div class="ad-placeholder">Ad space · 300 × 600</div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="wrap about" id="about">
+    <h2>About Teams-In</h2>
+    <p>
+      Teams-In is a home for arcade and educational games you can play instantly in your browser —
+      no downloads and no accounts. Pick a game, hit play, and have fun while you learn something new.
+    </p>
+    <p>
+      New games are added regularly, so check back soon. Got feedback or found a bug? Send a message below.
+    </p>
+  </section>
+
+  <!-- ============ AD SLOT 4: BOTTOM BANNER ============ -->
+  <div class="wrap">
+    <aside class="ad-slot ad-banner" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-inner" id="ad-bottom" data-ad="bottom">
+        <div class="ad-placeholder">Ad space · 728 × 90</div>
+      </div>
+    </aside>
+  </div>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="logo-text">TEAMS<span>-IN</span></div>
+      <p class="muted">Play. Learn. Level up.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p class="muted"><a href="mailto:zoletiemsin@gmail.com">zoletiemsin@gmail.com</a></p>
+      <p class="muted"><a href="https://github.com/tiemsin" target="_blank" rel="noopener">GitHub · tiemsin</a></p>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <p class="muted"><a href="privacy.html">Privacy Policy</a></p>
+    </div>
+  </div>
+  <div class="wrap copyright">© <span id="year"></span> Teams-In. All rights reserved.</div>
+</footer>
+
+<!-- ============ GAME PLAYER MODAL ============ -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-bar">
+      <h3 id="modal-title">Game</h3>
+      <div class="modal-actions">
+        <button id="modal-full" class="btn btn-ghost" type="button">⛶ Fullscreen</button>
+        <button id="modal-close" class="btn btn-ghost" type="button" aria-label="Close game">✕ Close</button>
+      </div>
+    </div>
+    <div class="modal-frame" id="modal-frame"></div>
+    <!-- AD SLOT 5: UNDER THE GAME (728x90) -->
+    <div class="ad-slot ad-banner ad-modal" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-inner" id="ad-modal" data-ad="modal">
+        <div class="ad-placeholder">Ad space · 728 × 90</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/ads-config.js"></script>
+<script src="js/games.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
