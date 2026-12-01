@@ -1,175 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teams-In — Play. Learn. Level up.</title>
-  <meta name="description" content="Teams-In: free arcade and educational games you can play instantly in your browser. No downloads, no sign-up.">
-  <meta name="theme-color" content="#0b0d12">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-
-  <!--
-    ===== GOOGLE ADSENSE =====
-    You do NOT need to edit anything here.
-    Put your AdSense publisher ID in:  js/ads-config.js
-    The site loads the AdSense script automatically once the ID is filled in.
-  -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Steel Snake</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0d12;color:#eef1f6;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none}
+  #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  #hud{display:flex;gap:24px;font-weight:700;letter-spacing:.05em}
+  #hud span b{color:#cfd6e2}
+  canvas{background:#12151c;border:2px solid #2b303b;border-radius:12px;box-shadow:0 0 30px rgba(232,194,106,.3);max-width:96vw;max-height:78vh}
+  #msg{position:absolute;text-align:center;font-size:20px;font-weight:700;text-shadow:0 0 14px #000;pointer-events:none}
+  #msg small{display:block;font-weight:500;color:#9aa3b2;font-size:14px;margin-top:6px}
+</style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="logo" href="#top" aria-label="Teams-In home">
-      <span class="logo-mark">🎮</span>
-      <span class="logo-text">TEAMS<span>-IN</span></span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#games">Games</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <label class="search">
-      <span class="sr-only">Search games</span>
-      <input id="search" type="search" placeholder="Search games…" autocomplete="off">
-    </label>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- ============ INTRO ============ -->
-  <section class="wrap intro">
-    <h1>Teams-In</h1>
-    <p class="tagline">Play. Learn. Level up.</p>
-    <p class="intro-sub">Free arcade and educational games that run right in your browser.</p>
-  </section>
-
-  <!-- ============ AD SLOT 1: TOP BANNER (728x90 desktop / 320x100 mobile) ============ -->
-  <div class="wrap">
-    <aside class="ad-slot ad-banner" aria-label="Advertisement">
-      <span class="ad-label">Advertisement</span>
-      <div class="ad-inner" id="ad-top" data-ad="top">
-        <!-- Ads load automatically when you set your ID in js/ads-config.js -->
-        <div class="ad-placeholder">Ad space · 728 × 90</div>
-      </div>
-    </aside>
-  </div>
-
-  <!-- ============ HERO / FEATURED ============ -->
-  <section class="hero wrap" id="featured" aria-live="polite"></section>
-
-  <!-- ============ GAMES + RIGHT-SIDE AD COLUMN ============ -->
-  <section class="wrap layout" id="games">
-    <div class="layout-main">
-      <div class="section-head">
-        <h2>All Games</h2>
-        <span class="count" id="count"></span>
-      </div>
-      <div class="filters" id="filters" role="tablist" aria-label="Filter by genre"></div>
-      <div class="grid" id="grid"></div>
-      <p class="empty" id="empty" hidden>No games match your search. Try something else!</p>
-    </div>
-
-    <!-- ===== RIGHT SIDE: AD SPACE ===== -->
-    <aside class="layout-side">
-      <!-- AD SLOT 2: RIGHT SIDE (300x250) -->
-      <div class="ad-slot ad-rect" aria-label="Advertisement">
-        <span class="ad-label">Advertisement</span>
-        <div class="ad-inner" id="ad-side" data-ad="side">
-          <div class="ad-placeholder">Ad space · 300 × 250</div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>🔥 Most Popular</h3>
-        <ol class="toplist" id="toplist"></ol>
-      </div>
-
-      <div class="panel">
-        <h3>⭐ Newest</h3>
-        <ol class="toplist" id="newlist"></ol>
-      </div>
-
-      <!-- AD SLOT 3: RIGHT SIDE TALL (300x600) -->
-      <div class="ad-slot ad-tall" aria-label="Advertisement">
-        <span class="ad-label">Advertisement</span>
-        <div class="ad-inner" id="ad-side-2" data-ad="sideTall">
-          <div class="ad-placeholder">Ad space · 300 × 600</div>
-        </div>
-      </div>
-    </aside>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="wrap about" id="about">
-    <h2>About Teams-In</h2>
-    <p>
-      Teams-In is a home for arcade and educational games you can play instantly in your browser —
-      no downloads and no accounts. Pick a game, hit play, and have fun while you learn something new.
-    </p>
-    <p>
-      New games are added regularly, so check back soon. Got feedback or found a bug? Send a message below.
-    </p>
-  </section>
-
-  <!-- ============ AD SLOT 4: BOTTOM BANNER ============ -->
-  <div class="wrap">
-    <aside class="ad-slot ad-banner" aria-label="Advertisement">
-      <span class="ad-label">Advertisement</span>
-      <div class="ad-inner" id="ad-bottom" data-ad="bottom">
-        <div class="ad-placeholder">Ad space · 728 × 90</div>
-      </div>
-    </aside>
-  </div>
-
-</main>
-
-<footer class="site-footer" id="contact">
-  <div class="wrap footer-inner">
-    <div>
-      <div class="logo-text">TEAMS<span>-IN</span></div>
-      <p class="muted">Play. Learn. Level up.</p>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p class="muted"><a href="mailto:zoletiemsin@gmail.com">zoletiemsin@gmail.com</a></p>
-      <p class="muted"><a href="https://github.com/tiemsin" target="_blank" rel="noopener">GitHub · tiemsin</a></p>
-    </div>
-    <div>
-      <h4>Legal</h4>
-      <p class="muted"><a href="privacy.html">Privacy Policy</a></p>
-    </div>
-  </div>
-  <div class="wrap copyright">© <span id="year"></span> Teams-In. All rights reserved.</div>
-</footer>
-
-<!-- ============ GAME PLAYER MODAL ============ -->
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal-box">
-    <div class="modal-bar">
-      <h3 id="modal-title">Game</h3>
-      <div class="modal-actions">
-        <button id="modal-full" class="btn btn-ghost" type="button">⛶ Fullscreen</button>
-        <button id="modal-close" class="btn btn-ghost" type="button" aria-label="Close game">✕ Close</button>
-      </div>
-    </div>
-    <div class="modal-frame" id="modal-frame"></div>
-    <!-- AD SLOT 5: UNDER THE GAME (728x90) -->
-    <div class="ad-slot ad-banner ad-modal" aria-label="Advertisement">
-      <span class="ad-label">Advertisement</span>
-      <div class="ad-inner" id="ad-modal" data-ad="modal">
-        <div class="ad-placeholder">Ad space · 728 × 90</div>
-      </div>
-    </div>
-  </div>
+<div id="wrap">
+  <div id="hud"><span>SCORE <b id="score">0</b></span><span>BEST <b id="best">0</b></span></div>
+  <canvas id="c" width="400" height="400"></canvas>
+  <div id="msg">Press any arrow key or tap<small>Arrow keys / WASD · swipe on mobile · Space to pause</small></div>
 </div>
+<script>
+(function(){
+  var cv=document.getElementById("c"), ctx=cv.getContext("2d");
+  var N=20, S=cv.width/N;
+  var scoreEl=document.getElementById("score"), bestEl=document.getElementById("best"), msg=document.getElementById("msg");
+  var best=0; try{best=+localStorage.getItem("snake-best")||0}catch(e){}
+  bestEl.textContent=best;
+  var snake,dir,next,food,score,timer,running=false,paused=false;
 
-<script src="js/ads-config.js"></script>
-<script src="js/games.js"></script>
-<script src="js/main.js"></script>
+  function reset(){
+    snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+    dir={x:1,y:0}; next=dir; score=0; scoreEl.textContent=0;
+    placeFood(); draw();
+  }
+  function placeFood(){
+    do{ food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}; }
+    while(snake.some(function(s){return s.x===food.x&&s.y===food.y}));
+  }
+  function start(){
+    if(running) return;
+    reset(); running=true; paused=false; msg.style.display="none";
+    clearInterval(timer); timer=setInterval(tick,110);
+  }
+  function over(){
+    running=false; clearInterval(timer);
+    if(score>best){best=score;bestEl.textContent=best;try{localStorage.setItem("snake-best",best)}catch(e){}}
+    msg.innerHTML="Game over · "+score+"<small>Press any arrow key or tap to play again</small>";
+    msg.style.display="block";
+  }
+  function tick(){
+    if(paused) return;
+    dir=next;
+    var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+    if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(function(s){return s.x===h.x&&s.y===h.y})) return over();
+    snake.unshift(h);
+    if(h.x===food.x&&h.y===food.y){score+=10;scoreEl.textContent=score;placeFood();}
+    else snake.pop();
+    draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle="rgba(255,255,255,.04)";
+    for(var i=1;i<N;i++){ctx.beginPath();ctx.moveTo(i*S,0);ctx.lineTo(i*S,cv.height);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*S);ctx.lineTo(cv.width,i*S);ctx.stroke();}
+    ctx.shadowBlur=16; ctx.shadowColor="#e0763a"; ctx.fillStyle="#e0763a";
+    ctx.beginPath(); ctx.arc(food.x*S+S/2,food.y*S+S/2,S/2-3,0,7); ctx.fill();
+    ctx.shadowColor="#cfd6e2";
+    snake.forEach(function(s,i){
+      ctx.fillStyle=i===0?"#f6e3a6":"#cfd6e2";
+      ctx.fillRect(s.x*S+2,s.y*S+2,S-4,S-4);
+    });
+    ctx.shadowBlur=0;
+  }
+  function turn(x,y){
+    if(!running){start();}
+    if(x===-dir.x&&y===-dir.y) return;
+    next={x:x,y:y};
+  }
+  var keys={ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],ArrowRight:[1,0],d:[1,0],D:[1,0]};
+  window.addEventListener("keydown",function(e){
+    if(e.key===" "){ if(running){paused=!paused;} e.preventDefault(); return; }
+    if(keys[e.key]){ e.preventDefault(); turn(keys[e.key][0],keys[e.key][1]); }
+  });
+  var tx,ty;
+  window.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;if(!running)start();},{passive:true});
+  window.addEventListener("touchend",function(e){
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<20) return;
+    if(Math.abs(dx)>Math.abs(dy)) turn(dx>0?1:-1,0); else turn(0,dy>0?1:-1);
+  },{passive:true});
+  cv.addEventListener("click",function(){ if(!running) start(); });
+  reset();
+})();
+</script>
 </body>
 </html>
