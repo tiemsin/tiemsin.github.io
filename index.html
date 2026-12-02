@@ -677,6 +677,11 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
     }
 
     function rerenderAll() {
+      GAMES.sort(function (a, b) {
+        return String(a.title || "").localeCompare(String(b.title || ""), undefined, {
+          sensitivity: "base"
+        });
+      });
       renderHero();
       renderFilters();
       renderGrid();
@@ -844,92 +849,4 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
       });
 
       var merged = MANUAL_GAMES.slice();
-      discovered.forEach(function (g) {
-        var urlKey = (g.url || "").toLowerCase();
-        var idKey = (g.id || "").toLowerCase();
-        if (byUrl[urlKey]) return;
-        if (byId[idKey]) {
-          g.id = idKey + "-" + (hashString(urlKey) % 100);
-        }
-        byUrl[urlKey] = true;
-        byId[g.id.toLowerCase()] = true;
-        merged.push(g);
-      });
-
-      GAMES = merged;
-      rerenderAll();
-
-      if (location.hash.indexOf("#play-") === 0) {
-        openGame(location.hash.slice(6));
-      }
-    }
-
-    /* ---------- Google AdSense ---------- */
-    var adsOn = typeof ADS_CONFIG !== "undefined" && ADS_CONFIG && /^ca-pub-\d+$/.test(ADS_CONFIG.publisherId || "");
-
-    function loadAdSense() {
-      if (!adsOn) return;
-      var s = document.createElement("script");
-      s.async = true;
-      s.crossOrigin = "anonymous";
-      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
-        encodeURIComponent(ADS_CONFIG.publisherId);
-      document.head.appendChild(s);
-    }
-
-    function fillAds(root) {
-      if (!adsOn || !root) return;
-      var spots = root.querySelectorAll("[data-ad]");
-      Array.prototype.forEach.call(spots, function (el) {
-        if (el.getAttribute("data-filled")) return;
-        var slot = (ADS_CONFIG.slots || {})[el.getAttribute("data-ad")];
-        if (!slot) return;
-        el.innerHTML =
-          '<ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="' + esc(ADS_CONFIG.publisherId) +
-          '" data-ad-slot="' + esc(slot) + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
-        el.setAttribute("data-filled", "1");
-        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-      });
-    }
-
-    /* ---------- Events ---------- */
-    document.addEventListener("click", function (e) {
-      var play = e.target.closest("[data-play]");
-      if (play) { openGame(play.getAttribute("data-play")); return; }
-
-      var chip = e.target.closest("[data-genre]");
-      if (chip) {
-        state.genre = chip.getAttribute("data-genre");
-        renderFilters();
-        renderGrid();
-        return;
-      }
-
-      if (e.target === modal || e.target.closest("#modal-close")) closeGame();
-      if (e.target.closest("#modal-full")) fullscreen();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeGame();
-    });
-
-    searchEl.addEventListener("input", function () {
-      state.query = searchEl.value;
-      renderGrid();
-    });
-
-    /* ---------- Init ---------- */
-    document.getElementById("year").textContent = new Date().getFullYear();
-    rerenderAll();
-    loadAdSense();
-    fillAds(document.querySelector("main"));
-
-    if (location.hash.indexOf("#play-") === 0) {
-      openGame(location.hash.slice(6));
-    }
-
-    discoverGitHubGames();
-  })();
-  </script>
-</body>
-</html>
+      discovered.
