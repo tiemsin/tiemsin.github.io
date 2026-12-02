@@ -1,0 +1,28 @@
+#Added in Firebase account under Project name JLT67X
+
+
+app-ads.txt
+google.com, pub-3675455883094537, DIRECT, f08c47fec0942fa0
+
+app-ads.txt
+google.com, pub-3675455883094537, DIRECT, f08c47fec0942fa0
+
+
+
+
+########################################################################################################
+
+Website name with app-ads.txt = google.com, pub-3675455883094537, DIRECT, f08c47fec0942fa0
+
+
+https://jlt67x.web.app
+
+
+########################################################################################################
+
+
+Your setup can remain:
+- Firebase project: JLT67X
+- Publisher ID: pub-3675455883094537
+- Hosting URL: https://jlt67x.web.app
+- app-ads.txt: One shared file
