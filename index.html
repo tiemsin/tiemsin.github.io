@@ -677,11 +677,6 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
     }
 
     function rerenderAll() {
-      GAMES.sort(function (a, b) {
-        return String(a.title || "").localeCompare(String(b.title || ""), undefined, {
-          sensitivity: "base"
-        });
-      });
       renderHero();
       renderFilters();
       renderGrid();
