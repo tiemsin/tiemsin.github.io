@@ -1,0 +1,3246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ring Fury – 2D Boxing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05050a;
+  --fg: #f7f5f0;
+  --card: rgba(18, 18, 28, 0.88);
+  --bd: rgba(255, 213, 79, 0.25);
+  --ac: #e53935;
+  --ac2: #ffca28;
+  --mut: #9e9ab0;
+  color-scheme: dark;
+  box-sizing: border-box;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 85% 45% at 50% -8%, rgba(255, 193, 7, 0.16) 0%, transparent 62%),
+    radial-gradient(circle at 15% 20%, rgba(229, 57, 53, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(30, 136, 229, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #121022 0%, #050509 100%);
+  color: var(--fg);
+  font: 15px/1.45 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  padding: env(safe-area-inset-top, 12px) 12px env(safe-area-inset-bottom, 12px);
+  min-height: 100vh;
+}
+main { max-width: 1040px; margin: 0 auto; }
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 4px 4px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+h1 {
+  margin: 0;
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  font-size: clamp(28px, 4.6vw, 38px);
+  letter-spacing: 3.5px;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 15%, #ffe082 65%, #ff9800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(255, 179, 0, 0.3));
+}
+.live-badge {
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(229, 57, 53, 0.28), rgba(183, 28, 28, 0.16));
+  border: 1px solid rgba(255, 82, 82, 0.55);
+  color: #ff8a80;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 0 14px rgba(229, 57, 53, 0.2);
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5252;
+  box-shadow: 0 0 8px #ff5252;
+  animation: pulseDot 1.3s infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+.hdr-btns { display: flex; gap: 8px; }
+.pill-btn {
+  background: linear-gradient(180deg, rgba(36, 36, 52, 0.92), rgba(16, 16, 26, 0.96));
+  color: var(--fg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 6px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: all .18s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.pill-btn:hover {
+  border-color: var(--ac2);
+  color: #ffe082;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 193, 7, 0.18);
+}
+.stage {
+  position: relative;
+  border-radius: 20px;
+  padding: 2.5px;
+  background: linear-gradient(135deg, rgba(255, 213, 79, 0.42), rgba(255, 255, 255, 0.08) 45%, rgba(229, 57, 53, 0.35));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(255, 179, 0, 0.12);
+}
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  background: #05050a;
+  touch-action: none;
+}
+button { font: inherit; cursor: pointer; }
+#ov {
+  position: absolute;
+  inset: 2.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 32%, rgba(12, 12, 24, 0.32), rgba(6, 6, 14, 0.85) 55%, rgba(4, 4, 10, 0.96));
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: #fff;
+  border-radius: 18px;
+  text-align: center;
+  padding: 18px;
+  font-size: clamp(11px, 1.9vw, 15px);
+  overflow: auto;
+}
+#ov.dim {
+  background: radial-gradient(circle at 50% 25%, rgba(18, 17, 32, 0.93), rgba(5, 5, 11, 0.98));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.scr {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: .8em;
+  width: 100%;
+  max-width: 820px;
+}
+.scr.on { display: flex; }
+#s-menu { height: 100%; justify-content: space-between; padding: .8em 0; }
+.title-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.belt-emblem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 179, 0, 0.14), rgba(255, 213, 79, 0.32), rgba(255, 179, 0, 0.14));
+  border: 1px solid rgba(255, 213, 79, 0.5);
+  color: #ffe082;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.78em;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  box-shadow: 0 0 24px rgba(255, 193, 7, 0.25);
+}
+#ov h2 {
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  font-size: clamp(36px, 7.8vw, 74px);
+  margin: 0;
+  line-height: 0.92;
+  letter-spacing: 4.5px;
+  background: linear-gradient(180deg, #ffffff 18%, #ffe082 65%, #ffb300 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 5px 0 #5c1010) drop-shadow(0 0 28px rgba(255, 193, 7, 0.45));
+}
+#ov .tag {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: .36em;
+  text-transform: uppercase;
+  color: #e4e0ec;
+  opacity: .94;
+  margin-top: .35em;
+  font-size: .86em;
+  font-weight: 600;
+}
+.row { display: flex; gap: .7em; flex-wrap: wrap; justify-content: center; }
+.mb {
+  font-family: 'Oswald', 'Inter', sans-serif;
+  background: linear-gradient(180deg, #f44336 0%, #b71c1c 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: .62em 1.6em;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  font-size: 1.05em;
+  box-shadow: 0 4px 0 #690d0d, 0 10px 24px rgba(0, 0, 0, 0.55);
+  transition: transform .1s, filter .15s, box-shadow .15s;
+}
+.mb:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 4px 0 #690d0d, 0 12px 28px rgba(229, 57, 53, 0.4);
+}
+.mb.alt {
+  background: linear-gradient(180deg, #323246 0%, #1d1d2a 100%);
+  box-shadow: 0 4px 0 #0d0d14, 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+.mb.gold {
+  background: linear-gradient(180deg, #ffe082 0%, #ff8f00 100%);
+  color: #160f04;
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 0 #8a4400, 0 10px 26px rgba(255, 179, 0, 0.4);
+}
+.mb:active { transform: translateY(3px); box-shadow: none; }
+.seg {
+  display: inline-flex;
+  margin-bottom: .75em;
+  justify-content: center;
+  background: rgba(10, 10, 18, 0.78);
+  padding: 4px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 213, 79, 0.25);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+.seg button {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background: transparent;
+  color: #a8a4b8;
+  border: 0;
+  padding: .4em 1.25em;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: all .15s;
+}
+.seg .on {
+  background: linear-gradient(180deg, #ffffff, #e6e2d8);
+  color: #111;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+.how {
+  text-align: left;
+  line-height: 1.65;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.048);
+  border: 1px solid rgba(255, 213, 79, 0.18);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.how b { color: #ffd54f; }
+#mv {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.mc {
+  background: rgba(24, 24, 38, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: .5em .85em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.mc span {
+  color: #ffd54f;
+  font-weight: 800;
+  font-size: .86em;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 213, 79, 0.25);
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+#pz {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 213, 79, 0.4);
+  background: rgba(10, 10, 18, 0.82);
+  color: #ffd54f;
+  font-size: 16px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+.keys {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+}
+.keys span {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 9px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.keys b { color: #ffd54f; margin-right: 4px; }
+.pad { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pad .b {
+  flex: 1 1 74px;
+  padding: 13px 4px;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 12px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.pad .b:active, .pad .b.on { background: var(--ac); color: #fff; border-color: var(--ac); }
+#roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 5px;
+  width: 100%;
+  max-height: 136px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.card {
+  background: rgba(26, 26, 40, 0.92);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  padding: .4em .68em;
+  font-weight: 700;
+  font-size: .82em;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .45em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all .15s;
+}
+.card:hover { border-color: rgba(255, 213, 79, 0.55); transform: translateY(-1px); }
+.card.on {
+  border-color: #ffd54f;
+  background: linear-gradient(180deg, rgba(76, 61, 26, 0.96), rgba(38, 30, 16, 0.96));
+  box-shadow: 0 0 16px rgba(255, 213, 79, 0.35);
+}
+.card.lock { opacity: .5; }
+.card i {
+  width: .9em;
+  height: .9em;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+}
+#info {
+  width: 100%;
+  text-align: center;
+  min-height: 6.4em;
+  background: rgba(12, 12, 22, 0.78);
+  border-radius: 13px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 213, 79, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.st-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 5px 16px;
+  margin-top: 7px;
+}
+.st {
+  display: flex;
+  gap: .55em;
+  align-items: center;
+  justify-content: center;
+  font-size: .82em;
+}
+.st span { width: 5.4em; text-align: right; color: #cbc7d8; font-weight: 600; }
+.st i {
+  width: 8.5em;
+  height: .55em;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+  display: inline-block;
+}
+.st u {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff6f00, #ffd54f);
+  border-radius: 99px;
+}
+#s-select { height: 100%; justify-content: space-between; padding: .35em 0; }
+#chaps {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 7px;
+  max-height: 225px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.chap {
+  background: rgba(26, 26, 40, 0.9);
+  border-radius: 11px;
+  padding: .55em .85em;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.09);
+  color: #fff;
+  transition: all .15s;
+}
+.chap:hover:not(.lock) { border-color: rgba(255, 213, 79, 0.5); }
+.chap.on {
+  border-color: #ffd54f;
+  background: linear-gradient(180deg, rgba(255, 213, 79, 0.18), rgba(255, 179, 0, 0.07));
+  box-shadow: 0 0 16px rgba(255, 213, 79, 0.22);
+}
+.chap.lock { opacity: .42; }
+.chap small { opacity: .78; display: block; font-size: .8em; margin-top: 1px; }
+p.note { color: var(--mut); font-size: 12.5px; margin: 10px 0 0; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand">
+      <h1>🥊 RING FURY</h1>
+      <span class="live-badge"><i class="live-dot"></i> PPV CHAMPIONSHIP</span>
+    </div>
+    <div class="hdr-btns">
+      <button class="pill-btn" id="sndBtn" title="Toggle Sound Effects">🔊 SFX: ON</button>
+      <button class="pill-btn" id="unlBtn" title="Unlock all 18 fighter styles">🔓 Unlock All</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <canvas id="c" width="1200" height="560"></canvas>
+    <div id="ov">
+      <!-- MAIN MENU -->
+      <div class="scr on" id="s-menu">
+        <div class="title-lockup">
+          <div class="belt-emblem">★ UNDISPUTED WORLD HEAVYWEIGHT CHAMPIONSHIP ★</div>
+          <h2>RING FURY</h2>
+          <div class="tag">18 Fighting Styles · 8-Chapter Story</div>
+        </div>
+        <div>
+          <div class="seg" id="diff">
+            <button data-d="0">Rookie</button>
+            <button data-d="1" class="on">Contender</button>
+            <button data-d="2">Champion</button>
+          </div>
+          <div class="row">
+            <button class="mb gold" id="story">★ Story Mode</button>
+            <button class="mb" id="play">Quick Fight</button>
+            <button class="mb alt" data-go="s-how">How to Play</button>
+            <button class="mb alt" data-go="s-moves">Move List</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOW TO PLAY -->
+      <div class="scr" id="s-how">
+        <h2>HOW TO PLAY</h2>
+        <div class="how">
+          <b>Move &amp; Footwork:</b> <b>A / D</b> or <b>← / →</b> &nbsp;·&nbsp; Double-Tap <b>D/D</b> = <b>Step-In Dash</b> &nbsp;·&nbsp; Double-Tap <b>A/A</b> = <b>Pull-Back Evade</b> &nbsp;·&nbsp; <b>F</b> = <b>Pivot</b><br>
+          <b>Quick Punches:</b> <b>J</b> = Left Hand (Jab) &nbsp;·&nbsp; <b>K</b> = Right Hand (Cross)<br>
+          <b>Directional Modifiers:</b> Hold <b>D</b> (Forward) + Punch = <b>Hook</b> &nbsp;·&nbsp; Hold <b>W</b> + Punch = <b>Uppercut</b> &nbsp;·&nbsp; Hold <b>S</b> + Punch = <b>Body Shot</b> &nbsp;·&nbsp; Hold <b>A</b> (Back) + <b>J</b> = <b>Check Hook</b><br>
+          <b>Signature / Power:</b> <b>L</b> = Overhand (or Superman Punch at range / <b>Ki Blast</b> for Ki Warrior &amp; Cyber Boxer)<br>
+          <b>Defense:</b> Hold <b>Space</b> = High Guard &nbsp;·&nbsp; <b>Q</b> = Smart Dodge (auto-slips straights &amp; weaves hooks) &nbsp;·&nbsp; <b>E</b> = Parry / Counter &nbsp;·&nbsp; <b>S</b> = Duck<br><br>
+          <b>Pro Tip:</b> Dodging, parrying, or pull-stepping cleanly opens a <b>COUNTER WINDOW</b> (+50% damage &amp; micro hit-stop). Stepping forward into punches adds extra lunge reach!
+        </div>
+        <button class="mb" data-go="s-menu">Back</button>
+      </div>
+
+      <!-- MOVE LIST -->
+      <div class="scr" id="s-moves">
+        <h2>MOVE LIST</h2>
+        <div class="how" id="mv"></div>
+        <button class="mb" data-go="s-menu">Back</button>
+      </div>
+
+      <!-- PAUSE -->
+      <div class="scr" id="s-pause">
+        <h2>PAUSED</h2>
+        <div class="row">
+          <button class="mb" id="resume">Resume</button>
+          <button class="mb alt" id="quit">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- FIGHTER SELECT -->
+      <div class="scr" id="s-select">
+        <h2>CHOOSE YOUR FIGHTER</h2>
+        <div style="width:100%">
+          <div id="roster"></div>
+          <div id="info" style="margin-top:8px"></div>
+          <div class="row" style="margin-top:8px">
+            <button class="mb gold" id="pick">Select Fighter</button>
+            <button class="mb alt" data-go="s-menu">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORY LADDER -->
+      <div class="scr" id="s-story">
+        <h2>STORY LADDER</h2>
+        <div id="chaps"></div>
+        <div id="sv-i" style="opacity:.95;font-weight:700;color:#ffd54f"></div>
+        <div class="row">
+          <button class="mb gold" id="sgo">Enter Ring</button>
+          <button class="mb alt" id="schg">Change Fighter</button>
+          <button class="mb alt" data-go="s-menu">Menu</button>
+        </div>
+      </div>
+
+      <!-- UNLOCK REWARD -->
+      <div class="scr" id="s-prize">
+        <h2 id="pr-t"></h2>
+        <p id="pr-r" style="font-size:1.25em;margin:0;min-height:2.4em;font-weight:700"></p>
+        <small style="opacity:.75">Every Story victory rolls for an unowned championship style (18 total)!</small>
+        <div class="row"><button class="mb gold" id="pr-b">Continue</button></div>
+      </div>
+
+      <!-- END MATCH -->
+      <div class="scr" id="s-end">
+        <h2 id="e-t"></h2>
+        <p id="e-s" style="line-height:1.8;margin:0;font-size:1.05em"></p>
+        <div class="row">
+          <button class="mb" id="again">Rematch</button>
+          <button class="mb alt" id="tomenu">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ctl"></div>
+  <p class="note">Footwork &amp; Controls: <b>A/D</b> Move · <b>A/A</b> Pull-Back · <b>D/D</b> Step-In · <b>J/K</b> Punches (hold <b>D</b> Hook, <b>W</b> Uppercut, <b>S</b> Body) · <b>L</b> Power · <b>Space</b> Guard · <b>Q</b> Dodge · <b>E</b> Parry</p>
+</main>
+
+<script>
+const $ = s => document.querySelector(s),
+      cv = $('#c'),
+      g = cv.getContext('2d'),
+      W = 900,
+      H = 420,
+      GY = 352,
+      SX = cv.width / W,
+      SY = cv.height / H;
+
+// ---------- Procedural Web Audio SFX ----------
+let sfxOn = true, actx = null;
+function initAudio() {
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) actx = new AC();
+  }
+  if (actx && actx.state === 'suspended') actx.resume();
+}
+function playSfx(type) {
+  if (!sfxOn) return;
+  initAudio();
+  if (!actx) return;
+  const t = actx.currentTime;
+  try {
+    if (type === 'punch' || type === 'heavy' || type === 'block') {
+      const osc = actx.createOscillator(), gain = actx.createGain();
+      osc.type = type === 'block' ? 'triangle' : 'sine';
+      const f0 = type === 'heavy' ? 150 : type === 'block' ? 210 : 125;
+      osc.frequency.setValueAtTime(f0, t);
+      osc.frequency.exponentialRampToValueAtTime(28, t + (type === 'heavy' ? 0.19 : 0.11));
+      gain.gain.setValueAtTime(type === 'heavy' ? 0.42 : 0.25, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + (type === 'heavy' ? 0.2 : 0.12));
+      osc.connect(gain); gain.connect(actx.destination);
+      osc.start(t); osc.stop(t + 0.21);
+    } else if (type === 'whoosh') {
+      const osc = actx.createOscillator(), gain = actx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(320, t);
+      osc.frequency.exponentialRampToValueAtTime(95, t + 0.09);
+      gain.gain.setValueAtTime(0.08, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+      osc.connect(gain); gain.connect(actx.destination);
+      osc.start(t); osc.stop(t + 0.1);
+    } else if (type === 'dash') {
+      const osc = actx.createOscillator(), gain = actx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(190, t);
+      osc.frequency.exponentialRampToValueAtTime(62, t + 0.11);
+      gain.gain.setValueAtTime(0.14, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      osc.connect(gain); gain.connect(actx.destination);
+      osc.start(t); osc.stop(t + 0.13);
+    } else if (type === 'counter' || type === 'bell') {
+      const osc = actx.createOscillator(), gain = actx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(type === 'bell' ? 880 : 1180, t);
+      if (type === 'counter') osc.frequency.setValueAtTime(1560, t + 0.06);
+      gain.gain.setValueAtTime(type === 'bell' ? 0.28 : 0.22, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + (type === 'bell' ? 0.85 : 0.32));
+      osc.connect(gain); gain.connect(actx.destination);
+      osc.start(t); osc.stop(t + (type === 'bell' ? 0.9 : 0.34));
+    } else if (type === 'ki') {
+      const osc = actx.createOscillator(), gain = actx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(540, t);
+      osc.frequency.exponentialRampToValueAtTime(140, t + 0.35);
+      gain.gain.setValueAtTime(0.22, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+      osc.connect(gain); gain.connect(actx.destination);
+      osc.start(t); osc.stop(t + 0.37);
+    } else if (type === 'blip') {
+      const osc = actx.createOscillator(), gain = actx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520 + Math.random() * 140, t);
+      gain.gain.setValueAtTime(0.04, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      osc.connect(gain); gain.connect(actx.destination);
+      osc.start(t); osc.stop(t + 0.05);
+    }
+  } catch (e) {}
+}
+
+$('#sndBtn').onclick = () => {
+  sfxOn = !sfxOn;
+  $('#sndBtn').textContent = sfxOn ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+  if (sfxOn) playSfx('counter');
+};
+
+// ---------- Move & Defense Definitions ----------
+const M = {
+  jab:    { n: 'Jab',            h: 0, tx: 94,  ty: -140, type: 'straight', dmg: 4.5, dur: 250, reach: 136, cost: 3,  lunge: 9 },
+  cross:  { n: 'Cross',          h: 1, tx: 102, ty: -138, type: 'straight', dmg: 8.5, dur: 370, reach: 146, cost: 7,  lunge: 19 },
+  lhook:  { n: 'Lead Hook',      h: 0, tx: 64,  ty: -140, type: 'hook',     dmg: 9.5, dur: 410, reach: 112, cost: 8,  lunge: 11, arc: 1 },
+  rhook:  { n: 'Rear Hook',      h: 1, tx: 68,  ty: -140, type: 'hook',     dmg: 12.5,dur: 490, reach: 116, cost: 11, lunge: 15, arc: 1 },
+  lupper: { n: 'Lead Uppercut',  h: 0, tx: 54,  ty: -112, type: 'upper',    dmg: 8.5, dur: 390, reach: 102, cost: 8,  lunge: 9,  up: 1 },
+  rupper: { n: 'Rear Uppercut',  h: 1, tx: 58,  ty: -112, type: 'upper',    dmg: 11.5,dur: 450, reach: 106, cost: 10, lunge: 13, up: 1 },
+  over:   { n: 'Overhand Bomb',  h: 1, tx: 86,  ty: -165, type: 'over',     dmg: 14,  dur: 540, reach: 132, cost: 13, lunge: 28 },
+  check:  { n: 'Check Hook',     h: 0, tx: 60,  ty: -140, type: 'hook',     dmg: 8.5, dur: 400, reach: 108, cost: 8,  lunge: -24, arc: 1 },
+  sman:   { n: 'Superman Punch', h: 1, tx: 112, ty: -140, type: 'straight', dmg: 14.5,dur: 610, reach: 218, cost: 15, lunge: 95 },
+  ki:     { n: 'Ki Blast',       h: 1, tx: 72,  ty: -135, type: 'straight', dmg: 17,  dur: 720, reach: 720, cost: 24, lunge: 0 }
+};
+
+const D = {
+  parry:  { n: 'Parry',         dur: 370, win: [0, .75] },
+  slip:   { n: 'Slip',          dur: 420, win: [.05, .85] },
+  weave:  { n: 'Bob & Weave',   dur: 480, win: [.05, .88] },
+  duck:   { n: 'Duck',          dur: 520, win: [.08, .9] },
+  roll:   { n: 'Shoulder Roll', dur: 520, win: [0, 1] },
+  clinch: { n: 'Clinch',        dur: 760, win: [0, 1] },
+  pivot:  { n: 'Pivot',         dur: 340, win: [0, .85] },
+  stepin: { n: 'Step-In Dash',  dur: 240, win: [0, 0] },
+  pull:   { n: 'Pull-Back',     dur: 320, win: [.04, .82] }
+};
+
+// ---------- 18 Playable Fighter Styles ----------
+const STY = {
+  boxer: {
+    n: 'Boxer-Puncher',
+    d: 'Textbook all-rounder. Reliable speed, power, and defense.',
+    skin: '#e0ac82', c: '#d32f2f', trim: '#ffd54f', hair: 'short', facial: 'stubble', hairC: '#1b120b', sc: 1.0,
+    m: { dmg: 1.0, spd: 1.0, def: 1.0, mv: 1.0, reach: 0, rg: 1.0, ctrMult: 1.5, ctrDur: 1.1 }
+  },
+  swarmer: {
+    n: 'Swarmer',
+    d: 'Relentless pressure machine with rapid combos and stamina.',
+    skin: '#c68642', c: '#ef6c00', trim: '#fff', hair: 'mohawk', facial: 'none', hairC: '#1c1c1c', sc: 0.97,
+    m: { dmg: 0.86, spd: 1.24, def: 1.04, mv: 1.18, reach: -10, rg: 1.25, ctrMult: 1.45, ctrDur: 1.0 }
+  },
+  slugger: {
+    n: 'Slugger',
+    d: 'Heavy-handed knockout artist. One clean shot changes everything.',
+    skin: '#8d5a3b', c: '#6a1b9a', trim: '#ffd54f', hair: 'buzz', facial: 'goatee', hairC: '#2c2c2c', sc: 1.07,
+    m: { dmg: 1.32, spd: 0.87, def: 0.98, mv: 0.88, reach: 6, rg: 0.92, ctrMult: 1.6, ctrDur: 1.0 }
+  },
+  counter: {
+    n: 'Counter-Puncher',
+    d: 'Philly-shell tactician. Extended counter window & lethal counters.',
+    skin: '#d7a178', c: '#0277bd', trim: '#80deea', hair: 'slick', facial: 'mustache', hairC: '#1a110b', sc: 1.0,
+    m: { dmg: 0.96, spd: 1.12, def: 1.12, mv: 1.1, reach: 8, rg: 1.1, ctrMult: 1.85, ctrDur: 1.65 }
+  },
+  butterfly: {
+    n: 'The Butterfly',
+    d: 'Float like a butterfly! Long reach, silky footwork, razor jab.',
+    skin: '#5d3a24', c: '#00897b', trim: '#fff', hair: 'headband', facial: 'none', hairC: '#111', sc: 0.99,
+    m: { dmg: 0.95, spd: 1.18, def: 1.06, mv: 1.28, reach: 22, rg: 1.22, ctrMult: 1.55, ctrDur: 1.2 }
+  },
+  sniper: {
+    n: 'Southpaw Sniper',
+    d: 'Laser-accurate straight punches with high stun & critical rate.',
+    skin: '#f0c4a0', c: '#c2185b', trim: '#ffd54f', hair: 'braids', facial: 'chinstrap', hairC: '#241811', sc: 1.01,
+    m: { dmg: 1.14, spd: 1.1, def: 0.96, mv: 1.08, reach: 16, rg: 1.05, ctrMult: 1.75, ctrDur: 1.3 }
+  },
+  brawler: {
+    n: 'Iron Brawler',
+    d: 'Granite chin and fearless grit. Absorbs punishment and fires back.',
+    skin: '#b87d56', c: '#2e7d32', trim: '#ffca28', hair: 'beard', facial: 'fullbeard', scar: 1, hairC: '#2b1b12', sc: 1.06,
+    m: { dmg: 1.18, spd: 0.94, def: 1.26, mv: 0.92, reach: 0, rg: 1.12, ctrMult: 1.5, ctrDur: 1.1 }
+  },
+  phantom: {
+    n: 'The Phantom',
+    d: 'Ghostly reflexes and slippery evasions. Nearly impossible to trap.',
+    skin: '#7c533c', c: '#37474f', trim: '#00e5ff', hair: 'hood', facial: 'none', hairC: '#1a2327', sc: 0.98,
+    m: { dmg: 0.98, spd: 1.22, def: 1.02, mv: 1.34, reach: 6, rg: 1.25, ctrMult: 1.7, ctrDur: 1.4 }
+  },
+  mike: {
+    n: 'Iron Mike',
+    d: 'Peek-a-boo wrecking ball. Explosive hooks, uppercuts, and iron chin.',
+    skin: '#8d5a3b', c: '#1565c0', trim: '#fff', hair: 'none', facial: 'fullbeard', hairC: '#16110e', sc: 1.09,
+    m: { dmg: 1.38, spd: 0.96, def: 1.28, mv: 0.92, reach: -2, rg: 1.05, ctrMult: 1.65, ctrDur: 1.2 }
+  },
+  ki: {
+    n: 'Ki Warrior',
+    d: 'Legendary aura master. Blazing speed and ranged Ki Blast (L or C).',
+    skin: '#e8b88a', c: '#ff6f00', trim: '#ffd54f', hair: 'spiky', facial: 'none', hairC: '#ffd54f', aura: 1, ki: 1, sc: 1.0,
+    m: { dmg: 1.26, spd: 1.26, def: 1.28, mv: 1.28, reach: 12, rg: 1.45, ctrMult: 1.7, ctrDur: 1.35 }
+  },
+  outboxer: {
+    n: 'Out-Boxer',
+    d: 'Long-range fencing specialist. Controls distance with crisp jabs.',
+    skin: '#edd0b4', c: '#0097a7', trim: '#ffffff', hair: 'parted', facial: 'none', hairC: '#3e2723', sc: 1.02,
+    m: { dmg: 0.94, spd: 1.15, def: 1.05, mv: 1.22, reach: 24, rg: 1.18, ctrMult: 1.6, ctrDur: 1.25 }
+  },
+  mexican: {
+    n: 'Mexican Style',
+    d: 'Relentless forward pressure, liver hooks, and endless cardio.',
+    skin: '#c88a55', c: '#00695c', trim: '#ff1744', hair: 'thick', facial: 'chinstrap', tri: 1, hairC: '#18100c', sc: 1.01,
+    m: { dmg: 1.16, spd: 1.08, def: 1.14, mv: 1.06, reach: 2, rg: 1.32, ctrMult: 1.55, ctrDur: 1.1 }
+  },
+  philly: {
+    n: 'Philly Shell',
+    d: 'Untouchable defensive wizard with devastating counter-rights.',
+    skin: '#7b4f34', c: '#4527a0', trim: '#ffd54f', hair: 'waves', facial: 'goatee', hairC: '#111', sc: 1.0,
+    m: { dmg: 1.04, spd: 1.16, def: 1.24, mv: 1.14, reach: 10, rg: 1.15, ctrMult: 1.95, ctrDur: 1.75 }
+  },
+  titan: {
+    n: 'Giant Titan',
+    d: 'Towering heavyweight colossus. Crushing power and massive reach.',
+    skin: '#d9b38c', c: '#4e342e', trim: '#ffab00', hair: 'none', facial: 'fullbeard', hairC: '#2b1b12', sc: 1.13,
+    m: { dmg: 1.42, spd: 0.82, def: 1.32, mv: 0.82, reach: 26, rg: 0.95, ctrMult: 1.5, ctrDur: 1.0 }
+  },
+  flash: {
+    n: 'Flash Feather',
+    d: 'Lightning-fast featherweight blur. Unmatched hand & foot speed.',
+    skin: '#f2c6a0', c: '#d50000', trim: '#ffea00', hair: 'swept', facial: 'none', hairC: '#ffd54f', sc: 0.94,
+    m: { dmg: 0.84, spd: 1.38, def: 0.94, mv: 1.38, reach: -6, rg: 1.35, ctrMult: 1.6, ctrDur: 1.2 }
+  },
+  kronk: {
+    n: 'Kronk Hitman',
+    d: 'Detroit flicker-jabber with whip-like reach and terrifying right hand.',
+    skin: '#6e442b', c: '#fbc02d', trim: '#b71c1c', hair: 'hightop', facial: 'mustache', hairC: '#141414', sc: 1.05,
+    m: { dmg: 1.24, spd: 1.06, def: 0.95, mv: 1.04, reach: 30, rg: 1.05, ctrMult: 1.65, ctrDur: 1.2 }
+  },
+  drunken: {
+    n: 'Drunken Master',
+    d: 'Unpredictable rhythmic swaying, deceptive angles, and wild counters.',
+    skin: '#e0b084', c: '#8e24aa', trim: '#80cbc4', hair: 'wild', facial: 'stubble', drunk: 1, hairC: '#261a14', sc: 0.99,
+    m: { dmg: 1.08, spd: 1.14, def: 1.08, mv: 1.24, reach: 6, rg: 1.2, ctrMult: 1.9, ctrDur: 1.55 }
+  },
+  cyber: {
+    n: 'Cyber Boxer',
+    d: 'Bionic striker with neon optics and Overdrive Beam (L or C).',
+    skin: '#b0bec5', c: '#00838f', trim: '#00e5ff', hair: 'cyber', facial: 'none', cyber: 1, ki: 1, hairC: '#00e5ff', sc: 1.02,
+    m: { dmg: 1.28, spd: 1.24, def: 1.22, mv: 1.22, reach: 14, rg: 1.35, ctrMult: 1.75, ctrDur: 1.35 }
+  }
+};
+
+const ALL_KEYS = Object.keys(STY);
+
+// ---------- 8-Chapter Story Ladder ----------
+const CH = [
+  { n: 'Street Rookie',   s: 'boxer',     d: 0, t: 'Local gym contender.' },
+  { n: 'Pit Bull',        s: 'swarmer',   d: 0, t: 'Relentless inside pressure.' },
+  { n: 'Sledge',          s: 'slugger',   d: 1, t: 'Watch out for the right hand.' },
+  { n: 'The Tactician',   s: 'counter',   d: 1, t: 'Baits you into counter traps.' },
+  { n: 'Southpaw Ace',    s: 'sniper',    d: 1, t: 'Pinpoint straight lefts.' },
+  { n: 'Ghost Dancer',    s: 'butterfly', d: 1, t: 'Catch him if you can.' },
+  { n: 'Nightshade',      s: 'phantom',   d: 2, t: 'Fastest reflexes in the division.' },
+  { n: 'Iron Mike',       s: 'mike',      d: 2, t: 'Undisputed Heavyweight Boss.' }
+];
+
+let SV = { unl: ['boxer', 'swarmer', 'slugger', 'counter', 'outboxer'], prog: 0 },
+    selKey = 'boxer',
+    mode = 'quick',
+    chap = 0;
+
+try {
+  const j = JSON.parse(localStorage.getItem('ringfury5') || 'null');
+  if (j && j.unl) SV = j;
+} catch (e) {}
+const store = () => { try { localStorage.setItem('ringfury5', JSON.stringify(SV)); } catch (e) {} };
+
+$('#unlBtn').onclick = () => {
+  SV.unl = [...ALL_KEYS];
+  store();
+  if (state === 'select') buildRoster();
+  if (state === 'story') renderStory();
+  playSfx('counter');
+  $('#unlBtn').textContent = `✅ All ${ALL_KEYS.length} Unlocked`;
+};
+
+// ---------- Fighter & Game State ----------
+const mk = (x, dir, c) => ({
+  x, vx: 0, dir, c, hp: 100, st: 100, act: null, t: 0, stun: 0, ctr: 0,
+  sc: 0, flash: 0, gd: false, ph: 0, cd: 0, dashCd: 0, combo: 0, ct: 0, ko: false, kt: 0,
+  sweat: 0, ghosts: [], buf: null
+});
+const P = mk(250, 1, '#d32f2f'),
+      C = mk(650, -1, '#1565c0');
+
+let state = 'menu', R = 1, RT = 45, T = RT, pop = [], ban = null,
+    now = 0, endT = 0, hitStop = 0, shake = 0, pts = [], flashes = [],
+    crowdSurge = 0, ctrFlash = 0, ropeFlexL = 0, ropeFlexR = 0, lastBlip = 0;
+const held = new Set(),
+      cl = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function setSty(f, k, n) {
+  f.sty = STY[k] || STY.boxer;
+  f.m = f.sty.m;
+  f.c = f.sty.c;
+  f.name = n || f.sty.n;
+}
+
+function reset(full) {
+  for (const f of [P, C]) {
+    if (full) { f.hp = 100; f.sc = 0; }
+    else f.hp = Math.min(100, f.hp + 18);
+    Object.assign(f, { vx: 0, st: 100, act: null, stun: 0, ctr: 0, ko: false, kt: 0, combo: 0, gd: false, t: 0, dashCd: 0, ghosts: [], buf: null });
+  }
+  P.x = 250; C.x = 650;
+}
+
+function popup(f, txt, col) {
+  pop.push({ x: f.x, y: GY - 194, t: 0, txt, col: col || '#fff' });
+}
+
+function spawnDust(x, dir, n) {
+  for (let i = 0; i < (n || 6); i++) {
+    pts.push({
+      x: x + (Math.random() - 0.5) * 24,
+      y: GY - 3 - Math.random() * 5,
+      vx: -dir * (35 + Math.random() * 115) + (Math.random() - 0.5) * 40,
+      vy: -25 - Math.random() * 65,
+      t: 0,
+      l: 0.28 + Math.random() * 0.22,
+      c: 'rgba(235, 224, 198, 0.72)',
+      r: 2.2 + Math.random() * 2.4,
+      dust: 1
+    });
+  }
+}
+
+function start(f, kind, id, body, mvDir) {
+  if (state !== 'fight' || f.ko) return false;
+  if (f.act || f.stun > 0) {
+    // 140ms Input Buffering for responsive combo & counter-punch chaining
+    if (f === P && (!f.act || f.act.dur - f.t <= 0.16) && f.stun <= 0.14) {
+      f.buf = { kind, id, body: !!body, mvDir: mvDir || 0, exp: now + 0.15 };
+    }
+    return false;
+  }
+  if ((id === 'pivot' || id === 'stepin' || id === 'pull') && f.dashCd > 0) return false;
+  const d = kind === 'atk' ? M[id] : D[id];
+  if (!d) return false;
+
+  // Dynamic footwork momentum integration on punches
+  let lungeMod = 0;
+  if (kind === 'atk') {
+    const stepBias = mvDir || (f.vx * f.dir > 45 ? 1 : f.vx * f.dir < -45 ? -1 : 0);
+    if (stepBias > 0 && M[id].lunge >= 0) lungeMod = 12 * f.m.mv;
+    else if (stepBias < 0 && id === 'jab') lungeMod = -14 * f.m.mv;
+    if (lungeMod !== 0) spawnDust(f.x, lungeMod > 0 ? f.dir : -f.dir, 4);
+  }
+
+  f.act = { kind, id, dur: d.dur / 1000 / f.m.spd, body: !!body, done: false, seen: false, lungeMod };
+  f.t = 0;
+  f.gd = false;
+  if (kind === 'atk') {
+    f.st = Math.max(0, f.st - d.cost * (body ? 1.15 : 1));
+    playSfx(id === 'ki' ? 'ki' : 'whoosh');
+  } else if (id === 'stepin' || id === 'pull' || id === 'pivot') {
+    f.dashCd = id === 'pivot' ? 0.95 : 0.42;
+    f.st = Math.max(0, f.st - 3.5);
+    const burst = id === 'stepin' ? 375 : id === 'pull' ? -365 : (mvDir < 0 ? -310 : 280);
+    f.vx = f.dir * burst * (0.75 + 0.25 * f.m.mv);
+    spawnDust(f.x, burst > 0 ? f.dir : -f.dir, 8);
+    playSfx('dash');
+  } else {
+    playSfx('whoosh');
+  }
+  return true;
+}
+
+// ---------- Combat Resolution ----------
+function resolve(a, d, mv, act) {
+  const dist = Math.abs(a.x - d.x);
+  if (dist > mv.reach + a.m.reach) {
+    popup(a, 'MISS', '#9e9e9e');
+    a.stun = Math.max(a.stun, 0.08);
+    return;
+  }
+  const da = d.act && d.act.kind === 'def' ? d.act : null;
+  let id = da ? da.id : (d.gd ? 'guard' : null);
+  if (da) {
+    const p = d.t / da.dur, w = D[da.id].win;
+    if (p < w[0] || p > w[1]) id = null;
+  }
+  const head = !act.body, ty = mv.type;
+  let ev = null, mult = 1;
+
+  if (id === 'parry') ev = 'PARRIED!';
+  else if (id === 'slip' && head && (ty === 'straight' || ty === 'over')) ev = 'SLIPPED!';
+  else if (id === 'pull' && head && (ty === 'straight' || ty === 'hook' || ty === 'over')) ev = 'PULL COUNTER!';
+  else if (id === 'weave' && head && (ty === 'hook' || ty === 'over')) ev = 'WEAVED!';
+  else if (id === 'duck' && head && (ty === 'hook' || ty === 'over')) ev = 'DUCKED!';
+  else if (id === 'pivot') ev = 'PIVOT!';
+  else if (id === 'clinch') ev = 'CLINCH';
+  else if (id === 'roll') mult = ty === 'straight' ? 0.2 : 0.55;
+  else if (id === 'guard') mult = ty === 'upper' ? 0.48 : 0.32;
+  else if (id === 'duck' && ty === 'upper') mult = 1.3;
+
+  if (ev) {
+    d.ctr = d.m.ctrDur || 1.1;
+    a.stun = Math.max(a.stun, id === 'parry' ? 0.38 : 0.2);
+    if (id === 'clinch') a.st = Math.max(0, a.st - 8);
+    popup(d, ev, '#ffd54f');
+    a.combo = 0;
+    ctrFlash = 0.28;
+    playSfx('counter');
+    return;
+  }
+
+  if (d.act && d.act.kind === 'atk' && !d.act.done) mult *= 1.25;
+  const crit = a.ctr > 0;
+  const cMult = crit ? (a.m.ctrMult || 1.5) : 1;
+  let dmg = mv.dmg * mult * a.m.dmg / d.m.def * (a.st < 20 ? 0.72 : 1) * cMult;
+  a.ctr = 0;
+
+  if (act.body) {
+    d.hp -= dmg * 0.72;
+    d.st = Math.max(0, d.st - dmg * 1.65);
+  } else {
+    d.hp -= dmg;
+  }
+  d.hp = Math.max(0, d.hp);
+  a.sc += dmg;
+  a.combo++;
+  a.ct = 1.4;
+  d.flash = 0.24;
+
+  const blocked = mult <= 0.5;
+  fx(d, a, dmg, blocked, act.body, crit);
+  playSfx(blocked ? 'block' : (dmg >= 11 || crit ? 'heavy' : 'punch'));
+
+  if (!blocked) {
+    d.act = null;
+    d.t = 0;
+    d.stun = 0.14 + dmg / 68;
+    d.x += a.dir * dmg * 1.35;
+    if (d.x < 110) ropeFlexL = Math.max(ropeFlexL, 12);
+    if (d.x > W - 110) ropeFlexR = Math.max(ropeFlexR, 12);
+    if (dmg >= 11 || crit) {
+      hitStop = 0.048;
+      crowdSurge = Math.min(1.6, crowdSurge + 0.7);
+      if (crit) ctrFlash = 0.34;
+    }
+  } else {
+    d.x += a.dir * 4;
+  }
+
+  const tag = blocked ? 'BLOCK ' : crit ? 'COUNTER! ' : act.body ? 'BODY ' : '';
+  const col = blocked ? '#90caf9' : crit ? '#ff8a65' : '#fff';
+  popup(d, tag + '-' + dmg.toFixed(1), col);
+
+  if (d.hp <= 0) {
+    d.ko = true;
+    d.act = null;
+    hitStop = 0.1;
+    shake = 19;
+    crowdSurge = 2.2;
+    ctrFlash = 0.48;
+    playSfx('bell');
+  }
+}
+
+function upd(f, o, dt, inp) {
+  f.flash = Math.max(0, f.flash - dt);
+  f.stun = Math.max(0, f.stun - dt);
+  f.ctr = Math.max(0, f.ctr - dt);
+  f.cd = Math.max(0, f.cd - dt);
+  f.dashCd = Math.max(0, f.dashCd - dt);
+  if ((f.ct -= dt) <= 0) f.combo = 0;
+  if (f.ko) { f.kt += dt; return; }
+
+  // Execute buffered input as soon as fighter recovers
+  if (!f.act && f.stun <= 0 && f.buf) {
+    const b = f.buf;
+    f.buf = null;
+    if (now <= b.exp) start(f, b.kind, b.id, b.body, b.mvDir);
+  }
+
+  // Afterimage trail for agile / signature styles or high-speed footwork
+  const isAgile = f.sty.hair === 'hood' || f.sty.hair === 'headband' || f.sty.aura || f.sty.cyber || f.sty.drunk;
+  const isDashing = (f.act && (f.act.id === 'pivot' || f.act.id === 'stepin' || f.act.id === 'pull' || f.act.id === 'sman' || f.act.id === 'slip' || f.act.id === 'weave')) || Math.abs(f.vx) > 235 || (isAgile && Math.abs(f.vx) > 135);
+  if (isDashing && Math.random() < 0.55) {
+    f.ghosts.push({ x: f.x, t: 0, c: f.sty.trim || f.c });
+  }
+  for (const gh of f.ghosts) gh.t += dt;
+  f.ghosts = f.ghosts.filter(gh => gh.t < 0.24);
+
+  f.st = Math.min(100, f.st + (f.act || f.gd ? 3.5 : 12.5 * f.m.rg) * dt);
+  const dist = Math.abs(o.x - f.x);
+
+  if (f.act) {
+    const a = f.act;
+    f.t += dt;
+    if (a.kind === 'atk') {
+      const m = M[a.id];
+      const totalLunge = m.lunge + (a.lungeMod || 0);
+      if (f.t < a.dur * 0.4) {
+        const lvx = f.dir * totalLunge / (a.dur * 0.4);
+        f.x += lvx * dt;
+        f.vx = lvx * 0.55;
+      } else {
+        f.vx *= Math.pow(0.001, dt);
+      }
+      if (!a.done && f.t >= a.dur * 0.4) {
+        a.done = true;
+        resolve(f, o, m, a);
+      }
+    } else if (a.id === 'stepin' || a.id === 'pull' || a.id === 'pivot') {
+      f.x += f.vx * dt;
+      f.vx *= Math.pow(0.015, dt);
+      f.ph += Math.abs(f.vx) * 0.045 * dt;
+    } else {
+      f.vx *= Math.pow(0.001, dt);
+    }
+    if (a.id === 'clinch') {
+      if (dist > 58 && dist < 170) f.x += f.dir * 220 * dt;
+      if (dist < 85) o.st = Math.max(0, o.st - 10 * dt);
+    }
+    if (f.t >= a.dur) { f.act = null; f.t = 0; }
+  } else if (f.stun <= 0) {
+    // Responsive boxing footwork acceleration, directional speed & high-traction braking
+    const advSpeed = 166 * f.m.mv * (f.gd ? 0.62 : 1);
+    const retSpeed = 136 * f.m.mv * (f.gd ? 0.62 : 1);
+    const targetVx = inp.mv > 0 ? f.dir * advSpeed : inp.mv < 0 ? -f.dir * retSpeed : 0;
+    const accel = inp.mv !== 0 ? 1550 * f.m.mv : 1950;
+    if (f.vx < targetVx) f.vx = Math.min(targetVx, f.vx + accel * dt);
+    else if (f.vx > targetVx) f.vx = Math.max(targetVx, f.vx - accel * dt);
+
+    f.x += f.vx * dt;
+    f.ph += (Math.abs(f.vx) * 0.068 + 2.3) * dt;
+  } else {
+    f.vx *= Math.pow(0.002, dt);
+  }
+
+  if (f.x <= 56) { f.x = 56; f.vx = Math.max(0, f.vx); ropeFlexL = Math.max(ropeFlexL, 5); }
+  if (f.x >= W - 56) { f.x = W - 56; f.vx = Math.min(0, f.vx); ropeFlexR = Math.max(ropeFlexR, 5); }
+  if (Math.abs(f.x - o.x) < 56) {
+    f.x = o.x - f.dir * 56;
+    if (f.vx * f.dir > 0) f.vx = 0;
+  }
+}
+
+// ---------- AI Logic ----------
+let DIFF = { re: 0.42, ag: 0.55 };
+const DF = [
+  { re: 0.22, ag: 0.42 },
+  { re: 0.44, ag: 0.58 },
+  { re: 0.68, ag: 0.78 }
+];
+const ai = { tk: 0, hold: 0, mv: 0, mvT: 0, plan: [], gap: 0 };
+
+function aiThink(f, o, dt) {
+  ai.hold -= dt; ai.tk -= dt; ai.gap -= dt; ai.mvT -= dt;
+  if (ai.mvT <= 0) ai.mv = 0;
+  const dist = Math.abs(o.x - f.x);
+
+  if (o.act && !o.act.seen && o.t < o.act.dur * 0.4) {
+    const oa = o.act;
+    if (oa.kind === 'atk' && dist < M[oa.id].reach + 60) {
+      oa.seen = true;
+      if (Math.random() < DIFF.re && !f.act && f.stun <= 0) {
+        const ty = M[oa.id].type;
+        let opt = oa.body ? ['guard', 'guard', 'clinch'] :
+                  ty === 'straight' ? ['slip', 'parry', 'pull', 'guard', 'roll'] :
+                  ty === 'hook' ? ['weave', 'duck', 'pull', 'guard'] :
+                  ty === 'upper' ? ['guard', 'pivot', 'roll'] : ['slip', 'weave', 'duck'];
+        if (f.st < 30) opt.push('clinch');
+        const c = opt[Math.random() * opt.length | 0];
+        if (c === 'guard') ai.hold = 0.55;
+        else start(f, 'def', c, false);
+      }
+    }
+  }
+
+  if (!f.act && f.stun <= 0 && ai.plan.length && ai.gap <= 0) {
+    const s = ai.plan.shift();
+    start(f, 'atk', s.id, s.body);
+    ai.gap = 0.08 + Math.random() * 0.16;
+  }
+
+  if (ai.tk <= 0 && !f.act && f.stun <= 0 && !ai.plan.length) {
+    ai.tk = 0.24 + Math.random() * 0.18;
+    if (dist > 188) {
+      ai.mv = 1; ai.mvT = 0.38;
+    } else if (dist < 76 && Math.random() < 0.45) {
+      if (Math.random() < 0.3 && f.st < 55) start(f, 'def', 'clinch');
+      else { ai.mv = -1; ai.mvT = 0.25; }
+    } else if (Math.random() < DIFF.ag) {
+      const ks = Object.keys(M).filter(k => k !== 'sman' && k !== 'check' && k !== 'ki' && M[k].reach >= dist - 5);
+      if (dist > 168 && Math.random() < 0.32) {
+        ai.plan = [{ id: f.sty.ki ? 'ki' : 'sman', body: false }];
+      } else if (ks.length) {
+        const n = 1 + (Math.random() * 3 | 0);
+        ai.plan = [];
+        for (let i = 0; i < n; i++) {
+          ai.plan.push({ id: ks[Math.random() * ks.length | 0], body: Math.random() < 0.3 });
+        }
+      } else {
+        ai.mv = 1; ai.mvT = 0.28;
+      }
+    } else {
+      ai.hold = 0.38;
+    }
+  }
+  return { mv: ai.mv, guard: ai.hold > 0 };
+}
+
+// ---------- Visuals, Arena & Boxer Rendering ----------
+function sh(h, a) {
+  const n = parseInt(h.slice(1), 16);
+  return `rgb(${cl((n >> 16) + a, 0, 255)},${cl(((n >> 8) & 255) + a, 0, 255)},${cl((n & 255) + a, 0, 255)})`;
+}
+function ln(x1, y1, x2, y2) {
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+}
+function rr(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+function tx(t, x, y, s, c, al) {
+  g.textAlign = al || 'center';
+  g.font = '900 ' + s + 'px Inter, system-ui, sans-serif';
+  g.lineWidth = Math.max(3, s / 6);
+  g.strokeStyle = 'rgba(0,0,0,.9)';
+  g.strokeText(t, x, y);
+  g.fillStyle = c;
+  g.fillText(t, x, y);
+}
+
+function fx(d, a, dmg, blk, body, crit) {
+  a.hits = (a.hits || 0) + 1;
+  a.best = Math.max(a.best || 0, a.combo);
+  const x = d.x, y = GY - (body ? 98 : 150), n = 12 + (dmg * 1.5 | 0);
+  shake = Math.max(shake, Math.min(17, dmg * (crit ? 1.35 : 0.95)));
+  for (let i = 0; i < n; i++) {
+    const isSweat = !blk && i % 2 === 0;
+    pts.push({
+      x, y,
+      vx: a.dir * (85 + Math.random() * 340),
+      vy: -210 + Math.random() * 240,
+      t: 0,
+      l: 0.42 + Math.random() * 0.36,
+      c: blk ? '#90caf9' : isSweat ? '#e1f5fe' : crit ? '#ffab40' : '#fff59d',
+      r: isSweat ? 2.6 : 2.2 + Math.random() * 2.8
+    });
+  }
+  // Dual shockwave rings on clean hits
+  pts.push({
+    x, y, vx: 0, vy: 0, t: 0, l: 0.32, ring: 1,
+    c: blk ? '#90caf9' : crit ? '#ff8a65' : '#ffd54f', r: 0
+  });
+  if (!blk && (dmg >= 8.5 || crit)) {
+    pts.push({
+      x, y, vx: 0, vy: 0, t: -0.04, l: 0.36, ring: 1,
+      c: '#ffffff', r: 0
+    });
+  }
+}
+
+function parts(dt) {
+  for (const p of pts) {
+    p.t += dt;
+    if (p.t < 0) continue;
+    if (!p.ring) {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += (p.dust ? 140 : 580) * dt;
+    }
+    const al = Math.max(0, 1 - p.t / p.l);
+    g.globalAlpha = al;
+    if (p.ring) {
+      g.strokeStyle = p.c;
+      g.lineWidth = 4.5 * al;
+      g.beginPath();
+      g.arc(p.x, p.y, 12 + p.t * 270, 0, 7);
+      g.stroke();
+    } else {
+      g.fillStyle = p.c;
+      g.beginPath();
+      g.arc(p.x, p.y, p.r * (p.dust ? 1 + p.t * 2.2 : 1), 0, 7);
+      g.fill();
+    }
+  }
+  g.globalAlpha = 1;
+  pts = pts.filter(p => p.t < p.l);
+}
+
+function bg() {
+  // Deep Arena Bowl & Atmospheric Horizon
+  const wl = g.createLinearGradient(0, 0, 0, GY);
+  wl.addColorStop(0, '#030308');
+  wl.addColorStop(0.4, '#0f0c20');
+  wl.addColorStop(0.82, '#1c1534');
+  wl.addColorStop(1, '#291e45');
+  g.fillStyle = wl;
+  g.fillRect(0, 0, W, H);
+
+  // Upper Arena Structural Steel Trusses & Catwalk
+  g.fillStyle = '#07070f';
+  g.fillRect(0, 0, W, 14);
+  g.strokeStyle = 'rgba(255, 255, 255, 0.065)';
+  g.lineWidth = 2;
+  for (let x = 0; x < W; x += 50) {
+    ln(x, 0, x + 25, 36);
+    ln(x + 25, 36, x + 50, 0);
+  }
+
+  // Hanging Championship Arena Banners
+  const banners = [
+    { x: 96, t1: 'WORLD', t2: 'TITLE', c: '#b71c1c' },
+    { x: 245, t1: 'HEAVY', t2: 'WEIGHT', c: '#1a237e' },
+    { x: W - 245, t1: 'UNDIS', t2: 'PUTED', c: '#1a237e' },
+    { x: W - 96, t1: 'RING', t2: 'FURY', c: '#b71c1c' }
+  ];
+  for (const b of banners) {
+    g.fillStyle = b.c;
+    g.beginPath();
+    g.moveTo(b.x - 24, 14);
+    g.lineTo(b.x + 24, 14);
+    g.lineTo(b.x + 24, 62);
+    g.lineTo(b.x, 72);
+    g.lineTo(b.x - 24, 62);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = '#ffd54f';
+    g.lineWidth = 1.2;
+    g.stroke();
+    g.fillStyle = '#ffd54f';
+    g.font = '800 8px Oswald, sans-serif';
+    g.textAlign = 'center';
+    g.fillText(b.t1, b.x, 34);
+    g.fillText(b.t2, b.x, 46);
+  }
+
+  // Center Arena Jumbotron & Glowing LED Ribbon Board
+  g.fillStyle = '#090913';
+  rr(W / 2 - 180, 46, 360, 36, 7);
+  g.fill();
+  g.strokeStyle = 'rgba(255, 213, 79, 0.5)';
+  g.lineWidth = 1.5;
+  g.stroke();
+
+  g.save();
+  rr(W / 2 - 176, 50, 352, 28, 5);
+  g.clip();
+  const ledGrad = g.createLinearGradient(W / 2 - 176, 0, W / 2 + 176, 0);
+  ledGrad.addColorStop(0, 'rgba(229, 57, 53, 0.28)');
+  ledGrad.addColorStop(0.5, 'rgba(255, 193, 7, 0.25)');
+  ledGrad.addColorStop(1, 'rgba(30, 136, 229, 0.28)');
+  g.fillStyle = ledGrad;
+  g.fillRect(W / 2 - 176, 50, 352, 28);
+
+  g.font = '800 12px Oswald, Inter, sans-serif';
+  g.fillStyle = '#ffe082';
+  g.textAlign = 'center';
+  const ticker = state === 'fight'
+    ? `★ ROUND ${R} · ${P.name} vs ${C.name} · LIVE ON PAY-PER-VIEW ★`
+    : '★ WORLD HEAVYWEIGHT CHAMPIONSHIP · LIVE ON PAY-PER-VIEW ★';
+  g.fillText(ticker, W / 2, 68);
+  g.restore();
+
+  // VIP Skybox Windows & Illuminated Stadium Aisles
+  g.fillStyle = 'rgba(6, 5, 12, 0.9)';
+  g.fillRect(0, 90, W, 92);
+  g.strokeStyle = 'rgba(255, 213, 79, 0.2)';
+  g.lineWidth = 1.5;
+  ln(0, 92, W, 92);
+  for (let bx = 40; bx < W - 40; bx += 140) {
+    g.fillStyle = 'rgba(255, 224, 130, 0.06)';
+    rr(bx, 96, 95, 14, 3);
+    g.fill();
+  }
+
+  // Tiered Cheering Arena Crowd
+  const excite = (state === 'fight' && (P.combo > 1 || C.stun > 0 || P.stun > 0)) ? 1 : 0;
+  for (let r = 0; r < 3; r++) {
+    const cnt = 38;
+    for (let i = 0; i < cnt; i++) {
+      const x = i * 25 + (r % 2 ? 11 : 0);
+      const wave = Math.sin(now * (4 + crowdSurge * 8 + excite * 6) + i * 0.65 + r) * (2.2 + crowdSurge * 4 + excite * 2.5);
+      const y = 112 + r * 21 + wave;
+      g.fillStyle = `hsl(${(i * 47 + r * 65) % 360}, 18%, ${6 + r * 3.5}%)`;
+      g.beginPath();
+      g.arc(x, y, 8.8, 0, 7);
+      g.fill();
+      g.fillRect(x - 11, y + 6, 22, 42);
+      if ((crowdSurge > 0.35 || excite) && (i + r) % 4 === 0) {
+        g.strokeStyle = g.fillStyle;
+        g.lineWidth = 3;
+        ln(x - 8, y + 8, x - 12, y - 6);
+        ln(x + 8, y + 8, x + 12, y - 6);
+      }
+    }
+  }
+
+  // Camera Flashes & Ringside Photographers
+  if (Math.random() < 0.09 + crowdSurge * 0.16) {
+    flashes.push({ x: 30 + Math.random() * (W - 60), y: 100 + Math.random() * 66, t: 0 });
+  }
+  for (const fl of flashes) {
+    fl.t += 0.032;
+    const al = Math.max(0, 1 - fl.t * 4.2);
+    const rg = g.createRadialGradient(fl.x, fl.y, 1, fl.x, fl.y, 10 + fl.t * 28);
+    rg.addColorStop(0, `rgba(255, 255, 255, ${al})`);
+    rg.addColorStop(0.5, `rgba(200, 235, 255, ${al * 0.5})`);
+    rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    g.fillStyle = rg;
+    g.beginPath();
+    g.arc(fl.x, fl.y, 10 + fl.t * 28, 0, 7);
+    g.fill();
+  }
+  flashes = flashes.filter(fl => fl.t < 0.24);
+
+  // Volumetric Overhead Spotlights with Lens Flare Housings
+  for (const sx of [185, 450, 715]) {
+    const c = g.createLinearGradient(sx, 0, sx, GY);
+    c.addColorStop(0, 'rgba(255, 246, 218, 0.34)');
+    c.addColorStop(0.65, 'rgba(255, 240, 200, 0.11)');
+    c.addColorStop(1, 'rgba(255, 240, 200, 0)');
+    g.fillStyle = c;
+    g.beginPath();
+    g.moveTo(sx - 14, 14);
+    g.lineTo(sx + 14, 14);
+    g.lineTo(sx + 172, GY);
+    g.lineTo(sx - 172, GY);
+    g.fill();
+
+    g.fillStyle = '#1b1b26';
+    rr(sx - 15, 8, 30, 10, 3);
+    g.fill();
+    const bulb = g.createRadialGradient(sx, 17, 1, sx, 17, 24);
+    bulb.addColorStop(0, '#ffffff');
+    bulb.addColorStop(0.35, 'rgba(255, 238, 170, 0.88)');
+    bulb.addColorStop(1, 'rgba(255, 238, 170, 0)');
+    g.fillStyle = bulb;
+    g.beginPath();
+    g.arc(sx, 17, 24, 0, 7);
+    g.fill();
+  }
+
+  // Ring Canvas Floor with Woven Texture & Spotlight Pools
+  const fl = g.createLinearGradient(0, GY, 0, H);
+  fl.addColorStop(0, '#e5d7b2');
+  fl.addColorStop(0.24, '#cbb98b');
+  fl.addColorStop(0.75, '#9e8b5f');
+  fl.addColorStop(1, '#685836');
+  g.fillStyle = fl;
+  g.fillRect(0, GY, W, H - GY);
+
+  g.strokeStyle = 'rgba(90, 75, 45, 0.12)';
+  g.lineWidth = 1;
+  for (let y = GY + 6; y < H; y += 8) ln(0, y, W, y);
+
+  // Ring Apron Skirting & Glowing LED Apron Strip
+  g.fillStyle = '#7f1414';
+  g.fillRect(0, GY, W, 9);
+  g.fillStyle = '#ffd54f';
+  g.fillRect(0, GY + 8, W, 2.5);
+  g.fillStyle = '#11111c';
+  g.fillRect(0, GY + 10.5, W, 4);
+
+  // Center Canvas Championship Medallion Logo
+  g.save();
+  g.translate(W / 2, GY + 35);
+  g.scale(1, 0.26);
+  g.strokeStyle = 'rgba(183, 28, 28, 0.45)';
+  g.lineWidth = 9;
+  g.beginPath();
+  g.arc(0, 0, 152, 0, 7);
+  g.stroke();
+  g.strokeStyle = 'rgba(255, 193, 7, 0.35)';
+  g.lineWidth = 3;
+  g.beginPath();
+  g.arc(0, 0, 134, 0, 7);
+  g.stroke();
+  g.font = '900 84px Bebas Neue, Inter, sans-serif';
+  g.textAlign = 'center';
+  g.fillStyle = 'rgba(183, 28, 28, 0.4)';
+  g.fillText('RING FURY', 0, 26);
+  g.restore();
+
+  // Metallic Corner Posts with Chrome Caps & 4 Physically Flexing Ropes
+  const rc = ['#e53935', '#fafafa', '#1e88e5', '#ffca28'];
+  for (const px of [6, W - 20]) {
+    const pg = g.createLinearGradient(px, 0, px + 14, 0);
+    pg.addColorStop(0, '#888');
+    pg.addColorStop(0.4, '#e0e0e0');
+    pg.addColorStop(0.65, '#333');
+    pg.addColorStop(1, '#111');
+    g.fillStyle = pg;
+    g.fillRect(px, 166, 14, GY - 166);
+    g.fillStyle = '#ffd54f';
+    rr(px - 2, 162, 18, 7, 3);
+    g.fill();
+  }
+
+  const vibL = Math.sin(now * 42) * ropeFlexL;
+  const vibR = Math.sin(now * 42) * ropeFlexR;
+  for (let i = 0; i < 4; i++) {
+    const y = 184 + i * 36;
+    const sag = 8 + (vibL + vibR) * 0.45;
+    for (const [w, c, o] of [[8.5, 'rgba(0,0,0,.55)', 0], [4.6, rc[i], 0], [1.4, 'rgba(255,255,255,.72)', -1.4]]) {
+      g.strokeStyle = c;
+      g.lineWidth = w;
+      g.beginPath();
+      g.moveTo(20, y + o);
+      g.quadraticCurveTo(W / 2, y + sag + o, W - 20, y + o);
+      g.stroke();
+    }
+    g.fillStyle = '#c62828';
+    rr(3, y - 8, 24, 16, 4);
+    g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.28)';
+    g.lineWidth = 1;
+    g.stroke();
+
+    g.fillStyle = '#1565c0';
+    rr(W - 27, y - 8, 24, 16, 4);
+    g.fill();
+    g.stroke();
+  }
+}
+
+function vig() {
+  const v = g.createRadialGradient(W / 2, H / 2, H * 0.48, W / 2, H / 2, H * 1.04);
+  v.addColorStop(0, 'rgba(0,0,0,0)');
+  v.addColorStop(1, 'rgba(0,0,0,.58)');
+  g.fillStyle = v;
+  g.fillRect(0, 0, W, H);
+
+  // Floating atmospheric arena dust motes in spotlights
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 42; i++) {
+    const x = (i * 97 + now * (8 + i % 5 * 3)) % W,
+          y = (i * 53 + Math.sin(now * .7 + i) * 20 + now * (5 + i % 4 * 2)) % GY;
+    g.fillStyle = `rgba(255, 238, 195, ${0.05 + 0.055 * Math.sin(now * 2 + i)})`;
+    g.beginPath();
+    g.arc(x, y, 1 + i % 3 * 0.6, 0, 7);
+    g.fill();
+  }
+  g.globalCompositeOperation = 'soft-light';
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, 'rgba(80, 110, 255, 0.26)');
+  gr.addColorStop(1, 'rgba(255, 140, 60, 0.26)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, W, H);
+  g.restore();
+
+  if (hitStop > 0) {
+    g.fillStyle = 'rgba(255, 255, 255, 0.16)';
+    g.fillRect(0, 0, W, H);
+  }
+  if (ctrFlash > 0) {
+    g.fillStyle = `rgba(255, 213, 79, ${ctrFlash * 0.38})`;
+    g.fillRect(0, 0, W, H);
+  }
+}
+
+function pose(f) {
+  const sway = f.sty.drunk ? Math.sin(now * 3.8) * 7 : 0;
+  const velRel = cl((f.vx || 0) * f.dir / 220, -1.2, 1.2);
+  const br = Math.sin(now * 5.2 + f.dir) * 2.6;
+  const bounce = Math.abs(Math.sin(now * 6.5 + f.dir)) * (2.1 + Math.abs(velRel) * 1.4);
+  let hx = sway * 0.65 + velRel * 3.5,
+      hy = bounce + Math.abs(sway) * 0.4,
+      lean = sway * 0.85 + velRel * 6.5,
+      twist = sway * 0.03,
+      rollSh = 0,
+      al = 1,
+      L = [36, -138 + br + bounce * 0.6],
+      R = [21, -126 + br + bounce * 0.6],
+      trail = null,
+      lAngOv = null,
+      rAngOv = null;
+  if (f.gd) { L = [40, -151]; R = [33, -141]; hy = 9; lean = 4 + velRel * 3; }
+  if (f.stun > 0 || f.flash > 0) { hx = -16; lean = -10; twist = -0.35; }
+  const a = f.act;
+  if (a) {
+    const p = Math.min(1, f.t / a.dur);
+    if (a.kind === 'atk') {
+      const m = M[a.id];
+      const b = m.h ? [21, -126] : [36, -138];
+      const ty = m.ty + (a.body ? (m.up ? 34 : 54) : 0);
+
+      // 3-phase boxing kinematics: crisp chamber/wind-up -> explosive snap -> tight guard recoil
+      let e = 0, chamber = 0;
+      if (p < 0.16) {
+        chamber = Math.sin((p / 0.16) * Math.PI * 0.5);
+        e = -0.14 * chamber;
+      } else if (p < 0.42) {
+        const t2 = (p - 0.16) / 0.26;
+        e = -0.14 * (1 - t2) + (1 - Math.pow(1 - t2, 3)) * 1.04;
+      } else {
+        const t3 = (p - 0.42) / 0.58;
+        e = 1.04 * Math.pow(1 - t3, 1.85);
+      }
+
+      let x = b[0] + (m.tx - b[0]) * e;
+      let y = b[1] + (ty - b[1]) * e;
+      const pts = [];
+
+      // Distinct biomechanical trajectories per punch class
+      if (m.arc) {
+        // Horizontal sweeping hook arc
+        const swing = Math.sin(Math.max(0, e) * Math.PI);
+        x += swing * 18;
+        y -= swing * 13;
+        if (m.h) rAngOv = 0.25 - swing * 0.65;
+        else lAngOv = 0.25 - swing * 0.65;
+        for (let i = 0; i <= 6; i++) {
+          const s = (i / 6) * Math.max(0, e);
+          const sw2 = Math.sin(s * Math.PI);
+          pts.push([b[0] + (m.tx - b[0]) * s + sw2 * 18, b[1] + (ty - b[1]) * s - sw2 * 13]);
+        }
+      } else if (m.up) {
+        // Dip & vertical rising uppercut scoop
+        const scoop = Math.sin(Math.max(0, e) * Math.PI);
+        x -= scoop * 12;
+        y += scoop * 36;
+        hy += (chamber * 10 + scoop * 14);
+        if (m.h) rAngOv = -1.15 * Math.max(0, e);
+        else lAngOv = -1.15 * Math.max(0, e);
+        for (let i = 0; i <= 6; i++) {
+          const s = (i / 6) * Math.max(0, e);
+          const sc2 = Math.sin(s * Math.PI);
+          pts.push([b[0] + (m.tx - b[0]) * s - sc2 * 12, b[1] + (ty - b[1]) * s + sc2 * 36]);
+        }
+      } else if (a.id === 'over') {
+        // Looping overhand arc over the opponent's guard
+        const loop = Math.sin(Math.max(0, e) * Math.PI);
+        x += loop * 10;
+        y -= loop * 34;
+        hy += Math.max(0, e) * 14;
+        rAngOv = 0.45 * Math.max(0, e);
+        for (let i = 0; i <= 6; i++) {
+          const s = (i / 6) * Math.max(0, e);
+          const lp2 = Math.sin(s * Math.PI);
+          pts.push([b[0] + (m.tx - b[0]) * s + lp2 * 10, b[1] + (ty - b[1]) * s - lp2 * 34]);
+        }
+      } else if (a.id === 'sman') {
+        // Superman punch: rear-leg chamber hop + downward spear
+        const hop = Math.sin(Math.min(1, p / 0.65) * Math.PI);
+        hy -= hop * 24;
+        y -= hop * 14;
+        rAngOv = 0.2 * Math.max(0, e);
+        pts.push([b[0], b[1] - hop * 10], [x, y]);
+      } else if (a.id === 'ki') {
+        // Two-hand energy gather -> forward palm thrust
+        const push = Math.max(0, e);
+        L = [32 + push * 34, -135];
+        R = [28 + push * 38, -135];
+        lAngOv = -0.35;
+        rAngOv = -0.35;
+      } else {
+        // Crisp straight jab / cross snap
+        pts.push([b[0], b[1]], [x, y]);
+      }
+
+      if (a.id !== 'ki') {
+        if (m.h) {
+          R = [x, y];
+          // Non-punching lead hand tucks tightly to protect the chin
+          L = [34 - Math.max(0, e) * 8, -145 + hy * 0.35];
+        } else {
+          L = [x, y];
+          // Non-punching rear hand tucks tightly by the jaw
+          R = [24 - Math.max(0, e) * 4, -142 + hy * 0.35];
+        }
+      }
+
+      const dirSign = m.lunge < 0 ? -1 : 1;
+      lean = Math.max(0, e) * (m.lunge < 0 ? -10 : m.h ? 19 : 11) - chamber * 5 * dirSign;
+      twist = Math.max(0, e) * (m.h ? 0.72 : -0.48) + chamber * (m.h ? -0.25 : 0.2);
+      if (a.body) hy += Math.max(0, e) * 26;
+      if (p > 0.14 && p < 0.68 && pts.length > 1) trail = pts;
+    } else {
+      const e = Math.sin(p * Math.PI);
+      if (a.id === 'parry') {
+        L = [38 + 32 * e, -138];
+        R = [26, -144];
+        lAngOv = -0.55 * e;
+        twist = -0.34 * e;
+      } else if (a.id === 'slip') {
+        hx = -21 * e; hy = 10 * e; lean = -9 * e; twist = -0.45 * e;
+        L = [36, -144 + hy * 0.4]; R = [26, -138 + hy * 0.4];
+      } else if (a.id === 'pull') {
+        hx = -24 * e; hy = 5 * e; lean = -16 * e;
+        L = [46, -142]; R = [26, -136];
+      } else if (a.id === 'stepin') {
+        hx = 11 * e; hy = 10 * e; lean = 15 * e;
+        L = [40, -142]; R = [26, -132];
+      } else if (a.id === 'weave') {
+        hy = 44 * e; hx = Math.sin(p * Math.PI * 2) * -17; twist = Math.cos(p * Math.PI) * 0.42;
+        L = [38, -136 + hy * 0.45]; R = [28, -130 + hy * 0.45];
+      } else if (a.id === 'duck') {
+        hy = 64 * e; lean = 12 * e;
+        L = [40, -130 + hy * 0.5]; R = [34, -120 + hy * 0.5];
+      } else if (a.id === 'roll') {
+        hx = -9 * e; rollSh = e; twist = 0.82 * e;
+        L = [36, -150]; R = [26, -132];
+      } else if (a.id === 'clinch') {
+        L = [54, -112]; R = [50, -120]; hy = 10;
+      } else if (a.id === 'pivot') {
+        hx = -12 * e; lean = -8 * e; al = 0.58;
+      }
+    }
+  }
+  return { hx, hy, lean, twist, rollSh, L, R, al, br, trail, lAngOv, rAngOv };
+}
+  if (f.stun > 0 || f.flash > 0) { hx = -16; lean = -10; twist = -0.35; }
+  const a = f.act;
+  if (a) {
+    const p = Math.min(1, f.t / a.dur);
+    if (a.kind === 'atk') {
+      const m = M[a.id],
+            e = p < 0.4 ? Math.sin(p / 0.4 * Math.PI / 2) : Math.cos((p - 0.4) / 0.6 * Math.PI / 2);
+      const ty = m.ty + (a.body ? (m.up ? 32 : 55) : 0),
+            b = m.h ? [21, -126] : [36, -138];
+      let x = b[0] + (m.tx - b[0]) * e,
+          y = b[1] + (ty - b[1]) * e;
+      if (m.arc) y -= Math.sin(e * Math.PI) * 16;
+      if (m.up) y += Math.sin(e * Math.PI) * 40;
+      if (a.id === 'over') y -= Math.sin(e * Math.PI) * 26;
+      if (m.h) R = [x, y]; else L = [x, y];
+      lean = e * (m.lunge < 0 ? -9 : m.h ? 18 : 10);
+      twist = e * (m.h ? 0.65 : -0.45);
+      if (a.body) hy += e * 22;
+    } else {
+      const e = Math.sin(p * Math.PI);
+      if (a.id === 'parry') { L = [36 + 34 * e, -136]; twist = -0.3 * e; }
+      else if (a.id === 'slip') { hx = -19 * e; hy = 8 * e; lean = -7 * e; twist = -0.4 * e; }
+      else if (a.id === 'pull') { hx = -22 * e; hy = 4 * e; lean = -14 * e; L = [44, -142]; R = [26, -132]; }
+      else if (a.id === 'stepin') { hx = 10 * e; hy = 9 * e; lean = 14 * e; }
+      else if (a.id === 'weave') { hy = 41 * e; hx = Math.sin(p * Math.PI * 2) * -16; twist = Math.cos(p * Math.PI) * 0.4; }
+      else if (a.id === 'duck') { hy = 62 * e; lean = 11 * e; L = [40, -130 + hy * 0.5]; R = [34, -120 + hy * 0.5]; }
+      else if (a.id === 'roll') { hx = -8 * e; rollSh = e; twist = 0.75 * e; L = [36, -148]; R = [26, -132]; }
+      else if (a.id === 'clinch') { L = [52, -112]; R = [48, -120]; hy = 10; }
+      else if (a.id === 'pivot') { hx = -12 * e; lean = -8 * e; al = 0.58; }
+    }
+  }
+  return { hx, hy, lean, twist, rollSh, L, R, al, br };
+}
+
+function limbChain(pts, radii, c, sweat) {
+  g.save();
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+    const r1 = radii[i], r2 = radii[i + 1];
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+    const mx = (x1 + x2) * 0.5 + ux * len * 0.08;
+    const my = (y1 + y2) * 0.5 + uy * len * 0.08;
+    const rm = (r1 + r2) * 0.5 * 1.18;
+
+    g.beginPath();
+    g.moveTo(x1 + nx * r1, y1 + ny * r1);
+    g.quadraticCurveTo(mx + nx * rm, my + ny * rm, x2 + nx * r2, y2 + ny * r2);
+    g.arc(x2, y2, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
+    g.quadraticCurveTo(mx - nx * rm, my - ny * rm, x1 - nx * r1, y1 - ny * r1);
+    g.arc(x1, y1, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
+    g.closePath();
+
+    const grd = g.createLinearGradient(mx - nx * rm, my - ny * rm, mx + nx * rm, my + ny * rm);
+    grd.addColorStop(0, sh(c, -44));
+    grd.addColorStop(0.32, c);
+    grd.addColorStop(0.72, sh(c, 32));
+    grd.addColorStop(1, sh(c, -18));
+    g.fillStyle = grd;
+    g.fill();
+
+    g.lineWidth = 1.5;
+    g.strokeStyle = sh(c, -58);
+    g.stroke();
+
+    // Specular skin & sweat rim highlight
+    g.strokeStyle = `rgba(255, 248, 240, ${0.18 + (sweat || 0) * 0.28})`;
+    g.lineWidth = Math.max(1.2, r1 * 0.24);
+    g.beginPath();
+    g.moveTo(x1 + ux * r1 * 0.4 + nx * r1 * 0.36, y1 + uy * r1 * 0.4 + ny * r1 * 0.36);
+    g.quadraticCurveTo(mx + nx * rm * 0.46, my + ny * rm * 0.46, x2 - ux * r2 * 0.4 + nx * r2 * 0.36, y2 - uy * r2 * 0.4 + ny * r2 * 0.36);
+    g.stroke();
+  }
+  g.restore();
+}
+
+function ik(sx, sy, tx, ty, l, s) {
+  const dx = tx - sx, dy = ty - sy, r = Math.hypot(dx, dy) || 1,
+        d = Math.min(r, 2 * l - 0.5), a = d / 2,
+        h = Math.sqrt(Math.max(0, l * l - a * a)), ux = dx / r, uy = dy / r;
+  return [sx + ux * a - uy * h * s, sy + uy * a + ux * h * s];
+}
+
+function boot(fx, fy, c, trim, rear, tilt) {
+  g.save();
+  g.translate(fx, fy);
+  g.rotate(tilt || 0);
+  if (rear) g.globalAlpha *= 0.95;
+  const bc = rear ? sh(c, -28) : c;
+
+  g.fillStyle = '#121218';
+  g.beginPath();
+  g.moveTo(-13, 0);
+  g.lineTo(20, 0);
+  g.quadraticCurveTo(23, -3, 19, -5);
+  g.lineTo(-13, -5);
+  g.closePath();
+  g.fill();
+
+  const bgd = g.createLinearGradient(-12, -25, 19, -2);
+  bgd.addColorStop(0, sh(bc, -38));
+  bgd.addColorStop(0.5, bc);
+  bgd.addColorStop(1, sh(bc, 32));
+  g.fillStyle = bgd;
+  g.strokeStyle = '#0e0e12';
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.moveTo(-12, -4);
+  g.lineTo(-10, -24);
+  g.lineTo(3.5, -24);
+  g.lineTo(6.5, -12.5);
+  g.quadraticCurveTo(19, -11.5, 21, -4);
+  g.closePath();
+  g.fill();
+  g.stroke();
+
+  g.fillStyle = trim || '#fff';
+  g.fillRect(-10, -24, 13.5, 3.8);
+  g.fillStyle = 'rgba(255,255,255,.26)';
+  g.beginPath();
+  g.ellipse(14, -6.5, 5.5, 2.2, 0.2, 0, 7);
+  g.fill();
+
+  g.strokeStyle = '#f8f9fa';
+  g.lineWidth = 1.35;
+  for (let i = 0; i < 3; i++) {
+    const ly = -19 + i * 4.2;
+    ln(1, ly, 6.5, ly + 1.5);
+    ln(6.5, ly, 1, ly + 1.5);
+  }
+  g.restore();
+}
+
+function glove(x, y, c, ang, rear) {
+  g.save();
+  g.translate(x, y);
+  g.rotate(ang || 0);
+  const gc = rear ? sh(c, -26) : c;
+
+  g.fillStyle = '#eceff1';
+  g.strokeStyle = '#263238';
+  g.lineWidth = 1.4;
+  rr(-17, -6.5, 9.5, 13, 2.5);
+  g.fill(); g.stroke();
+
+  g.fillStyle = sh(gc, -24);
+  rr(-11.5, -7.8, 8.5, 15.6, 3);
+  g.fill(); g.stroke();
+  g.fillStyle = '#ffd54f';
+  g.fillRect(-9.5, -4, 4.5, 8);
+
+  const r = g.createRadialGradient(2, -5, 2, 3, 0, 18);
+  r.addColorStop(0, sh(gc, 95));
+  r.addColorStop(0.46, gc);
+  r.addColorStop(1, sh(gc, -60));
+  g.fillStyle = r;
+  g.strokeStyle = '#120c0c';
+  g.lineWidth = 1.8;
+  g.beginPath();
+  g.moveTo(-4, -9.8);
+  g.quadraticCurveTo(13.5, -12, 17, -2);
+  g.quadraticCurveTo(17.5, 9.2, 5, 10.8);
+  g.lineTo(-4, 8.8);
+  g.closePath();
+  g.fill();
+  g.stroke();
+
+  g.strokeStyle = 'rgba(0,0,0,.38)';
+  g.lineWidth = 1.4;
+  g.beginPath();
+  g.arc(9.5, 1, 6.8, -0.75, 0.95);
+  g.stroke();
+
+  g.fillStyle = sh(gc, -16);
+  g.strokeStyle = '#120c0c';
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.ellipse(4.2, 8.8, 7.8, 4.4, 0.22, 0, 7);
+  g.fill();
+  g.stroke();
+
+  g.fillStyle = 'rgba(255,255,255,.42)';
+  g.beginPath();
+  g.ellipse(5.5, -6.4, 6.8, 2.6, -0.15, 0, 7);
+  g.fill();
+  g.restore();
+}
+
+function drawFacialHair(facial, hx, hy, c) {
+  if (!facial || facial === 'none') return;
+  g.save();
+  g.fillStyle = c || 'rgba(26, 16, 11, .92)';
+  g.strokeStyle = 'rgba(0,0,0,.4)';
+  g.lineWidth = 1;
+  if (facial === 'stubble') {
+    g.fillStyle = 'rgba(30, 18, 12, .26)';
+    g.beginPath();
+    g.moveTo(hx - 7, hy + 4);
+    g.quadraticCurveTo(hx - 5, hy + 17.5, hx + 7, hy + 18.2);
+    g.quadraticCurveTo(hx + 14.5, hy + 17.5, hx + 15, hy + 8.5);
+    g.lineTo(hx + 8, hy + 8);
+    g.lineTo(hx - 4, hy + 4);
+    g.closePath();
+    g.fill();
+  } else if (facial === 'goatee') {
+    g.beginPath();
+    g.moveTo(hx + 8, hy + 7.5);
+    g.quadraticCurveTo(hx + 16, hy + 7.5, hx + 16, hy + 14);
+    g.quadraticCurveTo(hx + 15, hy + 19, hx + 8, hy + 18.5);
+    g.quadraticCurveTo(hx + 5, hy + 15, hx + 8, hy + 7.5);
+    g.fill();
+  } else if (facial === 'mustache') {
+    g.beginPath();
+    g.moveTo(hx + 7, hy + 8.2);
+    g.quadraticCurveTo(hx + 13, hy + 6.2, hx + 17.5, hy + 9.2);
+    g.quadraticCurveTo(hx + 13, hy + 9.8, hx + 7, hy + 8.2);
+    g.fill();
+  } else if (facial === 'chinstrap') {
+    g.beginPath();
+    g.moveTo(hx - 9, hy + 1);
+    g.quadraticCurveTo(hx - 7, hy + 17.5, hx + 7, hy + 18.5);
+    g.quadraticCurveTo(hx + 14.5, hy + 18, hx + 15, hy + 13);
+    g.lineTo(hx + 9, hy + 13.5);
+    g.quadraticCurveTo(hx - 2, hy + 13, hx - 6, hy + 1);
+    g.closePath();
+    g.fill();
+  } else if (facial === 'fullbeard') {
+    g.beginPath();
+    g.moveTo(hx - 9, hy + 1);
+    g.quadraticCurveTo(hx - 8, hy + 18.5, hx + 6.5, hy + 19.2);
+    g.quadraticCurveTo(hx + 15, hy + 18.5, hx + 15.5, hy + 8);
+    g.lineTo(hx + 8, hy + 7.5);
+    g.lineTo(hx - 5, hy + 2);
+    g.closePath();
+    g.fill();
+  }
+  g.restore();
+}
+
+function hairDraw(f, hx, hy) {
+  const h = f.sty.hair, c = f.sty.hairC || '#1c1410';
+  if (h === 'none') return false;
+  g.save();
+  g.fillStyle = c;
+  g.strokeStyle = sh(c, -35);
+  g.lineWidth = 1.2;
+
+  if (h === 'short' || h === 'buzz' || h === 'waves') {
+    g.beginPath();
+    g.moveTo(hx - 14.5, hy - 3);
+    g.quadraticCurveTo(hx - 16, hy - 21, hx - 1, hy - 21.5);
+    g.quadraticCurveTo(hx + 12, hy - 21.5, hx + 13, hy - 13);
+    g.lineTo(hx + 8, hy - 12);
+    g.lineTo(hx - 4, hy - 11);
+    g.lineTo(hx - 7, hy - 1);
+    g.lineTo(hx - 11, hy - 1);
+    g.closePath();
+    g.fill();
+    if (h === 'short' || h === 'waves') {
+      g.stroke();
+      g.strokeStyle = h === 'waves' ? 'rgba(255,213,79,.22)' : 'rgba(255,255,255,.15)';
+      for (let i = -8; i <= 6; i += 4) ln(hx + i, hy - 20, hx + i + 2, hy - 14);
+    }
+  } else if (h === 'parted' || h === 'thick') {
+    g.beginPath();
+    g.moveTo(hx - 15, hy - 2);
+    g.quadraticCurveTo(hx - 17, hy - 23.5, hx + 1, hy - 23);
+    g.quadraticCurveTo(hx + 14.5, hy - 22.5, hx + 14.5, hy - 13.5);
+    g.lineTo(hx + 7, hy - 12);
+    g.lineTo(hx - 5, hy - 11);
+    g.lineTo(hx - 8, hy - 1);
+    g.closePath();
+    g.fill(); g.stroke();
+    if (h === 'parted') {
+      g.strokeStyle = 'rgba(255,255,255,.32)';
+      ln(hx - 7, hy - 18, hx + 8, hy - 17);
+    }
+  } else if (h === 'hightop') {
+    g.beginPath();
+    g.moveTo(hx - 14, hy - 6);
+    g.lineTo(hx - 14, hy - 28);
+    g.lineTo(hx + 11, hy - 28);
+    g.lineTo(hx + 12, hy - 13);
+    g.lineTo(hx - 5, hy - 12);
+    g.lineTo(hx - 8, hy - 2);
+    g.closePath();
+    g.fill(); g.stroke();
+  } else if (h === 'swept') {
+    g.beginPath();
+    g.moveTo(hx - 16, hy - 4);
+    g.lineTo(hx - 23, hy - 22);
+    g.lineTo(hx - 6, hy - 18);
+    g.lineTo(hx - 10, hy - 27);
+    g.lineTo(hx + 8, hy - 21);
+    g.lineTo(hx + 14, hy - 13);
+    g.lineTo(hx - 6, hy - 11);
+    g.closePath();
+    g.fill(); g.stroke();
+  } else if (h === 'wild') {
+    g.beginPath();
+    g.moveTo(hx - 16, hy - 2);
+    [[-21, -18], [-13, -15], [-16, -29], [-6, -20], [0, -31], [6, -20], [15, -26], [13, -13]].forEach(p => g.lineTo(hx + p[0], hy + p[1]));
+    g.lineTo(hx - 6, hy - 11);
+    g.closePath();
+    g.fill(); g.stroke();
+  } else if (h === 'cyber') {
+    g.fillStyle = '#1c262b';
+    g.strokeStyle = '#00e5ff';
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.moveTo(hx - 15, hy + 2);
+    g.quadraticCurveTo(hx - 17, hy - 22, hx + 2, hy - 22);
+    g.quadraticCurveTo(hx + 15, hy - 21, hx + 15, hy - 10);
+    g.lineTo(hx - 6, hy - 9);
+    g.lineTo(hx - 9, hy + 2);
+    g.closePath();
+    g.fill(); g.stroke();
+    g.fillStyle = '#00e5ff';
+    rr(hx + 3, hy - 7.5, 11.5, 4.2, 1.5);
+    g.fill();
+  } else if (h === 'slick') {
+    g.beginPath();
+    g.moveTo(hx - 15, hy - 3);
+    g.quadraticCurveTo(hx - 18, hy - 23, hx + 2, hy - 23.5);
+    g.quadraticCurveTo(hx + 15, hy - 23, hx + 15, hy - 14);
+    g.lineTo(hx + 7, hy - 12.5);
+    g.lineTo(hx - 5, hy - 11.5);
+    g.lineTo(hx - 8, hy - 1);
+    g.closePath();
+    g.fill(); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.22)';
+    ln(hx - 8, hy - 18, hx + 9, hy - 18);
+  } else if (h === 'braids') {
+    g.beginPath();
+    g.arc(hx - 2, hy - 11, 15.5, Math.PI * 0.95, Math.PI * 2.02);
+    g.fill();
+    g.strokeStyle = '#0d0805';
+    g.lineWidth = 2;
+    for (let i = 0; i < 4; i++) {
+      const by = hy - 19 + i * 3.5;
+      g.beginPath();
+      g.moveTo(hx + 10 - i, by);
+      g.quadraticCurveTo(hx - 5, by - 2, hx - 17, by + 11 + i * 2);
+      g.stroke();
+    }
+  } else if (h === 'mohawk') {
+    g.beginPath();
+    g.moveTo(hx - 14, hy - 12);
+    for (let i = 0; i < 6; i++) {
+      g.lineTo(hx - 13 + i * 5, hy - 32 - (i % 2) * 5);
+      g.lineTo(hx - 10 + i * 5, hy - 15);
+    }
+    g.lineTo(hx + 12, hy - 13);
+    g.closePath();
+    g.fill(); g.stroke();
+  } else if (h === 'headband') {
+    g.beginPath();
+    g.arc(hx - 3, hy - 11, 16, Math.PI * 0.9, Math.PI * 2.05);
+    g.fill();
+    for (let i = -14; i <= 8; i += 4.5) {
+      g.beginPath();
+      g.arc(hx + i, hy - 18 + Math.abs(i) * 0.25, 4.5, 0, 7);
+      g.fill();
+    }
+    g.fillStyle = '#fff';
+    g.fillRect(hx - 16, hy - 13, 30, 4.5);
+    g.fillStyle = f.sty.c;
+    g.fillRect(hx - 16, hy - 11.5, 30, 1.8);
+    g.strokeStyle = '#fff';
+    g.lineWidth = 2.5;
+    const fl = Math.sin(now * 9) * 3;
+    ln(hx - 16, hy - 11, hx - 25, hy - 6 + fl);
+    ln(hx - 16, hy - 10, hx - 23, hy - 2 - fl);
+  } else if (h === 'beard') {
+    g.beginPath();
+    g.moveTo(hx - 15, hy - 3);
+    g.quadraticCurveTo(hx - 16, hy - 22, hx + 12, hy - 15);
+    g.lineTo(hx + 10, hy - 11);
+    g.lineTo(hx - 7, hy - 10);
+    g.closePath();
+    g.fill();
+  } else if (h === 'hood') {
+    g.fillStyle = '#1c262b';
+    g.strokeStyle = '#0d1316';
+    g.beginPath();
+    g.moveTo(hx - 17, hy + 14);
+    g.quadraticCurveTo(hx - 21, hy - 23, hx + 5, hy - 23);
+    g.lineTo(hx + 15, hy - 10);
+    g.lineTo(hx + 4, hy - 8);
+    g.quadraticCurveTo(hx - 7, hy - 2, hx - 5, hy + 14);
+    g.closePath();
+    g.fill(); g.stroke();
+    g.fillStyle = '#00e5ff';
+    g.fillRect(hx + 5, hy - 6, 7.5, 2.8);
+  } else if (h === 'spiky') {
+    g.fillStyle = '#ffd54f';
+    g.strokeStyle = '#e65100';
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.moveTo(hx - 16, hy - 4);
+    [[-19, -28], [-11, -16], [-9, -40], [-1, -19], [4, -44], [8, -19], [15, -34], [13, -13]].forEach(p => g.lineTo(hx + p[0], hy + p[1]));
+    g.lineTo(hx + 15, hy - 5);
+    g.lineTo(hx + 6, hy - 11);
+    g.lineTo(hx - 7, hy - 11);
+    g.closePath();
+    g.fill(); g.stroke();
+  }
+  g.restore();
+  return true;
+}
+
+function headDraw(f, hx, hy, skin, dk, dmg) {
+  g.save();
+  const hg = g.createRadialGradient(hx - 3, hy - 7, 3, hx + 2, hy, 22);
+  hg.addColorStop(0, sh(skin, 34));
+  hg.addColorStop(0.65, skin);
+  hg.addColorStop(1, sh(skin, -36));
+  g.fillStyle = hg;
+  g.strokeStyle = dk;
+  g.lineWidth = 1.6;
+
+  g.beginPath();
+  g.moveTo(hx - 13, hy - 10);
+  g.quadraticCurveTo(hx - 12, hy - 21, hx + 1, hy - 21);
+  g.quadraticCurveTo(hx + 13, hy - 20, hx + 14, hy - 9);
+  g.lineTo(hx + 15, hy - 4);
+  g.lineTo(hx + 19.2, hy + 2);
+  g.quadraticCurveTo(hx + 20.2, hy + 4.5, hx + 15, hy + 5.5);
+  g.lineTo(hx + 16, hy + 8.5);
+  g.lineTo(hx + 15.5, hy + 12.5);
+  g.quadraticCurveTo(hx + 15, hy + 18, hx + 7, hy + 18.5);
+  g.quadraticCurveTo(hx - 5, hy + 18, hx - 11, hy + 8);
+  g.quadraticCurveTo(hx - 15, hy - 1, hx - 13, hy - 10);
+  g.closePath();
+  g.fill();
+  g.stroke();
+
+  g.fillStyle = 'rgba(255, 250, 240, .18)';
+  g.beginPath();
+  g.ellipse(hx + 6.5, hy + 1, 4.5, 2.2, -0.2, 0, 7);
+  g.fill();
+
+  g.strokeStyle = 'rgba(60, 20, 10, .28)';
+  g.lineWidth = 1.3;
+  g.beginPath();
+  g.moveTo(hx - 7, hy + 5);
+  g.quadraticCurveTo(hx - 2, hy + 14, hx + 9, hy + 14.5);
+  g.stroke();
+
+  g.fillStyle = sh(skin, -12);
+  g.strokeStyle = dk;
+  g.lineWidth = 1.3;
+  g.beginPath();
+  g.ellipse(hx - 9.5, hy + 1, 3.8, 6.2, -0.1, 0, 7);
+  g.fill(); g.stroke();
+  g.beginPath();
+  g.arc(hx - 9.2, hy + 1, 1.8, -1.2, 1.4);
+  g.stroke();
+
+  g.fillStyle = 'rgba(40, 15, 8, .48)';
+  g.beginPath();
+  g.ellipse(hx + 14.5, hy + 4.5, 1.6, 1, 0, 0, 7);
+  g.fill();
+
+  if (!hairDraw(f, hx, hy)) {
+    g.fillStyle = 'rgba(255,255,255,.32)';
+    g.beginPath();
+    g.ellipse(hx - 1, hy - 15, 6.8, 2.8, -0.2, 0, 7);
+    g.fill();
+  }
+  drawFacialHair(f.sty.facial, hx, hy, f.sty.hairC);
+
+  if (f.sty.hair !== 'hood' && f.sty.hair !== 'cyber') {
+    const hurt = f.stun > 0 || f.ko;
+    g.strokeStyle = '#1f1008';
+    g.lineWidth = 2.8;
+    ln(hx + 3, hy - 9.5, hx + 13.5, hy - (hurt ? 4.5 : 7.5));
+
+    g.fillStyle = '#fff';
+    g.beginPath();
+    g.ellipse(hx + 8.8, hy - 3.5, 3.8, hurt ? 1.8 : 3.1, 0, 0, 7);
+    g.fill();
+
+    g.fillStyle = f.sty.ki ? '#00e5ff' : '#3e2723';
+    g.beginPath();
+    g.arc(hx + 10.2, hy - 3.5, hurt ? 1.4 : 2.1, 0, 7);
+    g.fill();
+    g.fillStyle = '#000';
+    g.beginPath();
+    g.arc(hx + 10.5, hy - 3.5, 1.1, 0, 7);
+    g.fill();
+
+    g.strokeStyle = '#111';
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.arc(hx + 8.8, hy - 3.5, 3.6, Math.PI * 1.15, Math.PI * 1.85);
+    g.stroke();
+
+    g.fillStyle = '#fff';
+    g.fillRect(hx + 9.6, hy - 4.6, 1.2, 1.2);
+  }
+
+  if (dmg > 0.25) {
+    g.fillStyle = `rgba(98, 34, 138, ${dmg * 0.55})`;
+    g.beginPath();
+    g.ellipse(hx + 8.5, hy + 1.5, 5.5, 3.2, 0.15, 0, 7);
+    g.fill();
+  }
+  if (dmg > 0.52 || f.sty.scar) {
+    g.strokeStyle = f.sty.scar && dmg <= 0.52 ? sh(skin, -42) : '#b71c1c';
+    g.lineWidth = 1.8;
+    ln(hx + 6, hy - 11.5, hx + 11, hy - 8.5);
+  }
+
+  if (f.stun > 0 || f.ko || (f.act && f.act.kind === 'atk' && f.t / f.act.dur < 0.45)) {
+    g.fillStyle = '#3b0d0d';
+    g.beginPath();
+    g.ellipse(hx + 12, hy + 10.5, 4.2, 3, 0, 0, 7);
+    g.fill();
+    g.fillStyle = f.sty.trim || '#fff';
+    g.fillRect(hx + 9, hy + 9.2, 5.5, 1.8);
+  } else {
+    g.strokeStyle = '#4a2014';
+    g.lineWidth = 1.8;
+    ln(hx + 8.5, hy + 10.5, hx + 15, hy + 10);
+  }
+
+  if (f.stun > 0.2 || f.ko) {
+    g.fillStyle = '#ffd54f';
+    for (let i = 0; i < 3; i++) {
+      const an = now * 8 + i * 2.1;
+      g.fillRect(hx + Math.cos(an) * 22 - 2, hy - 30 + Math.sin(an) * 5, 4.5, 4.5);
+    }
+  }
+  g.restore();
+}
+
+function boxer(f, skin) {
+  const q = pose(f), a = f.act, dmg = 1 - f.hp / 100, dk = sh(skin, -45);
+  const sweat = Math.max(0, (1 - f.st / 100) * 0.7 + (R - 1) * 0.2);
+  g.save();
+  g.translate(f.x, GY);
+
+  // Ground contact shadow
+  const sg = g.createRadialGradient(0, 2, 4, 0, 2, 62);
+  sg.addColorStop(0, 'rgba(0,0,0,.6)');
+  sg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = sg;
+  g.beginPath();
+  g.ellipse(0, 2, 62, 10, 0, 0, 7);
+  g.fill();
+
+  g.scale(f.dir, 1);
+  if (f.ko) g.rotate(-Math.min(1, f.kt * 1.5) * 1.45);
+  g.globalAlpha = q.al;
+
+  const sw = Math.sin(f.ph) * 10,
+        sx = q.lean,
+        sy = -132 + q.hy * 0.58,
+        k = sx * 0.6,
+        hk = q.hy * 0.4,
+        hx = sx + 5 + q.hx,
+        hy = -158 + q.hy;
+  g.lineCap = g.lineJoin = 'round';
+
+  const hs = h => a && a.kind === 'atk' && M[a.id].h === h && (M[a.id].arc || a.id === 'over') ? -1 : 1;
+
+  // Dynamic Curved Motion Blur Ribbon matching punch trajectory
+  if (q.trail && q.trail.length > 1) {
+    const first = q.trail[0], lastPt = q.trail[q.trail.length - 1];
+    const tg = g.createLinearGradient(first[0] + k, first[1] + hk, lastPt[0] + k, lastPt[1] + hk);
+    tg.addColorStop(0, 'rgba(255,255,255,0)');
+    tg.addColorStop(1, f.sty.cyber ? 'rgba(0,229,255,.88)' : f.sty.ki ? 'rgba(255,213,79,.88)' : 'rgba(255,255,255,.76)');
+    g.strokeStyle = tg;
+    g.lineWidth = 22;
+    g.beginPath();
+    g.moveTo(first[0] + k, first[1] + hk);
+    for (let i = 1; i < q.trail.length; i++) {
+      g.lineTo(q.trail[i][0] + k, q.trail[i][1] + hk);
+    }
+    g.stroke();
+  }
+
+  // Legs
+  const hipB = [-4, -76], kneeB = [-11 - sw * 0.45, -39], footB = [-18 - sw, -5];
+  const hipF = [5, -76],  kneeF = [17 + sw * 0.45, -39],  footF = [28 + sw, -5];
+
+  limbChain([hipB, kneeB, footB], [11.8, 8.2, 5.2], dk, sweat * 0.6);
+  boot(footB[0] + 3, 0, f.c, f.sty.trim, true, -0.05 - sw * 0.008);
+
+  limbChain([hipF, kneeF, footF], [12.4, 8.6, 5.4], skin, sweat);
+  boot(footF[0] + 3, 0, f.c, f.sty.trim, false, sw * 0.008);
+
+  // Rear Arm
+  const rs = [sx - 9 - q.twist * 5, sy + 5],
+        ls = [sx + 11 + q.twist * 5, sy + 3 - q.rollSh * 8],
+        RG = [q.R[0] + k, q.R[1] + hk],
+        LG = [q.L[0] + k, q.L[1] + hk],
+        rE = ik(rs[0], rs[1], RG[0], RG[1], 39, hs(1)),
+        lE = ik(ls[0], ls[1], LG[0], LG[1], 39, hs(0));
+
+  limbChain([rs, rE, RG], [9.2, 7.0, 5.0], dk, sweat * 0.6);
+
+  // V-Tapered Athletic Torso
+  const tg = g.createLinearGradient(-22, 0, sx + 24, 0);
+  tg.addColorStop(0, dk);
+  tg.addColorStop(0.52, skin);
+  tg.addColorStop(1, sh(skin, 30));
+  g.fillStyle = tg;
+  g.strokeStyle = dk;
+  g.lineWidth = 1.8;
+  g.beginPath();
+  g.moveTo(sx - 18, sy - 6);
+  g.quadraticCurveTo(sx + 2, sy - 13, sx + 19, sy - 4);
+  g.quadraticCurveTo(sx + 24, sy + 14, sx + 14, sy + 32);
+  g.lineTo(12, -88);
+  g.lineTo(-14, -88);
+  g.quadraticCurveTo(sx - 22, sy + 18, sx - 18, sy - 6);
+  g.closePath();
+  g.fill();
+  g.stroke();
+
+  // Pectoral & Abdominal Shading
+  g.strokeStyle = 'rgba(55, 20, 10, .3)';
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.arc(sx + 9 + q.twist * 4, sy + 12, 10, 0.15, 2.55);
+  g.stroke();
+  ln(sx * 0.55 + 2, sy + 17, sx * 0.35 + 1, -88);
+  for (let i = 0; i < 3; i++) {
+    const ay = sy + 20 + i * 8.5;
+    ln(sx * 0.45 - 5, ay, sx * 0.45 + 8, ay);
+  }
+  if (sweat > 0.15) {
+    g.fillStyle = `rgba(255, 250, 240, ${sweat * 0.32})`;
+    g.beginPath();
+    g.ellipse(sx + 11, sy + 8, 6, 3.2, 0.25, 0, 7);
+    g.fill();
+  }
+
+  // Satin Boxing Trunks
+  const sgd = g.createLinearGradient(-21, 0, 20, 0);
+  sgd.addColorStop(0, sh(f.c, 40));
+  sgd.addColorStop(0.55, f.c);
+  sgd.addColorStop(1, sh(f.c, -52));
+  g.fillStyle = sgd;
+  g.strokeStyle = '#111';
+  g.lineWidth = 1.6;
+  g.beginPath();
+  g.moveTo(-17, -92);
+  g.lineTo(16, -92);
+  g.lineTo(22, -53);
+  g.lineTo(4, -55);
+  g.lineTo(-1, -63);
+  g.lineTo(-6, -54);
+  g.lineTo(-22, -53);
+  g.closePath();
+  g.fill();
+  g.stroke();
+
+  g.strokeStyle = 'rgba(0,0,0,.22)';
+  g.lineWidth = 1.2;
+  ln(-10, -84, -12, -56);
+  ln(5, -84, 7, -57);
+
+  g.fillStyle = f.sty.trim || '#ffd54f';
+  rr(-17, -96, 33, 8, 2);
+  g.fill();
+  g.stroke();
+  g.fillStyle = '#111';
+  rr(-3, -95, 11, 6, 1.5);
+  g.fill();
+  g.fillStyle = f.sty.tri ? '#ff1744' : '#fff';
+  g.fillRect(11, -86, 3.5, 31);
+  if (f.sty.tri) {
+    g.fillStyle = '#fff';
+    g.fillRect(7.5, -86, 3.5, 31);
+  }
+
+  // Neck & Head
+  limbChain([[sx, sy - 2], [hx - 2, hy + 13]], [9.5, 7.2], skin, sweat * 0.5);
+  headDraw(f, hx, hy, skin, dk, dmg);
+
+  // Lead Arm
+  limbChain([ls, lE, LG], [9.6, 7.2, 5.2], skin, sweat);
+
+  // Gloves aligned to forearm & punch impact angle
+  const rAng = q.rAngOv !== null ? q.rAngOv : Math.atan2(RG[1] - rE[1], RG[0] - rE[0]);
+  const lAng = q.lAngOv !== null ? q.lAngOv : Math.atan2(LG[1] - lE[1], LG[0] - lE[0]);
+  glove(RG[0], RG[1], f.c, rAng, true);
+  glove(LG[0], LG[1], f.c, lAng, false);
+
+  g.restore();
+}
+
+function dr(f) {
+  const s = f.sty, a = f.act;
+
+  // Dash / Pivot Ghost Afterimages
+  if (f.ghosts && f.ghosts.length) {
+    for (const gh of f.ghosts) {
+      const al = Math.max(0, (1 - gh.t / 0.24) * 0.24);
+      g.save();
+      g.globalAlpha = al;
+      g.fillStyle = gh.c;
+      rr(gh.x - 18, GY - 165, 36, 160, 16);
+      g.fill();
+      g.restore();
+    }
+  }
+
+  g.save();
+  // Golden Ki Aura, Cyber Electric Aura, or Counter Aura
+  if (s.aura && !f.ko) {
+    const gl = g.createRadialGradient(f.x, GY - 100, 10, f.x, GY - 100, 122);
+    gl.addColorStop(0, `rgba(255, 230, 90, ${0.54 + 0.16 * Math.sin(now * 14)})`);
+    gl.addColorStop(1, 'rgba(255, 160, 0, 0)');
+    g.fillStyle = gl;
+    g.fillRect(f.x - 135, GY - 235, 270, 270);
+  } else if (s.cyber && !f.ko) {
+    const gl = g.createRadialGradient(f.x, GY - 100, 10, f.x, GY - 100, 118);
+    gl.addColorStop(0, `rgba(0, 229, 255, ${0.42 + 0.14 * Math.sin(now * 16)})`);
+    gl.addColorStop(1, 'rgba(0, 145, 234, 0)');
+    g.fillStyle = gl;
+    g.fillRect(f.x - 130, GY - 230, 260, 260);
+  } else if (f.ctr > 0 && !f.ko) {
+    const gl = g.createRadialGradient(f.x, GY - 100, 10, f.x, GY - 100, 98);
+    gl.addColorStop(0, 'rgba(0, 229, 255, 0.36)');
+    gl.addColorStop(1, 'rgba(0, 229, 255, 0)');
+    g.fillStyle = gl;
+    g.fillRect(f.x - 105, GY - 205, 210, 210);
+  }
+
+  g.translate(f.x, GY);
+  g.scale(s.sc, s.sc);
+  g.translate(-f.x, -GY);
+  boxer(f, s.skin);
+  g.restore();
+
+  // Ki Blast / Overdrive Beam Effect
+  if (a && a.id === 'ki') {
+    const p = f.t / a.dur;
+    if (p > 0.25 && p < 0.85) {
+      const gx = f.x + f.dir * 75, gy = GY - 135,
+            ex = f.x + f.dir * Math.abs(P.x - C.x) * 0.97;
+      g.save();
+      g.lineCap = 'round';
+      g.strokeStyle = s.cyber ? 'rgba(0, 229, 255, .9)' : 'rgba(120, 220, 255, .85)';
+      g.lineWidth = 28;
+      ln(gx, gy, ex, gy);
+      g.strokeStyle = '#fff';
+      g.lineWidth = 12;
+      ln(gx, gy, ex, gy);
+      g.fillStyle = 'rgba(160, 240, 255, .94)';
+      g.beginPath(); g.arc(gx, gy, 22, 0, 7); g.fill();
+      g.restore();
+    }
+  }
+}
+
+function drawFighters() {
+  const fs = state === 'select' ? [P] : [C, P];
+  g.save();
+  g.beginPath();
+  g.rect(0, GY, W, H - GY);
+  g.clip();
+  g.translate(0, GY * 2);
+  g.scale(1, -1);
+  g.globalAlpha = 0.16;
+  fs.forEach(dr);
+  g.restore();
+
+  fs.forEach(dr);
+
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  fs.forEach(f => {
+    const l = g.createRadialGradient(f.x, GY - 120, 5, f.x, GY - 120, 175);
+    l.addColorStop(0, 'rgba(255, 228, 175, 0.16)');
+    l.addColorStop(1, 'rgba(255, 228, 175, 0)');
+    g.fillStyle = l;
+    g.fillRect(f.x - 185, GY - 305, 370, 335);
+  });
+  g.restore();
+}
+
+// ---------- Broadcast-Grade Portrait & HUD ----------
+function face(x, y, r, f, sk) {
+  g.save();
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
+  const bg = g.createLinearGradient(x, y - r, x, y + r);
+  bg.addColorStop(0, sh(f.c, -10));
+  bg.addColorStop(1, sh(f.c, -65));
+  g.fillStyle = bg;
+  g.fillRect(x - r, y - r, 2 * r, 2 * r);
+
+  g.fillStyle = sh(sk, -18);
+  g.beginPath(); g.ellipse(x, y + r * 0.95, r * 0.72, r * 0.42, 0, 0, 7); g.fill();
+  g.fillRect(x - r * 0.22, y + r * 0.35, r * 0.44, r * 0.5);
+
+  const hg = g.createRadialGradient(x - 3, y - 3, 2, x, y + 2, r * 0.65);
+  hg.addColorStop(0, sh(sk, 28));
+  hg.addColorStop(1, sh(sk, -30));
+  g.fillStyle = hg;
+  g.beginPath();
+  g.moveTo(x - r * 0.46, y - r * 0.12);
+  g.quadraticCurveTo(x - r * 0.46, y - r * 0.58, x, y - r * 0.58);
+  g.quadraticCurveTo(x + r * 0.46, y - r * 0.58, x + r * 0.46, y - r * 0.12);
+  g.quadraticCurveTo(x + r * 0.42, y + r * 0.45, x, y + r * 0.54);
+  g.quadraticCurveTo(x - r * 0.42, y + r * 0.45, x - r * 0.46, y - r * 0.12);
+  g.fill();
+
+  const hc = f.sty.hairC || '#1c1410';
+  if (f.sty.hair !== 'none') {
+    g.fillStyle = hc;
+    if (f.sty.hair === 'mohawk') {
+      g.beginPath();
+      g.moveTo(x - 4, y - r * 0.5);
+      g.lineTo(x, y - r * 0.85);
+      g.lineTo(x + 4, y - r * 0.5);
+      g.fill();
+    } else if (f.sty.hair === 'spiky') {
+      g.fillStyle = '#ffd54f';
+      g.beginPath();
+      g.moveTo(x - r * 0.5, y - r * 0.2);
+      g.lineTo(x - r * 0.25, y - r * 0.78);
+      g.lineTo(x, y - r * 0.52);
+      g.lineTo(x + r * 0.25, y - r * 0.82);
+      g.lineTo(x + r * 0.5, y - r * 0.2);
+      g.fill();
+    } else if (f.sty.hair === 'hood' || f.sty.hair === 'cyber') {
+      g.fillStyle = '#1c262b';
+      g.beginPath();
+      g.arc(x, y - r * 0.08, r * 0.56, Math.PI * 0.9, Math.PI * 2.1);
+      g.fill();
+      g.fillStyle = '#00e5ff';
+      g.fillRect(x - r * 0.34, y - r * 0.07, r * 0.68, 3.6);
+    } else if (f.sty.hair === 'hightop') {
+      g.fillRect(x - r * 0.44, y - r * 0.72, r * 0.88, r * 0.52);
+    } else {
+      g.beginPath();
+      g.arc(x, y - r * 0.14, r * 0.49, Math.PI * 1.02, Math.PI * 1.98);
+      g.fill();
+      if (f.sty.hair === 'headband') {
+        g.fillStyle = '#fff';
+        g.fillRect(x - r * 0.48, y - r * 0.25, r * 0.96, 3.5);
+      }
+    }
+  }
+
+  if (f.sty.facial && f.sty.facial !== 'none' && f.sty.facial !== 'stubble') {
+    g.fillStyle = hc;
+    if (f.sty.facial === 'mustache') {
+      g.fillRect(x - r * 0.2, y + r * 0.2, r * 0.4, 2.5);
+    } else if (f.sty.facial === 'goatee') {
+      g.beginPath();
+      g.arc(x, y + r * 0.34, r * 0.18, 0, 7);
+      g.fill();
+    } else {
+      g.beginPath();
+      g.arc(x, y + r * 0.2, r * 0.42, 0.1, Math.PI - 0.1);
+      g.fill();
+    }
+  }
+
+  if (f.sty.hair !== 'hood' && f.sty.hair !== 'cyber') {
+    g.strokeStyle = '#1b0e08';
+    g.lineWidth = 2.2;
+    ln(x - r * 0.32, y - r * 0.1, x - r * 0.08, y - r * 0.05);
+    ln(x + r * 0.32, y - r * 0.1, x + r * 0.08, y - r * 0.05);
+    g.fillStyle = '#fff';
+    g.fillRect(x - r * 0.28, y - r * 0.02, 5, 3);
+    g.fillRect(x + r * 0.1, y - r * 0.02, 5, 3);
+    g.fillStyle = f.sty.ki ? '#00e5ff' : '#000';
+    g.fillRect(x - r * 0.22, y - r * 0.02, 2.5, 3);
+    g.fillRect(x + r * 0.16, y - r * 0.02, 2.5, 3);
+  }
+
+  g.strokeStyle = sh(sk, -38);
+  g.lineWidth = 1.4;
+  ln(x, y - r * 0.02, x + 1.5, y + r * 0.16);
+  ln(x - r * 0.16, y + r * 0.31, x + r * 0.16, y + r * 0.31);
+
+  const d = 1 - f.hp / 100;
+  if (d > 0.2) {
+    g.fillStyle = 'rgba(110, 35, 140,' + d * 0.65 + ')';
+    g.beginPath(); g.arc(x + r * 0.22, y + r * 0.12, r * 0.15, 0, 7); g.fill();
+  }
+  g.restore();
+
+  g.strokeStyle = '#ffd54f';
+  g.lineWidth = 2.5;
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+  g.strokeStyle = f.c;
+  g.lineWidth = 2;
+  g.beginPath(); g.arc(x, y, r - 2.5, 0, 7); g.stroke();
+}
+
+function coachPortrait(x, y, r) {
+  g.save();
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
+  const bg = g.createLinearGradient(x, y - r, x, y + r);
+  bg.addColorStop(0, '#37474f');
+  bg.addColorStop(1, '#102027');
+  g.fillStyle = bg;
+  g.fillRect(x - r, y - r, 2 * r, 2 * r);
+
+  g.fillStyle = '#1c313a';
+  g.beginPath(); g.ellipse(x, y + r * 0.96, r * 0.78, r * 0.45, 0, 0, 7); g.fill();
+  g.fillStyle = '#eceff1';
+  g.fillRect(x - r * 0.36, y + r * 0.52, r * 0.16, r * 0.5);
+  g.fillRect(x + r * 0.20, y + r * 0.52, r * 0.16, r * 0.5);
+
+  const sk = '#d29e78';
+  g.fillStyle = sh(sk, -18);
+  g.fillRect(x - r * 0.2, y + r * 0.34, r * 0.4, r * 0.45);
+
+  const hg = g.createRadialGradient(x - 3, y - 2, 2, x, y + 2, r * 0.62);
+  hg.addColorStop(0, sh(sk, 24));
+  hg.addColorStop(1, sh(sk, -28));
+  g.fillStyle = hg;
+  g.beginPath();
+  g.arc(x, y + r * 0.04, r * 0.44, 0, 7);
+  g.fill();
+
+  g.fillStyle = '#90a4ae';
+  g.beginPath();
+  g.moveTo(x - r * 0.22, y + r * 0.22);
+  g.quadraticCurveTo(x, y + r * 0.14, x + r * 0.22, y + r * 0.22);
+  g.quadraticCurveTo(x, y + r * 0.27, x - r * 0.22, y + r * 0.22);
+  g.fill();
+
+  g.strokeStyle = '#546e7a';
+  g.lineWidth = 2.4;
+  ln(x - r * 0.3, y - r * 0.08, x - r * 0.08, y - r * 0.04);
+  ln(x + r * 0.3, y - r * 0.08, x + r * 0.08, y - r * 0.04);
+  g.fillStyle = '#fff';
+  g.fillRect(x - r * 0.25, y - r * 0.01, 4.5, 2.8);
+  g.fillRect(x + r * 0.11, y - r * 0.01, 4.5, 2.8);
+  g.fillStyle = '#111';
+  g.fillRect(x - r * 0.2, y - r * 0.01, 2.2, 2.8);
+  g.fillRect(x + r * 0.16, y - r * 0.01, 2.2, 2.8);
+
+  g.fillStyle = '#b71c1c';
+  g.beginPath();
+  g.arc(x, y - r * 0.18, r * 0.48, Math.PI, Math.PI * 2);
+  g.fill();
+  g.fillStyle = '#ffd54f';
+  g.fillRect(x - r * 0.52, y - r * 0.21, r * 1.04, 4);
+  g.restore();
+
+  g.strokeStyle = '#ffd54f';
+  g.lineWidth = 3;
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+}
+
+function side(f, x0, right, name, sk) {
+  const cx = right ? x0 - 30 : x0 + 30,
+        bw = 324,
+        bx = right ? x0 - 66 - bw : x0 + 66;
+  face(cx, 39, 27, f, sk);
+  f.gh = f.gh === undefined || f.gh < f.hp ? f.hp : f.gh + (f.hp - f.gh) * 0.06;
+
+  const cornerTag = right ? 'BLUE CORNER' : 'RED CORNER';
+  g.font = '800 9.5px Oswald, Inter, sans-serif';
+  g.fillStyle = right ? '#64b5f6' : '#ef5350';
+  g.textAlign = right ? 'right' : 'left';
+  g.fillText(cornerTag, right ? bx + bw : bx, 13);
+
+  tx(name, right ? bx + bw : bx, 26, 14, '#fff', right ? 'right' : 'left');
+
+  g.fillStyle = 'rgba(8, 8, 16, 0.85)';
+  rr(bx - 3, 30, bw + 6, 21, 7);
+  g.fill();
+  g.strokeStyle = f.hp <= 25 && Math.sin(now * 14) > 0 ? '#ff5252' : 'rgba(255, 213, 79, 0.38)';
+  g.lineWidth = 1.5;
+  g.stroke();
+
+  const bar = (v, fillStyle, y, h) => {
+    const ww = Math.max(0, bw * v / 100);
+    g.fillStyle = fillStyle;
+    rr(right ? bx + bw - ww : bx, y, ww, h, 4);
+    g.fill();
+  };
+
+  bar(f.gh, 'rgba(255, 255, 255, 0.88)', 32.5, 16);
+
+  const hpGrad = g.createLinearGradient(bx, 0, bx + bw, 0);
+  if (f.hp > 50) {
+    hpGrad.addColorStop(0, '#2e7d32');
+    hpGrad.addColorStop(1, '#66bb6a');
+  } else if (f.hp > 25) {
+    hpGrad.addColorStop(0, '#f57f17');
+    hpGrad.addColorStop(1, '#ffee58');
+  } else {
+    hpGrad.addColorStop(0, '#b71c1c');
+    hpGrad.addColorStop(1, '#ff5252');
+  }
+  bar(f.hp, hpGrad, 32.5, 16);
+
+  g.fillStyle = 'rgba(255, 255, 255, 0.2)';
+  const hww = Math.max(0, bw * f.hp / 100);
+  rr(right ? bx + bw - hww : bx, 32.5, hww, 6, 3);
+  g.fill();
+
+  tx(Math.ceil(f.hp) + '', right ? bx + bw - 8 : bx + 8, 45, 11.5, '#fff', right ? 'right' : 'left');
+
+  g.fillStyle = 'rgba(8, 8, 16, 0.85)';
+  rr(bx - 3, 54, bw + 6, 10, 5);
+  g.fill();
+  const stGrad = g.createLinearGradient(bx, 0, bx + bw, 0);
+  stGrad.addColorStop(0, f.st < 20 ? '#d84315' : '#ff8f00');
+  stGrad.addColorStop(1, f.st < 20 ? '#ff7043' : '#ffe082');
+  bar(f.st, stGrad, 56, 6);
+
+  tx('PTS ' + f.sc.toFixed(0), right ? bx + bw : bx, 79, 11.5, '#e0dce8', right ? 'right' : 'left');
+  if (f.ctr > 0) tx('⚡ COUNTER READY', right ? bx + bw - 78 : bx + 98, 79, 11.5, '#ffd54f');
+  if (f.st < 20 && Math.sin(now * 12) > 0) tx('⚠ GASSED', right ? bx + bw - 150 : bx + 150, 79, 11.5, '#ff8a65');
+}
+
+function hud() {
+  if (state === 'menu' || state === 'select' || state === 'talk') return;
+  if (P.flash > 0) {
+    g.fillStyle = 'rgba(220, 30, 30,' + P.flash * 0.82 + ')';
+    g.fillRect(0, 0, W, H);
+  }
+  side(P, 10, false, P.name, P.sty.skin);
+  side(C, W - 10, true, C.name, C.sty.skin);
+
+  const low = T < 10 && state === 'fight';
+  const clkBg = g.createLinearGradient(0, 6, 0, 70);
+  clkBg.addColorStop(0, low ? '#c62828' : '#181826');
+  clkBg.addColorStop(1, low ? '#7f0000' : '#0b0b14');
+  g.fillStyle = clkBg;
+  rr(W / 2 - 42, 6, 84, 64, 14);
+  g.fill();
+  g.strokeStyle = low ? '#ff8a80' : '#ffd54f';
+  g.lineWidth = 2;
+  g.stroke();
+
+  g.font = '800 9px Oswald, sans-serif';
+  g.fillStyle = '#ffd54f';
+  g.textAlign = 'center';
+  g.fillText('ROUND ' + R + ' / 3', W / 2, 18);
+
+  tx(String(Math.ceil(Math.max(0, T))), W / 2, 46, 28, '#fff');
+  for (let i = 1; i <= 3; i++) {
+    g.fillStyle = i <= R ? '#ffd54f' : 'rgba(255,255,255,.22)';
+    g.beginPath(); g.arc(W / 2 - 14 + (i - 1) * 14, 58, 3.8, 0, 7); g.fill();
+  }
+
+  if (P.combo > 1) {
+    g.save();
+    const cs = 1 + Math.min(0.22, P.combo * 0.03);
+    g.translate(16, 110);
+    g.scale(cs, cs);
+    tx(P.combo + '-HIT COMBO!', 0, 0, 20, '#ffd54f', 'left');
+    g.restore();
+  }
+
+  for (const p of pop) {
+    g.globalAlpha = Math.max(0, 1 - p.t / 1.1);
+    tx(p.txt, p.x, p.y - p.t * 42, 20, p.col);
+    g.globalAlpha = 1;
+  }
+
+  if (ban) {
+    g.save();
+    g.translate(W / 2, 200);
+    const s = 1 + 0.06 * Math.sin(now * 10);
+    g.scale(s, s);
+    tx(ban.txt, 0, 0, 62, '#fff');
+    if (ban.txt === 'ROUND 1' || ban.t > 1) tx('FIGHT!', 0, 56, 38, '#ffd54f');
+    g.restore();
+  }
+
+  if (P.ko || C.ko) {
+    const s = 1 + Math.min(0.5, endT);
+    g.save();
+    g.translate(W / 2, 210);
+    g.scale(s, s);
+    tx('K.O.!', 0, 0, 96, '#ff5252');
+    g.restore();
+  }
+}
+
+// ---------- Simplified & Intuitive Keybinds ----------
+const ov = $('#ov'),
+      pz = document.createElement('button'),
+      ctl = $('#ctl');
+pz.id = 'pz'; pz.textContent = '⏸'; pz.style.display = 'none';
+$('.stage').appendChild(pz);
+
+let dm = 0;
+const mod = { hook: 0, up: 0, body: 0 };
+
+function smartDodge(f, o) {
+  if (o.act && o.act.kind === 'atk') {
+    const ty = M[o.act.id].type;
+    if (ty === 'hook' || ty === 'over') return start(f, 'def', 'weave');
+  }
+  return start(f, 'def', 'slip');
+}
+
+function powerPunch(f, o) {
+  if (f.sty.ki) return start(f, 'atk', 'ki', false);
+  const dist = Math.abs(f.x - o.x);
+  return start(f, 'atk', dist > 155 ? 'sman' : 'over', false);
+}
+
+function perform(k, bodyShift) {
+  initAudio();
+  if (k === 'escape' || k === 'p') {
+    state === 'paused' ? $('#resume').click() : pause();
+    return;
+  }
+  const up   = held.has('w') || held.has('arrowup'),
+        fw   = held.has('d') || held.has('arrowright'),
+        bk   = held.has('a') || held.has('arrowleft'),
+        down = held.has('s') || held.has('arrowdown'),
+        body = bodyShift || down,
+        mvDir = (fw ? 1 : 0) - (bk ? 1 : 0);
+
+  if (k === 'j' || k === 'z' || k === 'k' || k === 'x') {
+    const r = (k === 'k' || k === 'x');
+    const id = up ? (r ? 'rupper' : 'lupper') :
+               fw ? (r ? 'rhook' : 'lhook') :
+               (bk && !r) ? 'check' :
+               (r ? 'cross' : 'jab');
+    start(P, 'atk', id, body, mvDir);
+  }
+  else if (k === 'u') start(P, 'atk', 'lhook', body, mvDir);
+  else if (k === 'i') start(P, 'atk', 'rhook', body, mvDir);
+  else if (k === 'l' || k === 'c') powerPunch(P, C);
+  else if (k === 'q' || k === 'shift') smartDodge(P, C);
+  else if (k === 'e') start(P, 'def', 'parry');
+  else if (k === 's' || k === 'arrowdown') start(P, 'def', 'duck');
+  else if (k === 'f') start(P, 'def', 'pivot', false, mvDir);
+}
+
+const tap = { k: '', t: 0 };
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === ' ' || k.startsWith('arrow')) e.preventDefault();
+  if (e.repeat) return;
+  held.add(k);
+
+  // Double-tap A/← (Pull-Back) or D/→ (Step-In Dash) footwork burst
+  const norm = k === 'arrowleft' ? 'a' : k === 'arrowright' ? 'd' : k;
+  if (state === 'fight' && (norm === 'a' || norm === 'd')) {
+    const dtTap = performance.now() - tap.t;
+    if (tap.k === norm && dtTap < 245) {
+      tap.k = '';
+      start(P, 'def', norm === 'd' ? 'stepin' : 'pull', false, norm === 'd' ? 1 : -1);
+      return;
+    }
+    tap.k = norm;
+    tap.t = performance.now();
+  }
+
+  perform(k, e.shiftKey);
+});
+addEventListener('keyup', e => held.delete(e.key.toLowerCase()));
+addEventListener('blur', () => held.clear());
+
+// ---------- Move List & Responsive Controls ----------
+$('#mv').innerHTML = [
+  ['Step-In Dash', 'Double-Tap D / →'],
+  ['Pull-Back Evade', 'Double-Tap A / ←'],
+  ['Jab (Left)', 'J / Z'],
+  ['Cross (Right)', 'K / X'],
+  ['Lead / Rear Hook', 'Hold D + J / K'],
+  ['Uppercuts', 'Hold W + J / K'],
+  ['Body Shots', 'Hold S + J / K'],
+  ['Check Hook', 'Hold A + J'],
+  ['Signature Power / Ki', 'L (or C)'],
+  ['High Guard', 'Hold Space'],
+  ['Smart Dodge (Slip/Weave)', 'Q'],
+  ['Parry / Counter', 'E'],
+  ['Duck', 'S / ↓'],
+  ['Quick Pivot', 'F']
+].map(([n, k]) => `<div class="mc"><b>${n}</b><span>${k}</span></div>`).join('');
+
+function pp(r) {
+  const id = mod.up ? (r ? 'rupper' : 'lupper') :
+             mod.hook ? (r ? 'rhook' : 'lhook') :
+             (r ? 'cross' : 'jab');
+  start(P, 'atk', id, mod.body);
+  mod.hook = mod.up = mod.body = 0;
+  ctl.querySelectorAll('.arm').forEach(b => b.classList.remove('on'));
+}
+
+function buildPad() {
+  if (!matchMedia('(pointer:coarse)').matches) {
+    ctl.className = 'keys';
+    ctl.innerHTML = [
+      ['A / D', 'Move'],
+      ['A·A / D·D', 'Pull-Back / Step-In'],
+      ['J / K', 'Left / Right Punch'],
+      ['D + J/K', 'Hooks'],
+      ['W + J/K', 'Uppercuts'],
+      ['S + J/K', 'Body Shots'],
+      ['L', 'Power / Ki'],
+      ['Space', 'Guard'],
+      ['Q', 'Smart Dodge'],
+      ['E', 'Parry']
+    ].map(([k, t]) => `<span><b>${k}</b> ${t}</span>`).join('');
+    return;
+  }
+  ctl.className = 'pad';
+  const add = (t, fn, cls) => {
+    const b = document.createElement('button');
+    b.className = 'b ' + (cls || '');
+    b.textContent = t;
+    b.onpointerdown = e => { e.preventDefault(); initAudio(); fn(b); };
+    ctl.appendChild(b);
+    return b;
+  };
+  const hold = (t, k) => {
+    let lastTouchTap = 0;
+    const b = add(t, () => {
+      held.add(k);
+      const nowMs = performance.now();
+      if (state === 'fight' && nowMs - lastTouchTap < 260) {
+        start(P, 'def', k === 'd' ? 'stepin' : 'pull', false, k === 'd' ? 1 : -1);
+      }
+      lastTouchTap = nowMs;
+    });
+    b.onpointerup = b.onpointerleave = b.onpointercancel = () => held.delete(k);
+  };
+  hold('◀', 'a');
+  hold('▶', 'd');
+  add('JAB', () => pp(0));
+  add('CROSS', () => pp(1));
+  for (const m of ['hook', 'up', 'body']) {
+    add(m.toUpperCase(), b => {
+      mod[m] = mod[m] ? 0 : 1;
+      b.classList.toggle('on', !!mod[m]);
+    }, 'arm');
+  }
+  add('POWER / KI', () => powerPunch(P, C));
+  hold('GUARD', ' ');
+  add('DODGE', () => smartDodge(P, C));
+  add('PARRY', () => start(P, 'def', 'parry'));
+  add('DUCK', () => start(P, 'def', 'duck'));
+}
+buildPad();
+
+// ---------- Screens & Navigation ----------
+function showScr(id) {
+  if (state === 'select' && id !== 's-select') state = 'menu';
+  ov.style.display = 'flex';
+  ov.classList.toggle('dim', id !== 's-menu' && id !== 's-select');
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+  pz.style.display = 'none';
+}
+function hideOv() { ov.style.display = 'none'; pz.style.display = 'block'; }
+function pause() { if (state === 'fight') { state = 'paused'; showScr('s-pause'); } }
+
+const sbar = (l, v) => `<div class="st"><span>${l}</span><i><u style="width:${Math.max(8, Math.min(100, v / 1.45 * 100))}%"></u></i></div>`;
+
+function info(k, un) {
+  const s = STY[k], m = s.m;
+  $('#info').innerHTML = un ? `
+    <div style="font-size:1.05em"><b style="color:#ffd54f">${s.n}</b> — <span style="color:#e4e0ef">${s.d}</span></div>
+    <div class="st-grid">
+      ${sbar('Power', m.dmg)}
+      ${sbar('Speed', m.spd)}
+      ${sbar('Chin/Def', m.def)}
+      ${sbar('Footwork', m.mv)}
+      ${sbar('Reach', 1 + m.reach / 45)}
+      ${sbar('Counter', m.ctrMult / 1.35)}
+    </div>
+    ${s.ki ? `<div style="margin-top:5px;color:#ffd54f;font-size:.85em;font-weight:700">★ Special Signature: <b>${s.cyber ? 'Overdrive Beam' : 'Ki Blast'}</b> (Press <b>L</b> or <b>C</b>)</div>` : ''}
+  ` : `<div style="padding:1.2em 0"><b>🔒 Locked Style</b> — Win Story fights to unlock, or click <b>Unlock All</b> in the header!</div>`;
+}
+
+function buildRoster() {
+  const r = $('#roster');
+  r.innerHTML = '';
+  for (const k of ALL_KEYS) {
+    const s = STY[k], un = SV.unl.includes(k), b = document.createElement('button');
+    b.className = 'card' + (k === selKey ? ' on' : '') + (un ? '' : ' lock');
+    b.innerHTML = `<i style="background:${s.c}"></i>${un ? s.n : '🔒 ???'}`;
+    b.onclick = () => {
+      if (un) {
+        selKey = k;
+        setSty(P, k, 'YOU');
+        playSfx('whoosh');
+      }
+      info(k, un);
+      document.querySelectorAll('#roster .card').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+    };
+    r.appendChild(b);
+  }
+  info(selKey, true);
+}
+
+function openSelect() {
+  state = 'select';
+  P.x = 450;
+  P.act = null;
+  setSty(P, selKey, 'YOU');
+  buildRoster();
+  showScr('s-select');
+}
+
+function renderStory() {
+  const c = $('#chaps');
+  c.innerHTML = '';
+  chap = Math.min(chap, SV.prog, CH.length - 1);
+  CH.forEach((h, i) => {
+    const lk = i > SV.prog, dn = i < SV.prog, b = document.createElement('button');
+    b.className = 'chap' + (lk ? ' lock' : '') + (i === chap ? ' on' : '');
+    b.innerHTML = `<div><b>${i + 1}. ${h.n}</b><small>${h.t}</small></div><span>${lk ? '🔒' : dn ? '✅' : '▶'}</span>`;
+    b.onclick = () => { if (!lk) { chap = i; renderStory(); } };
+    c.appendChild(b);
+  });
+  $('#sv-i').textContent = `Fighter: ${STY[selKey].n} · Styles Unlocked: ${SV.unl.length} / ${ALL_KEYS.length}`;
+}
+
+function startFight() {
+  initAudio();
+  const op = mode === 'story'
+    ? CH[chap]
+    : { n: 'Iron Mike', s: 'mike', d: +(document.querySelector('#diff .on') || { dataset: { d: 1 } }).dataset.d };
+  setSty(P, selKey, 'YOU');
+  setSty(C, op.s, op.n.toUpperCase());
+  DIFF = DF[op.d];
+  R = 1; T = RT; endT = 0; pop = []; pts = []; ai.plan = [];
+  reset(true);
+  P.hits = C.hits = P.best = C.best = 0;
+  ban = { txt: 'ROUND 1', t: 1.5 };
+  state = 'between';
+  hideOv();
+  playSfx('bell');
+}
+
+function toMenu() {
+  state = 'menu';
+  reset(true);
+  P.x = 320; C.x = 580; ban = null;
+  setSty(P, selKey, 'YOU');
+  setSty(C, 'mike', 'IRON MIKE');
+  showScr('s-menu');
+}
+
+function showPrize(msg) {
+  state = 'over';
+  showScr('s-prize');
+  $('#pr-t').textContent = msg;
+  $('#pr-r').textContent = 'Rolling championship reward…';
+  $('#pr-b').style.display = 'none';
+  setTimeout(() => {
+    const locked = ALL_KEYS.filter(k => !SV.unl.includes(k));
+    let t = 'All 18 styles unlocked! You are a true legend!';
+    if (locked.length) {
+      const pick = locked[Math.random() * locked.length | 0];
+      SV.unl.push(pick);
+      store();
+      t = `✨ NEW STYLE UNLOCKED: ${STY[pick].n.toUpperCase()}! ✨`;
+      playSfx('counter');
+    }
+    $('#pr-r').textContent = t;
+    $('#pr-b').style.display = '';
+  }, 1100);
+}
+
+function finish(msg) {
+  const w = /WIN/.test(msg);
+  if (mode === 'story' && !w && !finish.nt) { finish.nt = 1; return startTalk([['K', pick(LOSE)]], () => finish(msg)); }
+  finish.nt = 0;
+  if (mode === 'story' && w) {
+    if (chap === SV.prog) SV.prog = Math.min(CH.length - 1, SV.prog + 1);
+    store();
+    startTalk(DLG[chap].win, () => showPrize(msg));
+    return;
+  }
+  state = 'over';
+  showScr('s-end');
+  $('#e-t').textContent = msg;
+  $('#e-t').style.color = w ? '#ffd54f' : '#ff8a80';
+  $('#e-s').innerHTML = `Scorecard: <b>${P.sc.toFixed(0)}</b> – ${C.sc.toFixed(0)}<br>Punches Landed: <b>${P.hits || 0}</b> – ${C.hits || 0}<br>Best Combo: <b>${P.best || 0}</b>`;
+}
+
+// ---------- Main Loop ----------
+function step(dt) {
+  T -= dt;
+  P.gd = held.has(' ') && !P.act && P.stun <= 0;
+  const ci = aiThink(C, P, dt);
+  C.gd = ci.guard && !C.act && C.stun <= 0;
+
+  const mv = ((held.has('d') || held.has('arrowright')) ? 1 : 0) - ((held.has('a') || held.has('arrowleft')) ? 1 : 0);
+  upd(P, C, dt, { mv });
+  upd(C, P, dt, ci);
+
+  if (P.ko || C.ko) {
+    endT += dt;
+    if (endT > 0.85) finish(C.ko ? 'KO! YOU WIN 🏆' : 'KO! YOU LOSE');
+  } else if (T <= 0) {
+    if (R < 3) {
+      R++;
+      reset(false);
+      ban = { txt: 'ROUND ' + R, t: 1.8 };
+      state = 'between';
+      playSfx('bell');
+    } else {
+      finish(P.sc > C.sc ? 'YOU WIN ON POINTS 🏆' : P.sc < C.sc ? 'YOU LOSE ON POINTS' : 'SPLIT DRAW');
+    }
+  }
+}
+
+function demo(dt) {
+  dm -= dt;
+  for (const f of [P, C]) {
+    if (f.act) {
+      f.t += dt;
+      if (f.t >= f.act.dur) { f.act = null; f.t = 0; }
+    }
+  }
+  if (dm <= 0) {
+    dm = 0.42 + Math.random() * 0.45;
+    const f = state === 'select' ? P : (Math.random() < 0.5 ? P : C);
+    if (!f.act && !f.ko) {
+      const id = ['jab', 'cross', 'lhook', 'rhook', 'lupper', 'rupper'][Math.random() * 6 | 0];
+      f.act = { kind: 'atk', id, dur: M[id].dur / 1000, body: false, done: true, seen: true };
+      f.t = 0;
+    }
+  }
+}
+
+let last = 0;
+function loop(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0) * ((P.ko || C.ko) && state === 'fight' ? 0.35 : 1);
+  last = ts;
+  now += dt;
+  crowdSurge = Math.max(0, crowdSurge - dt * 1.4);
+  ctrFlash = Math.max(0, ctrFlash - dt * 1.5);
+  ropeFlexL = Math.max(0, ropeFlexL - dt * 28);
+  ropeFlexR = Math.max(0, ropeFlexR - dt * 28);
+
+  if (hitStop > 0) {
+    hitStop -= dt;
+  } else if (state === 'fight') {
+    step(dt);
+  } else if (state === 'menu' || state === 'over' || state === 'select') {
+    demo(dt);
+  } else if (state === 'between') {
+    ban.t -= dt;
+    if (ban.t <= 0) { ban = null; state = 'fight'; T = RT; }
+  }
+
+  for (const p of pop) p.t += dt;
+  pop = pop.filter(p => p.t < 1.1);
+
+  g.save();
+  g.scale(SX, SY);
+  g.save();
+  if (shake > 0) {
+    g.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+    shake = Math.max(0, shake - dt * 52);
+  }
+  const dist = Math.abs(P.x - C.x), ko = (P.ko || C.ko) && state === 'fight';
+  const tz = ko ? 1.35 : state === 'select' ? 1.12 : state === 'talk' ? 1.25 : 1 + Math.max(0, Math.min(1, (330 - dist) / 330)) * .14 * (state === 'fight' ? 1 : 0);
+  const fx0 = state === 'select' ? P.x : ko ? (P.ko ? P.x : C.x) : (P.x + C.x) / 2;
+  const k = Math.min(1, dt * 4 + .02); cam.z += (tz - cam.z) * k; cam.x += (fx0 - cam.x) * k;
+  const hf = W / (2 * cam.z), cx = Math.max(hf, Math.min(W - hf, cam.x));
+  g.translate(W / 2, H * .8); g.scale(cam.z, cam.z); g.translate(-cx, -H * .8);
+  bg();
+  drawFighters();
+  parts(dt);
+  g.restore();
+  vig();
+  hud();
+  dlgDraw();
+  g.restore();
+  requestAnimationFrame(loop);
+}
+
+// ---------- Wire UI Events ----------
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => showScr(b.dataset.go));
+document.querySelectorAll('#diff button').forEach(b => b.onclick = () => {
+  DIFF = DF[b.dataset.d];
+  document.querySelectorAll('#diff button').forEach(x => x.classList.toggle('on', x === b));
+});
+$('#play').onclick = () => { mode = 'quick'; openSelect(); };
+$('#story').onclick = () => { mode = 'story'; openSelect(); };
+$('#pick').onclick = () => {
+  if (mode === 'story') { chap = SV.prog; renderStory(); showScr('s-story'); }
+  else startFight();
+};
+$('#again').onclick = startFight;
+$('#resume').onclick = () => { state = 'fight'; hideOv(); };
+$('#quit').onclick = $('#tomenu').onclick = toMenu;
+$('#sgo').onclick = () => startTalk(DLG[chap].pre, startFight, true);
+$('#schg').onclick = openSelect;
+$('#pr-b').onclick = () => { renderStory(); showScr('s-story'); };
+pz.onclick = pause;
+
+const cam = { z: 1, x: 450 };
+const pick = a => a[Math.random() * a.length | 0];
+const LOSE = ['Shake it off, kid. Champions get knocked down. They get back up.', 'Watch his rhythm. Dodge first, then counter. Run it back!', 'You\u2019ve got heart. Now go get him.'];
+const DLG = [
+ { pre: [['K', 'Kid, this is your first night on the Ring Fury circuit. Keep your guard up and your feet moving.'], ['P', 'I came here to fight. Let\u2019s go.'], ['C', 'Another dreamer from the corner gym? I\u2019ll make it quick.']], win: [['C', '\u2026Okay. You\u2019re the real deal.'], ['K', 'One down. The champ is watching, kid.']] },
+ { pre: [['C', 'I never stop swinging. Ever. Try to keep up.'], ['K', 'Slip, weave, counter. Don\u2019t trade with a swarmer.']], win: [['C', 'Nobody has ever outlasted me\u2026'], ['P', 'Good fight. Get some rest.']] },
+ { pre: [['C', 'One right hand ends the night. Mine.'], ['K', 'Don\u2019t stand still. Make him miss, then punish him.']], win: [['C', 'Lucky shot! I barely felt that!'], ['K', 'He felt it. Trust me.']] },
+ { pre: [['C', 'I\u2019ve watched every fight you\u2019ve had. I know what you\u2019ll do next.'], ['P', 'Then you won\u2019t see this coming.']], win: [['C', 'Impossible. I planned for everything.'], ['K', 'You can\u2019t plan for heart.']] },
+ { pre: [['C', 'Orthodox fighters always forget the left. Always.'], ['K', 'Southpaw. Circle away from his power hand.']], win: [['C', 'Respect. Few ever beat my left.'], ['P', 'Your left is lethal. I just got lucky.']] },
+ { pre: [['C', 'Float like a butterfly\u2026 try to catch me.'], ['K', 'Cut off the ring. Don\u2019t chase him.']], win: [['C', 'You caught me. Nobody catches me!'], ['P', 'You\u2019re fast. I was just patient.']] },
+ { pre: [['C', 'They call me Nightshade. You won\u2019t see the punch that drops you.'], ['K', 'Don\u2019t blink, kid. His reflexes are legendary.']], win: [['C', 'The shadows couldn\u2019t hide me from you.'], ['K', 'You\u2019ve earned the title shot. Iron Mike is next.']] },
+ { pre: [['C', 'So you\u2019re the kid climbing my ladder. Nobody takes my belt.'], ['P', 'I\u2019m not here to take it. I\u2019m here to earn it.'], ['K', 'Last fight. Leave everything in the ring.']], win: [['C', 'You\u2019re the new champion. Earned every inch.'], ['P', 'Thanks for the fight, champ.'], ['K', 'You did it, kid. Undisputed Champion of Ring Fury!']] }
+];
+let dlg = null;
+function startTalk(lines, cb, fresh) {
+  if (!lines || !lines.length) { cb(); return; }
+  for (const f of [P, C]) { f.act = null; f.stun = 0; f.ko = false; f.kt = 0; f.gd = false; if (fresh) f.hp = 100; }
+  P.x = 300; C.x = 600; setSty(P, selKey, 'YOU'); setSty(C, CH[chap].s, CH[chap].n.toUpperCase());
+  state = 'talk'; hideOv(); pz.style.display = 'none'; dlg = { l: lines, i: 0, t0: now, cb };
+}
+function advance() {
+  if (!dlg) return;
+  const L = dlg.l[dlg.i];
+  if ((now - dlg.t0) * 45 < L[1].length) { dlg.t0 = -999; return; }
+  if (++dlg.i >= dlg.l.length) { const c = dlg.cb; dlg = null; state = 'over'; c(); }
+  else dlg.t0 = now;
+}
+function dlgDraw() {
+  if (state !== 'talk' || !dlg) return;
+  const L = dlg.l[dlg.i], who = L[0], n = Math.floor((now - dlg.t0) * 45), full = L[1];
+  if (n < full.length && now - lastBlip > 0.065) { lastBlip = now; playSfx('blip'); }
+  const nm = who === 'P' ? 'YOU' : who === 'C' ? C.name : 'COACH';
+  g.fillStyle = 'rgba(6, 6, 12, 0.88)';
+  g.fillRect(0, 0, W, 36);
+  g.strokeStyle = 'rgba(255, 213, 79, 0.35)';
+  g.lineWidth = 1;
+  ln(0, 36, W, 36);
+  tx('CHAPTER ' + (chap + 1) + ' \u00b7 ' + CH[chap].n.toUpperCase(), W / 2, 24, 15, '#ffd54f');
+
+  const dBg = g.createLinearGradient(0, H - 144, 0, H - 14);
+  dBg.addColorStop(0, 'rgba(14, 14, 24, 0.96)');
+  dBg.addColorStop(1, 'rgba(6, 6, 12, 0.98)');
+  g.fillStyle = dBg;
+  rr(28, H - 142, W - 56, 126, 16);
+  g.fill();
+  g.strokeStyle = who === 'C' ? C.c : who === 'P' ? P.c : '#ffd54f';
+  g.lineWidth = 3;
+  g.stroke();
+
+  const px = 96, py = H - 79;
+  if (who === 'K') coachPortrait(px, py, 40);
+  else face(px, py, 40, who === 'P' ? P : C, who === 'P' ? P.sty.skin : C.sty.skin);
+
+  tx(nm, 160, H - 108, 19, who === 'C' ? '#ff8a80' : who === 'P' ? '#90caf9' : '#ffd54f', 'left');
+  g.font = '600 17.5px Inter, system-ui, sans-serif';
+  g.textAlign = 'left';
+  g.fillStyle = '#f5f3ee';
+  let line = '', y = H - 80, shown = 0;
+  const words = full.split(' ');
+  for (let i = 0; i < words.length; i++) {
+    const t = line + words[i] + ' ';
+    if (g.measureText(t).width > W - 250 && line) {
+      g.fillText(line.slice(0, Math.max(0, n - shown)), 160, y);
+      shown += line.length;
+      line = words[i] + ' ';
+      y += 26;
+    } else line = t;
+  }
+  g.fillText(line.slice(0, Math.max(0, n - shown)), 160, y);
+  if (n >= full.length && Math.sin(now * 6) > 0) tx('\u25b6 Click / Space', W - 52, H - 26, 13, '#ffd54f', 'right');
+}
+addEventListener('keydown', e => { if (state === 'talk' && (e.key === ' ' || e.key === 'Enter' || e.key.toLowerCase() === 'j')) { e.preventDefault(); advance(); } });
+cv.addEventListener('pointerdown', () => { if (state === 'talk') advance(); });
+
+setSty(P, 'boxer', 'YOU');
+setSty(C, 'mike', 'IRON MIKE');
+toMenu();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
