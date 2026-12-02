@@ -153,7 +153,7 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
 .hero h2{font-size:clamp(28px,4.4vw,46px);margin-bottom:12px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
 .hero p{margin:0 0 22px;color:#e6ebf2;max-width:52ch;font-size:16px}
 .hero-art{display:flex;align-items:center;justify-content:center;font-size:clamp(96px,14vw,150px);filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
-.hero-art img{max-height:190px;max-width:100%;border-radius:16px;box-shadow:0 16px 32px rgba(0,0,0,.5)}
+.hero-art img{width:190px;height:190px;max-width:100%;object-fit:cover;border-radius:36px;box-shadow:0 16px 32px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12)}
 
 .btn{
   display:inline-flex;align-items:center;gap:8px;
@@ -209,7 +209,13 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
     linear-gradient(135deg,var(--c1,#d9b45a),var(--c2,#1c212b));
   border-bottom:1px solid rgba(255,255,255,.06);
 }
-.thumb img{width:100%;height:100%;object-fit:cover}
+/* Game icon: square image centered on the card's colored background */
+.thumb img{
+  width:112px;height:112px;object-fit:cover;border-radius:24px;
+  box-shadow:0 10px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);
+  transition:transform .18s ease;
+}
+.card:hover .thumb img{transform:scale(1.05)}
 .new-pill{
   position:absolute;top:10px;right:10px;
   padding:3px 9px;border-radius:999px;
@@ -249,8 +255,9 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
 .mini{
   width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:18px;flex:none;
   background:linear-gradient(135deg,var(--c1,#d9b45a),var(--c2,#1c212b));
-  border:1px solid rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.08);overflow:hidden;
 }
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
 .toplist span span{display:block;font-size:14px;font-weight:600;line-height:1.25}
 .toplist small{color:var(--muted);font-size:12px}
 
@@ -317,7 +324,9 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
   .search input{width:100%}
   .footer-inner{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .thumb{font-size:48px}
+  .thumb{font-size:48px;height:124px}
+  .thumb img{width:88px;height:88px;border-radius:20px}
+  .hero-art img{width:150px;height:150px;border-radius:30px}
   .modal-frame{aspect-ratio:4/5}
 }
 @media (prefers-reduced-motion:reduce){
@@ -498,7 +507,11 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
     ignoreFiles: ["index.html", "privacy.html"],
     defaultGenre: "Arcade",
     defaultControls: "Keyboard / Mouse / Touch",
-    cacheMinutes: 2
+    cacheMinutes: 2,
+    /* Icons: upload an image with the SAME name as the game, e.g.
+       space-race.html  +  space-race.png   (recommended: 512 × 512 px, square)
+       Checked in this order: */
+    iconExtensions: ["png", "webp", "jpg", "jpeg", "svg", "gif"]
   };
 
   var MANUAL_GAMES = [
@@ -588,8 +601,40 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
 
     function art(g) {
       return g.thumb
-        ? '<img src="' + esc(g.thumb) + '" alt="" loading="lazy">'
+        ? '<img class="game-icon" src="' + esc(g.thumb) + '" alt="" loading="lazy" data-emoji="' +
+          esc(g.emoji || "🎮") + '">'
         : esc(g.emoji || "🎮");
+    }
+
+    // If an icon fails to load (e.g. GitHub Pages hasn't published it yet), show the emoji instead
+    document.addEventListener("error", function (e) {
+      var img = e.target;
+      if (img && img.tagName === "IMG" && img.classList.contains("game-icon")) {
+        img.replaceWith(document.createTextNode(img.getAttribute("data-emoji") || "🎮"));
+      }
+    }, true);
+
+    // Build a map: "game-name" -> "game-name.png" from the repo file list
+    function buildIconMap(files) {
+      var exts = (AUTO_GAMES_CONFIG.iconExtensions || []).map(function (x) { return x.toLowerCase(); });
+      var map = {};
+      var rank = {};
+      files.forEach(function (f) {
+        if (!f || f.type !== "file") return;
+        var m = /^(.*)\.([a-z0-9]+)$/i.exec(f.name);
+        if (!m) return;
+        var r = exts.indexOf(m[2].toLowerCase());
+        if (r === -1) return;
+        var key = m[1].toLowerCase();
+        if (!(key in rank) || r < rank[key]) { rank[key] = r; map[key] = f.name; }
+      });
+      return map;
+    }
+
+    function iconFor(url, iconMap) {
+      if (!url || !iconMap) return "";
+      var base = url.split("?")[0].split("#")[0].replace(/^.*\//, "").replace(/\.html?$/i, "").toLowerCase();
+      return iconMap[base] || "";
     }
 
     function colorVars(g) {
@@ -663,7 +708,7 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
 
     function miniItem(g) {
       return '<li><button type="button" data-play="' + esc(g.id) + '">' +
-        '<span class="mini" style="' + colorVars(g) + '">' + esc(g.emoji || "🎮") + "</span>" +
+        '<span class="mini" style="' + colorVars(g) + '">' + art(g) + "</span>" +
         "<span>" + esc(g.title) + "<small>" + esc(g.genre || AUTO_GAMES_CONFIG.defaultGenre) + "</small></span></button></li>";
     }
 
@@ -739,7 +784,7 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
     }
 
     /* ---------- Auto-discover .html game files in GitHub repo ---------- */
-    function buildAutoGame(fileObj, commitDateMap) {
+    function buildAutoGame(fileObj, commitDateMap, iconMap) {
       var name = fileObj.name;
       var h = hashString(name);
       var title = slugToTitle(name);
@@ -755,6 +800,7 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
         controls: AUTO_GAMES_CONFIG.defaultControls,
         type: "embed",
         url: name,
+        thumb: iconFor(name, iconMap),
         added: addedDate,
         plays: 100 + (h % 500)
       };
@@ -764,7 +810,7 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
       var cfg = AUTO_GAMES_CONFIG;
       if (!cfg.owner || !cfg.repo) return;
 
-      var cacheKey = "teams_in_gh_games_v1_" + cfg.owner + "_" + cfg.repo + "_" + cfg.branch;
+      var cacheKey = "teams_in_gh_games_v2_" + cfg.owner + "_" + cfg.repo + "_" + cfg.branch;
       var maxAgeMs = (cfg.cacheMinutes || 2) * 60 * 1000;
 
       try {
@@ -772,7 +818,7 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
         if (cachedRaw) {
           var cached = JSON.parse(cachedRaw);
           if (cached && (Date.now() - cached.ts) < maxAgeMs && Array.isArray(cached.items)) {
-            mergeDiscoveredGames(cached.items);
+            mergeDiscoveredGames(cached.items, cached.icons || {});
             return;
           }
         }
@@ -791,6 +837,7 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
         .then(function (files) {
           if (!Array.isArray(files)) return;
           var ignored = (cfg.ignoreFiles || []).map(function (x) { return x.toLowerCase(); });
+          var iconMap = buildIconMap(files);
 
           var htmlFiles = files.filter(function (f) {
             return f &&
@@ -824,14 +871,14 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
               }
 
               var discovered = htmlFiles.map(function (f) {
-                return buildAutoGame(f, dateMap);
+                return buildAutoGame(f, dateMap, iconMap);
               });
 
               try {
-                sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items: discovered }));
+                sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items: discovered, icons: iconMap }));
               } catch (e) {}
 
-              mergeDiscoveredGames(discovered);
+              mergeDiscoveredGames(discovered, iconMap);
             });
         })
         .catch(function () {
@@ -839,16 +886,24 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
         });
     }
 
-    function mergeDiscoveredGames(discovered) {
+    function mergeDiscoveredGames(discovered, iconMap) {
       var byUrl = {};
       var byId = {};
 
-      MANUAL_GAMES.forEach(function (g) {
+      // Manual games (like Steel Snake) also pick up a same-name icon, e.g. snake.png
+      var manual = MANUAL_GAMES.map(function (g) {
+        var copy = {};
+        for (var k in g) if (Object.prototype.hasOwnProperty.call(g, k)) copy[k] = g[k];
+        if (!copy.thumb && copy.type !== "link") copy.thumb = iconFor(copy.url, iconMap);
+        return copy;
+      });
+
+      manual.forEach(function (g) {
         if (g.url) byUrl[g.url.toLowerCase()] = true;
         if (g.id) byId[g.id.toLowerCase()] = true;
       });
 
-      var merged = MANUAL_GAMES.slice();
+      var merged = manual.slice();
       discovered.forEach(function (g) {
         var urlKey = (g.url || "").toLowerCase();
         var idKey = (g.id || "").toLowerCase();
