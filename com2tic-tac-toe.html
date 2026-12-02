@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tic Tac Toe — Teams-In</title>
+<meta name="description" content="Play Tic Tac Toe free in your browser on Teams-In.">
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.ttt{width:min(92cqw,92cqh);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);gap:3%;padding:3%;border-radius:6%;background:linear-gradient(135deg,#2b303b,#161a22);border:1px solid rgba(232,194,106,.4);box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.cell{border:0;border-radius:14%;background:linear-gradient(180deg,#1f2530,#141821);box-shadow:inset 0 2px 8px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.05);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s}
+.cell:hover:not(.filled){background:#232a37}
+.cell svg{width:72%;height:72%;overflow:visible}
+.cell.win{background:linear-gradient(180deg,#3a3116,#211b0b);box-shadow:inset 0 0 0 3px var(--gold),0 0 22px rgba(232,194,106,.35)}
+.mark{fill:none;stroke-linecap:round;stroke-width:13;stroke-dasharray:200;stroke-dashoffset:200;animation:draw .35s ease forwards;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Tic Tac Toe</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="ttt" id="board" role="grid" aria-label="Tic Tac Toe board"></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const XSVG='<svg viewBox="0 0 100 100"><path class="mark" stroke="url(#gGold)" d="M22 22L78 78M78 22L22 78"/></svg>';
+const OSVG='<svg viewBox="0 0 100 100"><circle class="mark" stroke="url(#gSteel)" cx="50" cy="50" r="30"/></svg>';
+const boardEl=$('#board'),diffEl=bindDiff('ttt','hard'),score=store.get('ttt',{w:0,l:0,d:0});
+let b,turn,over,starter='X',gid=0;
+for(let i=0;i<9;i++){const c=document.createElement('button');c.className='cell';c.type='button';c.setAttribute('aria-label','Square '+(i+1));c.onclick=()=>human(i);boardEl.appendChild(c)}
+const cells=[...boardEl.children];
+function winner(s){for(const L of LINES){const[a,m,c]=L;if(s[a]&&s[a]===s[m]&&s[a]===s[c])return{p:s[a],L}}return s.every(Boolean)?{p:'D'}:null}
+function render(){cells.forEach((c,i)=>{const v=b[i];if(v&&!c.firstChild)c.innerHTML=v==='X'?XSVG:OSVG;if(!v)c.innerHTML='';c.classList.toggle('filled',!!v)})}
+function showScore(){$('#scores').innerHTML=winsLine(score)}
+function yourTurn(){setStatus('Your turn — you are ✕')}
+function newGame(){gid++;b=Array(9).fill(null);over=false;cells.forEach(c=>c.classList.remove('win'));render();turn=starter;starter=starter==='X'?'O':'X';showScore();if(turn==='O'){setStatus('Computer goes first…');aiSoon()}else yourTurn()}
+function human(i){if(over||turn!=='X'||b[i])return;place(i,'X');if(!over){turn='O';setStatus('Computer thinking…');aiSoon()}}
+function place(i,p){b[i]=p;render();const w=winner(b);if(w)finish(w)}
+function finish(w){over=true;if(w.L)w.L.forEach(i=>cells[i].classList.add('win'));
+ if(w.p==='X'){score.w++;setStatus('You win!');later('You win! 🏆','Three in a row — nicely done.')}
+ else if(w.p==='O'){score.l++;setStatus('Computer wins');later('Computer wins','Give it another try!')}
+ else{score.d++;setStatus("It's a draw");later("It's a draw",'Nobody got three in a row.')}
+ store.set('ttt',score);showScore()}
+function later(t,x){const id=gid;setTimeout(()=>{if(id===gid)showResult(t,x)},800)}
+function aiSoon(){const id=gid;setTimeout(()=>{if(id!==gid||over)return;place(aiMove(),'O');if(!over){turn='X';yourTurn()}},450)}
+function minimax(s,p,depth){const w=winner(s);if(w)return w.p==='O'?10-depth:w.p==='X'?depth-10:0;let best=p==='O'?-99:99;for(let i=0;i<9;i++)if(!s[i]){s[i]=p;const v=minimax(s,p==='O'?'X':'O',depth+1);s[i]=null;best=p==='O'?Math.max(best,v):Math.min(best,v)}return best}
+function aiMove(){const free=[];b.forEach((v,i)=>{if(!v)free.push(i)});const d=diffEl.value;const randomChance=d==='easy'?0.65:d==='normal'?0.25:0;if(Math.random()<randomChance)return rand(free);let best=-99,moves=[];for(const i of free){b[i]='O';const v=minimax(b,'X',1);b[i]=null;if(v>best){best=v;moves=[i]}else if(v===best)moves.push(i)}return rand(moves)}
+newGame();
+</script>
+</body>
+</html>

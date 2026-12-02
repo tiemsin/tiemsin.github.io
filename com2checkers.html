@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Checkers — Teams-In</title>
+<meta name="description" content="Play Checkers free in your browser on Teams-In.">
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.ck{width:min(94cqw,94cqh);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:10px;overflow:hidden;border:4px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6)}
+.sq{position:relative}
+.light{background:linear-gradient(135deg,#bcc4cf,#98a1ae)}
+.dark{background:linear-gradient(135deg,#2a303c,#191e27);cursor:pointer}
+.sq.last{box-shadow:inset 0 0 0 999px rgba(232,194,106,.13)}
+.sq.sel{box-shadow:inset 0 0 0 3px #f7e7b4,inset 0 0 0 999px rgba(232,194,106,.18)}
+.sq.via{box-shadow:inset 0 0 0 3px rgba(247,231,180,.55)}
+.sq.hint::after{content:"";position:absolute;inset:34%;border-radius:50%;background:rgba(247,231,180,.8);box-shadow:0 0 12px rgba(247,231,180,.85);animation:breathe 1s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(.75);opacity:.7}}
+.pc{position:absolute;inset:10%;border-radius:50%;display:grid;place-items:center;font-size:min(6cqw,6cqh);line-height:1;transition:box-shadow .15s}
+.pc::before{content:"";position:absolute;inset:16%;border-radius:50%;border:2px solid rgba(0,0,0,.18)}
+.pg{background:var(--ball-gold);box-shadow:0 4px 7px rgba(0,0,0,.6);color:#5a3f0c}
+.ps{background:var(--ball-steel);box-shadow:0 4px 7px rgba(0,0,0,.6);color:#2c3340}
+.king::after{content:"♛";position:relative;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.pc.can{box-shadow:0 0 0 2px rgba(247,231,180,.95),0 0 14px rgba(247,231,180,.6),0 4px 7px rgba(0,0,0,.6)}
+.cnt{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Checkers</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="ck" id="board" aria-label="Checkers board"></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const boardEl=$('#board'),diffEl=bindDiff('ck','normal'),score=store.get('ck',{w:0,l:0,d:0});
+const DIRS={'1':[[-1,-1],[-1,1]],'-1':[[1,-1],[1,1]],'2':[[-1,-1],[-1,1],[1,-1],[1,1]],'-2':[[-1,-1],[-1,1],[1,-1],[1,1]]};
+let B,turn,over,busy,gid=0,sel=null,partial=[],pmoves=[],last=[],quiet=0;const sqs=[];
+for(let i=0;i<64;i++){const s=document.createElement('div');const r=i>>3,c=i&7;s.className='sq '+((r+c)%2?'dark':'light');s.dataset.i=i;boardEl.appendChild(s);sqs.push(s)}
+boardEl.addEventListener('click',e=>{const s=e.target.closest('[data-i]');if(s)clickSq(+s.dataset.i)});
+const inb=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+function jumps(b,r,c,v,path,caps,out){let found=false;
+ for(const[dr,dc]of DIRS[v]){const mr=r+dr,mc=c+dc,tr=r+2*dr,tc=c+2*dc;if(!inb(tr,tc))continue;const m=b[mr*8+mc];
+  if(m&&Math.sign(m)!==Math.sign(v)&&!b[tr*8+tc]&&caps.indexOf(mr*8+mc)<0){found=true;const np=path.concat(tr*8+tc),nc=caps.concat(mr*8+mc);
+   if((v===1&&tr===0)||(v===-1&&tr===7))out.push({path:np,caps:nc});
+   else{b[r*8+c]=0;b[tr*8+tc]=v;jumps(b,tr,tc,v,np,nc,out);b[tr*8+tc]=0;b[r*8+c]=v}}}
+ if(!found&&caps.length)out.push({path,caps})}
+function gen(b,side){const J=[],S=[];for(let i=0;i<64;i++){const v=b[i];if(!v||Math.sign(v)!==side)continue;const r=i>>3,c=i&7;jumps(b,r,c,v,[i],[],J);if(!J.length)for(const[dr,dc]of DIRS[v]){const tr=r+dr,tc=c+dc;if(inb(tr,tc)&&!b[tr*8+tc])S.push({path:[i,tr*8+tc],caps:[]})}}return J.length?J:S}
+function apply(b,m){const f=m.path[0],t=m.path[m.path.length-1];let v=b[f];b[f]=0;for(const x of m.caps)b[x]=0;if(v===1&&t<8)v=2;if(v===-1&&t>=56)v=-2;b[t]=v}
+function evaluate(b){let s=0;for(let i=0;i<64;i++){const v=b[i];if(!v)continue;const r=i>>3,c=i&7;let val;
+ if(v===1)val=100+(7-r)*3+(r===7?6:0);else if(v===-1)val=100+r*3+(r===0?6:0);else val=165+(c>1&&c<6&&r>1&&r<6?8:0);s+=v<0?val:-val}return s}
+function search(b,depth,alpha,beta,side){const ms=gen(b,side);if(!ms.length)return side===-1?-100000-depth:100000+depth;
+ if(depth<=0&&(!ms[0].caps.length||depth<=-6))return evaluate(b);
+ if(side===-1){let best=-Infinity;for(const m of ms){const nb=b.slice();apply(nb,m);const v=search(nb,depth-1,alpha,beta,1);if(v>best)best=v;if(v>alpha)alpha=v;if(alpha>=beta)break}return best}
+ let best=Infinity;for(const m of ms){const nb=b.slice();apply(nb,m);const v=search(nb,depth-1,alpha,beta,-1);if(v<best)best=v;if(v<beta)beta=v;if(alpha>=beta)break}return best}
+function aiPick(ms){const d=diffEl.value;if(ms.length===1)return ms[0];if(d==='easy'&&Math.random()<0.3)return rand(ms);
+ const depth=d==='easy'?2:d==='normal'?4:7;let best=-Infinity,pick=[];
+ for(const m of ms){const nb=B.slice();apply(nb,m);const v=search(nb,depth-1,-Infinity,Infinity,1);if(v>best){best=v;pick=[m]}else if(v===best)pick.push(m)}return rand(pick)}
+function showScore(){const y=B?B.filter(v=>v>0).length:12,a=B?B.filter(v=>v<0).length:12;$('#scores').innerHTML=`<span class="cnt pg"></span> <b>${y}</b> · <span class="cnt ps"></span> <b>${a}</b> &nbsp;`+winsLine(score)}
+function newGame(){gid++;B=Array(64).fill(0);for(let i=0;i<64;i++){const r=i>>3,c=i&7;if((r+c)%2){if(r<3)B[i]=-1;else if(r>4)B[i]=1}}
+ turn=1;over=false;busy=false;sel=null;partial=[];last=[];quiet=0;startTurn()}
+function startTurn(){if(over)return;showScore();const ms=gen(B,turn);
+ if(!ms.length){finish(turn===1?-1:1,turn===1?'You have no moves left.':'The computer has no moves left.');return}
+ if(quiet>=80){finish(0,'80 moves in a row without a capture.');return}
+ if(turn===1){pmoves=ms;setStatus(ms[0].caps.length?'Your turn — you must capture!':'Your turn — move a gold piece');render()}
+ else{pmoves=[];setStatus('Computer thinking…');render();busy=true;const id=gid;
+  setTimeout(()=>{if(id!==gid)return;const m=aiPick(ms);animate(m).then(()=>{if(id!==gid)return;busy=false;turn=1;startTurn()})},350)}}
+async function animate(m){const id=gid;const v=B[m.path[0]];sel=null;partial=[];busy=true;
+ for(let k=1;k<m.path.length;k++){B[m.path[k-1]]=0;B[m.path[k]]=v;if(m.caps[k-1]!=null)B[m.caps[k-1]]=0;last=[m.path[k-1],m.path[k]];render();await sleep(230);if(id!==gid)return}
+ const t=m.path[m.path.length-1];if(B[t]===1&&t<8)B[t]=2;if(B[t]===-1&&t>=56)B[t]=-2;last=[m.path[0],t];quiet=m.caps.length?0:quiet+1;render()}
+function clickSq(i){if(over||busy||turn!==1)return;
+ if(partial.length<=1&&pmoves.some(m=>m.path[0]===i)){sel=i;partial=[i];render();return}
+ if(sel!==null){const np=partial.concat(i);const cand=pmoves.filter(m=>np.every((x,k)=>m.path[k]===x));
+  if(cand.length){partial=np;const done=cand.find(m=>m.path.length===np.length);if(done||cand.length===1)commit(done||cand[0]);else render();return}}
+ if(B[i]>0&&partial.length<=1)setStatus(pmoves[0].caps.length?'You must capture — pick a glowing piece.':"That piece can't move — pick a glowing one.");
+ if(partial.length<=1){sel=null;partial=[];render()}}
+function commit(m){const id=gid;animate(m).then(()=>{if(id!==gid)return;busy=false;turn=-1;startTurn()})}
+function render(){const hints=new Set(),active=turn===1&&!busy&&!over;
+ if(active&&sel!==null)pmoves.filter(m=>partial.every((x,k)=>m.path[k]===x)).forEach(m=>{if(m.path[partial.length]!=null)hints.add(m.path[partial.length])});
+ const movable=new Set(active&&sel===null?pmoves.map(m=>m.path[0]):[]);
+ for(let i=0;i<64;i++){const s=sqs[i],v=B[i];s.classList.toggle('hint',hints.has(i));s.classList.toggle('last',last.includes(i));s.classList.toggle('sel',i===sel);s.classList.toggle('via',partial.includes(i)&&i!==sel);
+  let p=s.firstChild;if(!v){if(p)p.remove();continue}if(!p){p=document.createElement('div');s.appendChild(p)}
+  p.className='pc '+(v>0?'pg':'ps')+(Math.abs(v)===2?' king':'')+(movable.has(i)?' can':'')}
+ showScore()}
+function finish(w,why){over=true;busy=false;render();
+ if(w===1){score.w++;setStatus('You win!');later('You win! 🏆',why)}else if(w===-1){score.l++;setStatus('Computer wins');later('Computer wins',why)}else{score.d++;setStatus('Draw');later("It's a draw",why)}
+ store.set('ck',score);showScore()}
+function later(t,x){const id=gid;setTimeout(()=>{if(id===gid)showResult(t,x)},700)}
+newGame();
+</script>
+</body>
+</html>

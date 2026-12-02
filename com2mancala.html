@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mancala — Teams-In</title>
+<meta name="description" content="Play Mancala free in your browser on Teams-In.">
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.mcwrap{width:min(96cqw,calc(96cqh * 2.35));display:flex;flex-direction:column;gap:6px}
+.mc{width:100%;aspect-ratio:2.6/1;display:grid;grid-template-columns:1.25fr repeat(6,1fr) 1.25fr;grid-template-rows:1fr 1fr;gap:2.2%;padding:2.6%;border-radius:999px/40%;background:linear-gradient(160deg,#4a3a1e,#2b2112 55%,#1c150b);border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.1)}
+.pit{position:relative;border-radius:50%;background:radial-gradient(circle at 50% 40%,#140f07,#1d160b 70%,#2a2010);box-shadow:inset 0 5px 10px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08);transition:box-shadow .15s}
+.store{border-radius:999px;grid-row:1 / span 2}
+.pit .n{position:absolute;left:50%;transform:translateX(-50%);bottom:-2px;font-size:min(2.6cqw,5cqh);font-weight:800;color:var(--gold-hi);text-shadow:0 1px 3px #000;z-index:2;background:rgba(0,0,0,.45);padding:0 6px;border-radius:8px}
+.pit.top .n{bottom:auto;top:-2px}
+.store .n{font-size:min(3.6cqw,7cqh);bottom:6%}
+.seed{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 1px 2px rgba(0,0,0,.7)}
+.store .seed{width:20%}
+.pit.can{cursor:pointer;box-shadow:inset 0 5px 10px rgba(0,0,0,.8),0 0 0 2px rgba(247,231,180,.55)}
+.pit.can:hover{box-shadow:inset 0 5px 10px rgba(0,0,0,.8),0 0 0 3px #f7e7b4,0 0 16px rgba(247,231,180,.4)}
+.pit.flash{box-shadow:inset 0 5px 10px rgba(0,0,0,.8),0 0 0 3px #e0763a,0 0 14px rgba(224,118,58,.6)}
+.labels{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 4%}
+.labels b{color:var(--gold-hi)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Mancala</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="mcwrap"><div class="labels"><span>◀ <b>CPU</b> store</span><span>Computer's side</span></div><div class="mc" id="board" aria-label="Mancala board"></div><div class="labels"><span>Your side — sow to the right ▶</span><span>Your <b>store</b> ▶</span></div></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const boardEl=$('#board'),diffEl=bindDiff('mc','normal'),score=store.get('mc',{w:0,l:0,d:0});
+const COLORS=['radial-gradient(circle at 35% 30%,#fff6d6,#e8c26a 45%,#7a5615)','radial-gradient(circle at 35% 30%,#fff,#aeb8c7 45%,#4a5466)','radial-gradient(circle at 35% 30%,#ffd9c2,#e0763a 45%,#6e2a0e)','radial-gradient(circle at 35% 30%,#d8fff4,#6fb3a3 45%,#1f4a42)','radial-gradient(circle at 35% 30%,#efe8ff,#9a8ccf 45%,#352e5c)'];
+let B,turn,over,busy,gid=0,starter=0;const pits=[];
+for(let i=0;i<14;i++){const d=document.createElement('div');d.className='pit'+(i===6||i===13?' store':'')+(i>=7&&i<=12?' top':'');d.innerHTML='<div class="seeds"></div><span class="n">0</span>';
+ if(i===13)d.style.gridColumn='1';else if(i===6)d.style.gridColumn='8';else if(i<6){d.style.gridColumn=String(i+2);d.style.gridRow='2'}else{d.style.gridColumn=String(14-i);d.style.gridRow='1'}
+ d.dataset.i=i;boardEl.appendChild(d);pits.push(d)}
+boardEl.addEventListener('click',e=>{const p=e.target.closest('[data-i]');if(p)human(+p.dataset.i)});
+function seedPos(k,isStore){const a=k*2.39996+.6,rr=Math.min(34,9*Math.sqrt(k+.4));return[50+Math.cos(a)*rr,50+Math.sin(a)*rr*(isStore?2.2:1)]}
+function renderPit(i){const p=pits[i],n=B[i],isStore=i===6||i===13;p.querySelector('.n').textContent=n;let h='';const shown=Math.min(n,isStore?40:22);
+ for(let k=0;k<shown;k++){let[x,y]=seedPos(k,isStore);if(isStore){y=Math.max(8,Math.min(92,y))}h+=`<span class="seed" style="left:${x}%;top:${y}%;background:${COLORS[(k*7+i*3)%5]}"></span>`}
+ p.querySelector('.seeds').innerHTML=h}
+function render(){for(let i=0;i<14;i++){renderPit(i);pits[i].classList.toggle('can',turn===0&&!busy&&!over&&i<6&&B[i]>0)}showScore()}
+function showScore(){$('#scores').innerHTML=`You <b>${B?B[6]:0}</b> · CPU <b>${B?B[13]:0}</b> &nbsp;·&nbsp; Wins `+`<b>${score.w}</b>-<b>${score.l}</b>`}
+const own=(i,p)=>p===0?i>=0&&i<=5:i>=7&&i<=12;
+function sideEmpty(b,p){const o=p===0?0:7;for(let k=o;k<o+6;k++)if(b[k])return false;return true}
+function sweep(b){for(let k=0;k<6;k++){b[6]+=b[k];b[k]=0}for(let k=7;k<13;k++){b[13]+=b[k];b[k]=0}}
+function sim(b,pit,p){let s=b[pit];b[pit]=0;let i=pit;const skip=p===0?13:6;while(s>0){i=(i+1)%14;if(i===skip)continue;b[i]++;s--}const st=p===0?6:13;if(i===st)return true;if(own(i,p)&&b[i]===1&&b[12-i]>0){b[st]+=b[12-i]+1;b[i]=0;b[12-i]=0}return false}
+function search(b,depth,alpha,beta,p){if(sideEmpty(b,0)||sideEmpty(b,1)){const c=b.slice();sweep(c);return(c[13]-c[6])*100}
+ if(depth<=0){let a=0,y=0;for(let k=0;k<6;k++){y+=b[k];a+=b[k+7]}return(b[13]-b[6])*100+(a-y)*4}
+ const o=p===0?0:7;
+ if(p===1){let best=-Infinity;for(let k=o+5;k>=o;k--){if(!b[k])continue;const nb=b.slice();const ex=sim(nb,k,p);const v=search(nb,depth-1,alpha,beta,ex?p:1-p);if(v>best)best=v;if(v>alpha)alpha=v;if(alpha>=beta)break}return best}
+ let best=Infinity;for(let k=o+5;k>=o;k--){if(!b[k])continue;const nb=b.slice();const ex=sim(nb,k,p);const v=search(nb,depth-1,alpha,beta,ex?p:1-p);if(v<best)best=v;if(v<beta)beta=v;if(alpha>=beta)break}return best}
+function aiPick(){const d=diffEl.value,opts=[];for(let k=7;k<13;k++)if(B[k])opts.push(k);if(d==='easy'&&Math.random()<.4)return rand(opts);
+ const depth=d==='easy'?1:d==='normal'?5:11;let best=-Infinity,pick=[];for(const k of opts){const nb=B.slice();const ex=sim(nb,k,1);const v=search(nb,depth-1,-Infinity,Infinity,ex?1:0);if(v>best){best=v;pick=[k]}else if(v===best)pick.push(k)}return rand(pick)}
+async function sowAnim(pit,p){const id=gid;let s=B[pit];B[pit]=0;let i=pit;const skip=p===0?13:6;pits[pit].classList.add('flash');render();await sleep(220);pits[pit].classList.remove('flash');
+ while(s>0){i=(i+1)%14;if(i===skip)continue;B[i]++;s--;renderPit(i);pits[i].classList.add('flash');const el=pits[i];setTimeout(()=>el.classList.remove('flash'),160);await sleep(150);if(id!==gid)return null}
+ const st=p===0?6:13;if(i===st)return{extra:true};
+ if(own(i,p)&&B[i]===1&&B[12-i]>0){const got=B[12-i]+1;await sleep(200);B[st]+=got;B[i]=0;B[12-i]=0;render();return{cap:got}}return{}}
+function newGame(){gid++;B=Array(14).fill(4);B[6]=0;B[13]=0;over=false;busy=false;turn=starter;starter=1-starter;render();startTurn()}
+function startTurn(info){info=info||{};render();const capMsg=info.cap?(info.by===0?`You captured ${info.cap}! `:`Computer captured ${info.cap}! `):'';
+ if(turn===0){setStatus(capMsg+(info.extra?'Extra turn! ':'')+'Your turn — pick a pit on your side')}
+ else{setStatus(capMsg+(info.extra?'Computer earned another turn…':'Computer thinking…'));busy=true;render();const id=gid;setTimeout(()=>{if(id!==gid)return;doMove(aiPick(),1)},750)}}
+async function doMove(pit,p){busy=true;render();const id=gid;const r=await sowAnim(pit,p);if(id!==gid||!r)return;
+ if(sideEmpty(B,0)||sideEmpty(B,1)){await sleep(300);sweep(B);busy=false;over=true;render();return endGame()}
+ busy=false;turn=r.extra?p:1-p;startTurn({extra:!!r.extra,cap:r.cap||0,by:p})}
+function human(i){if(over||busy||turn!==0||i>5||!B[i])return;doMove(i,0)}
+function endGame(){const y=B[6],a=B[13];if(y>a){score.w++;setStatus('You win!');later('You win! 🏆',`${y} to ${a} seeds.`)}else if(a>y){score.l++;setStatus('Computer wins');later('Computer wins',`${a} to ${y} seeds. Try again!`)}else{score.d++;setStatus("It's a draw");later("It's a draw",`${y} to ${a}.`)}store.set('mc',score);render()}
+function later(t,x){const id=gid;setTimeout(()=>{if(id===gid)showResult(t,x)},900)}
+newGame();
+</script>
+</body>
+</html>

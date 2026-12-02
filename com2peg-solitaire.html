@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Peg Solitaire — Teams-In</title>
+<meta name="description" content="Play Peg Solitaire free in your browser on Teams-In.">
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.ps{width:min(94cqw,94cqh);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 40% 30%,#4a3a1e,#2b2112 60%,#1a1309);border:5px solid #a9802f;box-shadow:0 0 0 3px #3a2c10,0 20px 44px rgba(0,0,0,.6),inset 0 3px 0 rgba(255,255,255,.12)}
+.grid{position:absolute;inset:11%;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr)}
+.hole{position:relative;display:grid;place-items:center}
+.hole.on::before{content:"";width:46%;aspect-ratio:1;border-radius:50%;background:#0c0905;box-shadow:inset 0 3px 5px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.12)}
+.hole.target{cursor:pointer}
+.hole.target::before{box-shadow:inset 0 3px 5px rgba(0,0,0,.9),0 0 0 3px rgba(247,231,180,.85),0 0 14px rgba(247,231,180,.6)}
+.peg{position:absolute;inset:12%;border-radius:50%;background:var(--ball-gold);box-shadow:0 5px 8px rgba(0,0,0,.65);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.peg.can:hover{transform:translateY(-3px)}
+.peg.sel{transform:translateY(-5px) scale(1.06);box-shadow:0 0 0 3px #fff,0 0 18px #f7e7b4,0 9px 12px rgba(0,0,0,.6)}
+.peg.stuck{filter:saturate(.4) brightness(.8);cursor:default}
+.peg.gone{animation:gone .3s ease forwards}
+@keyframes gone{to{transform:scale(0);opacity:0}}
+.peg.land{animation:land .25s ease}
+@keyframes land{from{transform:scale(1.25)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Peg Solitaire</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><button class="btn" id="undo" type="button">↶ Undo</button><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="ps" aria-label="Peg Solitaire board"><div class="grid" id="board"></div></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const boardEl=$('#board'),holes=[];let P,sel=null,hist=[],best=store.get('ps_best',null),over=false;
+const valid=i=>{const r=Math.floor(i/7),c=i%7;return!((r<2||r>4)&&(c<2||c>4))};
+for(let i=0;i<49;i++){const h=document.createElement('div');h.className='hole'+(valid(i)?' on':'');h.dataset.i=i;boardEl.appendChild(h);holes.push(h)}
+boardEl.addEventListener('click',e=>{const h=e.target.closest('[data-i]');if(h)click(+h.dataset.i)});
+$('#undo').onclick=()=>{if(!hist.length)return;P=hist.pop();sel=null;over=false;hideResult();render()};
+function targets(i){const r=Math.floor(i/7),c=i%7,out=[];for(const[dr,dc]of[[0,1],[0,-1],[1,0],[-1,0]]){const tr=r+2*dr,tc=c+2*dc;if(tr<0||tr>6||tc<0||tc>6)continue;const m=(r+dr)*7+c+dc,t=tr*7+tc;if(P[m]===1&&P[t]===0)out.push({t,m})}return out}
+function anyMoves(){for(let i=0;i<49;i++)if(P[i]===1&&targets(i).length)return true;return false}
+const left=()=>P.filter(v=>v===1).length;
+function showScore(){$('#scores').innerHTML=`Pegs <b>${left()}</b> · Best <b>${best==null?'—':best}</b>`}
+function newGame(){P=Array.from({length:49},(_,i)=>valid(i)?1:-1);P[24]=0;sel=null;hist=[];over=false;render()}
+function render(anim){const tg=sel!=null?targets(sel).map(x=>x.t):[];
+ for(let i=0;i<49;i++){const h=holes[i];h.classList.toggle('target',tg.includes(i));let p=h.querySelector('.peg');
+  if(P[i]===1){if(!p){p=document.createElement('div');h.appendChild(p)}p.className='peg'+(i===sel?' sel':'')+(targets(i).length?' can':(over?' stuck':''))+(anim&&anim.land===i?' land':'')}
+  else if(p){if(anim&&anim.gone===i){p.className='peg gone';setTimeout(()=>p.remove(),300)}else p.remove()}}
+ $('#undo').disabled=!hist.length;showScore();
+ if(!over)setStatus(sel!=null?'Now tap a glowing hole to jump':'Tap a peg, then jump it over a neighbour into an empty hole')}
+function click(i){if(over)return;if(P[i]===1){if(sel===i){sel=null}else if(targets(i).length){sel=i}else{setStatus("That peg can't jump right now");return}render();return}
+ if(sel!=null&&P[i]===0){const mv=targets(sel).find(x=>x.t===i);if(!mv){sel=null;render();return}hist.push(P.slice());P[sel]=0;P[mv.m]=0;P[i]=1;sel=null;render({gone:mv.m,land:i});if(!anyMoves())finish()}}
+function finish(){over=true;const n=left();if(best==null||n<best){best=n;store.set('ps_best',best)}render();
+ if(n===1&&P[24]===1){setStatus('Perfect game!');later('Perfect! 🏆','One peg left — right in the centre. Genius!')}
+ else if(n===1){setStatus('One peg left!');later('Brilliant! 🌟','Only one peg left. Can you finish in the centre?')}
+ else{setStatus(`No more jumps — ${n} pegs left`);later(n<=3?'Great job!':'No more moves',`${n} pegs left. Use Undo or try again.`)}}
+function later(t,x){setTimeout(()=>{if(over)showResult(t,x)},700)}
+newGame();
+</script>
+</body>
+</html>

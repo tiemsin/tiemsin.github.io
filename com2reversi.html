@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Reversi — Teams-In</title>
+<meta name="description" content="Play Reversi free in your browser on Teams-In.">
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.rv{width:min(94cqw,94cqh);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);gap:2px;padding:2px;border-radius:12px;background:#0a2a22;border:4px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6)}
+.cell{position:relative;background:radial-gradient(circle at 50% 40%,#1f6b55,#14513f);cursor:pointer}
+.cell.last{background:radial-gradient(circle at 50% 40%,#2a7d64,#1a5c48)}
+.cell.hint::after{content:"";position:absolute;inset:38%;border-radius:50%;border:2px solid rgba(247,231,180,.75)}
+.cell.hint:hover::after{inset:10%;border-color:rgba(247,231,180,.9);background:rgba(232,194,106,.25)}
+.disc{position:absolute;inset:8%;border-radius:50%;box-shadow:0 4px 6px rgba(0,0,0,.55)}
+.dg{background:var(--ball-gold)}
+.ds{background:var(--ball-steel)}
+.disc.pop{animation:pop2 .25s ease}
+@keyframes pop2{from{transform:scale(.3)}}
+.disc.flip{animation:flip .4s ease}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Reversi</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="rv" id="board" aria-label="Reversi board"></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const boardEl=$('#board'),diffEl=bindDiff('rv','normal'),score=store.get('rv',{w:0,l:0,d:0});
+const W=[100,-20,10,5,5,10,-20,100,-20,-50,-2,-2,-2,-2,-50,-20,10,-2,1,1,1,1,-2,10,5,-2,1,0,0,1,-2,5,5,-2,1,0,0,1,-2,5,10,-2,1,1,1,1,-2,10,-20,-50,-2,-2,-2,-2,-50,-20,100,-20,10,5,5,10,-20,100];
+const D8=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+let B,turn,over,busy,gid=0,lastMove=-1;const cells=[];
+for(let i=0;i<64;i++){const s=document.createElement('div');s.className='cell';s.dataset.i=i;boardEl.appendChild(s);cells.push(s)}
+boardEl.addEventListener('click',e=>{const s=e.target.closest('[data-i]');if(s)human(+s.dataset.i)});
+function flips(b,i,p){if(b[i])return[];const r=i>>3,c=i&7,out=[];for(const[dr,dc]of D8){let rr=r+dr,cc=c+dc;const run=[];while(rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===-p){run.push(rr*8+cc);rr+=dr;cc+=dc}if(run.length&&rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===p)out.push(...run)}return out}
+function moves(b,p){const m=[];for(let i=0;i<64;i++)if(!b[i]&&flips(b,i,p).length)m.push(i);return m}
+function play(b,i,p){const f=flips(b,i,p);b[i]=p;for(const x of f)b[x]=p;return f}
+function evalB(b){let s=0;for(let i=0;i<64;i++){if(b[i]===-1)s+=W[i];else if(b[i]===1)s-=W[i]}return s+4*(moves(b,-1).length-moves(b,1).length)}
+function search(b,depth,alpha,beta,p,passed){const ms=moves(b,p);
+ if(!ms.length){if(passed){let d=0;for(const v of b)d-=v;return d*1000}return search(b,depth,alpha,beta,-p,true)}
+ if(depth<=0)return evalB(b);
+ if(p===-1){let best=-Infinity;for(const i of ms){const nb=b.slice();play(nb,i,p);const v=search(nb,depth-1,alpha,beta,1,false);if(v>best)best=v;if(v>alpha)alpha=v;if(alpha>=beta)break}return best}
+ let best=Infinity;for(const i of ms){const nb=b.slice();play(nb,i,p);const v=search(nb,depth-1,alpha,beta,-1,false);if(v<best)best=v;if(v<beta)beta=v;if(alpha>=beta)break}return best}
+function aiPick(ms){const d=diffEl.value;if(d==='easy'&&Math.random()<0.4)return rand(ms);const depth=d==='easy'?1:d==='normal'?3:5;
+ const empties=B.filter(v=>!v).length,dd=d!=='easy'&&empties<=8?Math.max(depth,empties):depth;
+ let best=-Infinity,pick=[];for(const i of ms){const nb=B.slice();play(nb,i,-1);const v=search(nb,dd-1,-Infinity,Infinity,1,false);if(v>best){best=v;pick=[i]}else if(v===best)pick.push(i)}return rand(pick)}
+function counts(){let y=0,a=0;for(const v of B){if(v===1)y++;else if(v===-1)a++}return[y,a]}
+function render(fl=[]){const ms=turn===1&&!busy&&!over?new Set(moves(B,1)):new Set();
+ for(let i=0;i<64;i++){const s=cells[i],v=B[i];s.classList.toggle('hint',ms.has(i));s.classList.toggle('last',i===lastMove);let d=s.firstChild;
+  if(!v){if(d)d.remove();continue}const cls='disc '+(v>0?'dg':'ds');if(!d){d=document.createElement('div');s.appendChild(d);d.className=cls+' pop'}else d.className=cls+(fl.includes(i)?' flip':'')}
+ const[y,a]=counts();$('#scores').innerHTML=`<span class="dot dg"></span> <b>${y}</b> · <span class="dot ds"></span> <b>${a}</b> &nbsp;`+winsLine(score)}
+function newGame(){gid++;B=Array(64).fill(0);B[27]=-1;B[36]=-1;B[28]=1;B[35]=1;cells.forEach(c=>c.innerHTML='');turn=1;over=false;busy=false;lastMove=-1;startTurn()}
+function startTurn(){const ms=moves(B,turn);
+ if(!ms.length){if(!moves(B,-turn).length){gameOver();return}setStatus(turn===1?'No moves for you — you pass':'Computer has no moves — it passes');turn=-turn;busy=true;render();const id=gid;setTimeout(()=>{if(id!==gid)return;busy=false;startTurn()},1100);return}
+ if(turn===1){setStatus('Your turn — place a gold disc');render()}
+ else{setStatus('Computer thinking…');busy=true;render();const id=gid;setTimeout(()=>{if(id!==gid)return;doMove(aiPick(ms),-1)},450)}}
+function human(i){if(over||busy||turn!==1)return;if(!flips(B,i,1).length)return;doMove(i,1)}
+function doMove(i,p){busy=true;const f=play(B,i,p);lastMove=i;turn=-p;render(f);const id=gid;setTimeout(()=>{if(id!==gid)return;busy=false;startTurn()},420)}
+function gameOver(){over=true;render();const[y,a]=counts();
+ if(y>a){score.w++;setStatus('You win!');later('You win! 🏆',`${y} to ${a} — the board is yours.`)}else if(a>y){score.l++;setStatus('Computer wins');later('Computer wins',`${a} to ${y}. Try again!`)}else{score.d++;setStatus("It's a draw");later("It's a draw",`${y} to ${a}.`)}
+ store.set('rv',score);render()}
+function later(t,x){const id=gid;setTimeout(()=>{if(id===gid)showResult(t,x)},900)}
+newGame();
+</script>
+</body>
+</html>

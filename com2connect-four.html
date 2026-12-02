@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Connect Four — Teams-In</title>
+<meta name="description" content="Play Connect Four free in your browser on Teams-In.">
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.c4{width:min(94cqw,109cqh);aspect-ratio:7/6;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(6,1fr);gap:1.5%;padding:2%;border-radius:4%;background:linear-gradient(160deg,#26395f,#142039 60%,#0e172a);border:2px solid rgba(232,194,106,.6);box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);overflow:hidden;cursor:pointer;position:relative}
+.hole{position:relative;border-radius:50%;background:#060911;box-shadow:inset 0 4px 7px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.09);transition:background .12s}
+.hole.hl{background:#17223a}
+.piece{position:absolute;inset:5%;border-radius:50%;z-index:2;box-shadow:inset 0 -4px 7px rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.5)}
+.piece::after{content:"";position:absolute;inset:22%;border-radius:50%;border:2px solid rgba(255,255,255,.22)}
+.p1{background:var(--ball-gold)}
+.p2{background:var(--ball-copper)}
+.falling{animation:fall .4s cubic-bezier(.45,0,.8,1.25)}
+@keyframes fall{from{transform:translateY(calc(var(--drop) * -118%))}}
+.piece.win{box-shadow:0 0 0 3px #fff,0 0 20px #f7e7b4;animation:glow .8s ease-in-out infinite alternate}
+@keyframes glow{to{filter:brightness(1.35)}}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Connect Four</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="c4" id="board" aria-label="Connect Four board"></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const R=6,C=7,ORDER=[3,2,4,1,5,0,6];
+const boardEl=$('#board'),diffEl=bindDiff('c4','normal'),score=store.get('c4',{w:0,l:0,d:0});
+let g,turn,over,busy,gid=0,starter=1;const holes=[];
+for(let r=0;r<R;r++)for(let c=0;c<C;c++){const h=document.createElement('div');h.className='hole';h.dataset.c=c;boardEl.appendChild(h);holes.push(h)}
+boardEl.addEventListener('click',e=>{const h=e.target.closest('[data-c]');if(h)human(+h.dataset.c)});
+boardEl.addEventListener('mousemove',e=>{const h=e.target.closest('[data-c]');hl(h?+h.dataset.c:-1)});
+boardEl.addEventListener('mouseleave',()=>hl(-1));
+document.addEventListener('keydown',e=>{const n=+e.key;if(n>=1&&n<=7)human(n-1)});
+function hl(c){holes.forEach(h=>h.classList.toggle('hl',+h.dataset.c===c&&!over&&!busy&&turn===1))}
+function showScore(){$('#scores').innerHTML='<span class="dot p1"></span> You · <span class="dot p2"></span> CPU &nbsp;'+winsLine(score)}
+function yourTurn(){setStatus('Your turn — drop a gold disc')}
+function newGame(){gid++;g=Array.from({length:R},()=>Array(C).fill(0));over=false;busy=false;holes.forEach(h=>h.innerHTML='');turn=starter;starter=3-starter;showScore();if(turn===2){setStatus('Computer goes first…');aiSoon()}else yourTurn()}
+function drop(g,c,p){for(let r=R-1;r>=0;r--)if(!g[r][c]){g[r][c]=p;return r}return -1}
+function winLine(g,r,c){const p=g[r][c];for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){const L=[[r,c]];for(const s of[1,-1]){let rr=r+dr*s,cc=c+dc*s;while(rr>=0&&rr<R&&cc>=0&&cc<C&&g[rr][cc]===p){L.push([rr,cc]);rr+=dr*s;cc+=dc*s}}if(L.length>=4)return L}return null}
+function play(c,p){const r=drop(g,c,p);if(r<0)return;const d=document.createElement('div');d.className='piece p'+p+' falling';d.style.setProperty('--drop',r+1);holes[r*C+c].appendChild(d);
+ const L=winLine(g,r,c);
+ if(L){over=true;setTimeout(()=>L.forEach(([rr,cc])=>{const pc=holes[rr*C+cc].firstChild;if(pc)pc.classList.add('win')}),400);end(p)}
+ else if(g[0].every(Boolean)){over=true;end(0)}}
+function end(p){if(p===1){score.w++;setStatus('You win!');later('You win! 🏆','Four in a row — nicely done.')}else if(p===2){score.l++;setStatus('Computer wins');later('Computer wins','It connected four. Try again!')}else{score.d++;setStatus('Draw — the board is full');later("It's a draw",'The board filled up.')}store.set('c4',score);showScore();hl(-1)}
+function later(t,x){const id=gid;setTimeout(()=>{if(id===gid)showResult(t,x)},1200)}
+function human(c){if(over||busy||turn!==1||g[0][c])return;play(c,1);if(!over){turn=2;hl(-1);setStatus('Computer thinking…');aiSoon()}}
+function aiSoon(){busy=true;const id=gid;setTimeout(()=>{if(id!==gid)return;const c=aiMove();busy=false;play(c,2);if(!over){turn=1;yourTurn()}},450)}
+function sw(a,b,c,d,p){let me=0,op=0;for(const v of[a,b,c,d]){if(v===p)me++;else if(v)op++}if(me&&op)return 0;if(me===3)return 6;if(me===2)return 2;if(op===3)return -6;if(op===2)return -1;return 0}
+function evalBoard(g,p){let s=0;for(let r=0;r<R;r++){if(g[r][3]===p)s+=3;else if(g[r][3])s-=3}
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){if(c+3<C)s+=sw(g[r][c],g[r][c+1],g[r][c+2],g[r][c+3],p);if(r+3<R){s+=sw(g[r][c],g[r+1][c],g[r+2][c],g[r+3][c],p);if(c+3<C)s+=sw(g[r][c],g[r+1][c+1],g[r+2][c+2],g[r+3][c+3],p);if(c>=3)s+=sw(g[r][c],g[r+1][c-1],g[r+2][c-2],g[r+3][c-3],p)}}return s}
+function negamax(g,depth,alpha,beta,p){if(depth<=0)return evalBoard(g,p);let best=-Infinity,any=false;
+ for(const c of ORDER){if(g[0][c])continue;any=true;const r=drop(g,c,p);const v=winLine(g,r,c)?100000+depth:-negamax(g,depth-1,-beta,-alpha,3-p);g[r][c]=0;if(v>best)best=v;if(best>alpha)alpha=best;if(alpha>=beta)break}
+ return any?best:0}
+function aiMove(){const d=diffEl.value,depth=d==='easy'?1:d==='normal'?4:7;const valid=ORDER.filter(c=>!g[0][c]);
+ if(d==='easy'&&Math.random()<0.35)return rand(valid);
+ let best=-Infinity,pick=[];for(const c of valid){const r=drop(g,c,2);const v=winLine(g,r,c)?1e6:-negamax(g,depth-1,-Infinity,Infinity,1);g[r][c]=0;if(v>best){best=v;pick=[c]}else if(v===best)pick.push(c)}
+ return pick[0]}
+newGame();
+</script>
+</body>
+</html>

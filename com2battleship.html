@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Battleship — Teams-In</title>
+<meta name="description" content="Play Battleship free in your browser on Teams-In.">
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.bs{display:flex;gap:3cqw;align-items:center;justify-content:center;width:100%;height:100%}
+.side{display:flex;flex-direction:column;align-items:center;gap:6px}
+.side h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;height:16px}
+.side h3 b{color:var(--gold-hi)}
+.grid{width:min(45cqw,calc(94cqh - 26px));aspect-ratio:1;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);gap:2px;padding:4px;border-radius:10px;background:#081322;border:2px solid rgba(141,162,192,.45);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+#enemy{border-color:rgba(232,194,106,.6)}
+@container (orientation:portrait){.bs{flex-direction:column;gap:4px}.side{gap:2px}.grid{width:min(94cqw,calc(50cqh - 20px));gap:1px;padding:3px}}
+.cell{position:relative;border-radius:3px;background:linear-gradient(180deg,#143150,#0e243d)}
+#enemy .cell.open{cursor:crosshair}
+#enemy .cell.open:hover{background:linear-gradient(180deg,#245a8a,#1a4570);box-shadow:inset 0 0 0 2px rgba(247,231,180,.6)}
+#enemy.locked .cell{cursor:default}
+.cell.ship{background:linear-gradient(135deg,#d7dde6,#7d889a);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.cell.sunk{background:linear-gradient(135deg,#6a3320,#2d140b)}
+.cell.hit::after{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,#fff1c4,#e0763a 55%,#7a2e10);box-shadow:0 0 10px #e0763a;animation:boom .35s ease}
+.cell.miss::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#9fb4d1;opacity:.75;animation:boom .3s ease}
+@keyframes boom{from{transform:scale(2);opacity:0}}
+.cell.lastshot{box-shadow:inset 0 0 0 2px #f7e7b4}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Battleship</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><button class="btn" id="shuffle" type="button">🔀 Move my ships</button><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="bs"><div class="side"><h3 id="myLabel">Your fleet</h3><div class="grid" id="mine" aria-label="Your fleet"></div></div><div class="side"><h3 id="enLabel">Enemy waters</h3><div class="grid" id="enemy" aria-label="Enemy waters"></div></div></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const N=10,FLEET=[['Carrier',5],['Battleship',4],['Cruiser',3],['Submarine',3],['Destroyer',2]];
+const mineEl=$('#mine'),enemyEl=$('#enemy'),diffEl=bindDiff('bs','normal'),score=store.get('bs',{w:0,l:0}),shuffleBtn=$('#shuffle');
+const mc=[],ec=[];for(let i=0;i<100;i++){const a=document.createElement('div');a.className='cell';mineEl.appendChild(a);mc.push(a);const b=document.createElement('div');b.className='cell';b.dataset.i=i;enemyEl.appendChild(b);ec.push(b)}
+enemyEl.addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)fire(+c.dataset.i)});
+let me,en,atEn,atMe,turn,over,busy,started,gid=0,aiHits=[],lastE=-1,lastM=-1;
+function fleet(){const g=Array(100).fill(0),ships=[];FLEET.forEach(([name,len],si)=>{for(let t=0;t<500;t++){const h=Math.random()<.5,r=Math.floor(Math.random()*(h?N:N-len+1)),c=Math.floor(Math.random()*(h?N-len+1:N));const cells=[];for(let k=0;k<len;k++)cells.push(h?r*N+c+k:(r+k)*N+c);
+ const clear=cells.every(i=>{const rr=Math.floor(i/N),cc=i%N;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const r2=rr+dr,c2=cc+dc;if(r2>=0&&r2<N&&c2>=0&&c2<N&&g[r2*N+c2])return false}return true});
+ if(clear||t>400&&cells.every(i=>!g[i])){cells.forEach(i=>g[i]=si+1);ships.push({name,cells,hits:0});break}}});return{g,ships}}
+const left=f=>f.ships.filter(s=>s.hits<s.cells.length).length;
+function labels(){$('#myLabel').innerHTML=`Your fleet · <b>${left(me)}</b> afloat`;$('#enLabel').innerHTML=`Enemy waters · <b>${left(en)}</b> left`;$('#scores').innerHTML=winsLine(score)}
+function render(){for(let i=0;i<100;i++){const a=mc[i];a.className='cell'+(me.g[i]?' ship':'')+(atMe[i]===2?' hit':atMe[i]===1?' miss':'')+(i===lastM?' lastshot':'');if(me.g[i]&&me.ships[me.g[i]-1].hits===me.ships[me.g[i]-1].cells.length)a.classList.add('sunk');
+ const b=ec[i];const sunk=en.g[i]&&en.ships[en.g[i]-1].hits===en.ships[en.g[i]-1].cells.length;b.className='cell'+(atEn[i]?'':' open')+(atEn[i]===2?' hit':atEn[i]===1?' miss':'')+(sunk?' sunk':'')+(over&&en.g[i]&&!atEn[i]?' ship':'')+(i===lastE?' lastshot':'')}
+ enemyEl.classList.toggle('locked',over||busy||turn!==0);labels()}
+function newGame(){gid++;me=fleet();en=fleet();atEn=Array(100).fill(0);atMe=Array(100).fill(0);turn=0;over=false;busy=false;started=false;aiHits=[];lastE=-1;lastM=-1;shuffleBtn.disabled=false;render();setStatus('Fire at enemy waters — tap a square')}
+shuffleBtn.onclick=()=>{if(started)return;me=fleet();render()};
+function fire(i){if(over||busy||turn!==0||atEn[i])return;started=true;shuffleBtn.disabled=true;mark(i)}
+function mark(i){const s=en.g[i];let msg;if(s){atEn[i]=2;const ship=en.ships[s-1];ship.hits++;msg=ship.hits===ship.cells.length?`You sank their ${ship.name}! 💥`:'Hit! 🔥'}else{atEn[i]=1;msg='Miss.'}
+ lastE=i;render();if(!left(en)){return finish(1)}setStatus(msg+' Enemy is aiming…');turn=1;busy=true;render();const id=gid;setTimeout(()=>{if(id!==gid)return;aiFire()},800)}
+function aiPick(){const unk=i=>!atMe[i],d=diffEl.value;
+ if(d!=='easy'&&aiHits.length){let cand=[];
+  if(aiHits.length>=2){const rows=new Set(aiHits.map(i=>Math.floor(i/N))),cols=new Set(aiHits.map(i=>i%N));
+   if(rows.size===1){const r=[...rows][0],cs=aiHits.map(i=>i%N),mn=Math.min(...cs),mx=Math.max(...cs);if(mn>0)cand.push(r*N+mn-1);if(mx<N-1)cand.push(r*N+mx+1)}
+   else if(cols.size===1){const c=[...cols][0],rs=aiHits.map(i=>Math.floor(i/N)),mn=Math.min(...rs),mx=Math.max(...rs);if(mn>0)cand.push((mn-1)*N+c);if(mx<N-1)cand.push((mx+1)*N+c)}
+   cand=cand.filter(unk)}
+  if(!cand.length)for(const h of aiHits){const r=Math.floor(h/N),c=h%N;for(const[rr,cc]of[[r-1,c],[r+1,c],[r,c-1],[r,c+1]])if(rr>=0&&rr<N&&cc>=0&&cc<N&&unk(rr*N+cc))cand.push(rr*N+cc)}
+  if(cand.length)return rand(cand)}
+ const all=[],par=[];for(let i=0;i<100;i++)if(unk(i)){all.push(i);if((Math.floor(i/N)+i%N)%2===0)par.push(i)}
+ return rand(d==='hard'&&par.length?par:all)}
+function aiFire(){const i=aiPick(),s=me.g[i];let msg;lastM=i;
+ if(s){atMe[i]=2;const ship=me.ships[s-1];ship.hits++;aiHits.push(i);if(ship.hits===ship.cells.length){aiHits=aiHits.filter(x=>!ship.cells.includes(x));msg=`Enemy sank your ${ship.name}!`}else msg='Enemy hit your ship!'}else{atMe[i]=1;msg='Enemy missed.'}
+ turn=0;busy=false;render();if(!left(me))return finish(2);setStatus(msg+' Your shot.')}
+function finish(w){over=true;busy=false;render();if(w===1){score.w++;setStatus('You win!');later('Victory! 🏆','You sank the whole enemy fleet.')}else{score.l++;setStatus('Computer wins');later('Defeat','Your fleet was sunk. Try again!')}store.set('bs',score);labels()}
+function later(t,x){const id=gid;setTimeout(()=>{if(id===gid)showResult(t,x)},900)}
+newGame();
+</script>
+</body>
+</html>

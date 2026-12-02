@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Snakes and Ladders — Teams-In</title>
+<meta name="description" content="Play Snakes and Ladders free in your browser on Teams-In.">
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.die{width:32px;height:32px;border-radius:7px;background:linear-gradient(135deg,#fff,#d6dbe3);box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 -2px 0 rgba(0,0,0,.15);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:4px}
+.die i{width:6px;height:6px;border-radius:50%;background:#1c212b;align-self:center;justify-self:center;visibility:hidden}
+.die i.on{visibility:visible}
+.die.spin{animation:spin .5s ease}
+@keyframes spin{50%{transform:rotate(180deg) scale(1.15)}}
+.sl{width:min(94cqw,94cqh);aspect-ratio:1;position:relative;border-radius:10px;overflow:hidden;border:4px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6)}
+.cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr)}
+.cl{position:relative;font-size:min(1.9cqw,1.9cqh);font-weight:700;color:rgba(255,255,255,.55);padding:2px 4px}
+.cl.a{background:#1d2330}.cl.b{background:#272e3d}
+.cl.t1{background:#2b2616}.cl.t2{background:#1c2a30}
+.cl.end{background:linear-gradient(135deg,#6b5320,#3a2c10);color:#f7e7b4}
+.sl svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tok{position:absolute;width:6.4%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);transition:left .16s ease,top .16s ease;z-index:3;box-shadow:0 4px 8px rgba(0,0,0,.7),0 0 0 2px rgba(0,0,0,.4)}
+.tok.slide{transition:left .75s ease-in-out,top .75s ease-in-out}
+.tok.you{background:var(--ball-gold)}
+.tok.cpu{background:var(--ball-copper)}
+.tok.active{box-shadow:0 0 0 3px #fff,0 0 14px #f7e7b4,0 4px 8px rgba(0,0,0,.7)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Snakes and Ladders</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><div class="die" id="die" aria-label="Die"></div><button class="btn gold" id="roll" type="button">🎲 Roll</button><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="sl" id="board" aria-label="Snakes and Ladders board"><div class="cells" id="cells"></div><svg id="art" viewBox="0 0 100 100"></svg><div class="tok you" id="t0"></div><div class="tok cpu" id="t1"></div></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const LAD={4:14,9:31,21:42,28:84,51:67,72:91,80:99},SNK={17:7,54:34,62:19,64:60,87:24,93:73,95:75,98:79};
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const dieEl=$('#die'),rollBtn=$('#roll'),toks=[$('#t0'),$('#t1')],score=store.get('sl',{w:0,l:0});
+let pos=[0,0],turn=0,over=false,busy=false,gid=0;
+for(let k=0;k<9;k++)dieEl.appendChild(document.createElement('i'));
+function face(n){[...dieEl.children].forEach((p,k)=>p.classList.toggle('on',PIPS[n].includes(k)))}
+function xy(n){n=Math.max(1,n);const i=n-1,row=Math.floor(i/10);let col=i%10;if(row%2)col=9-col;return[(col+.5)*10,(9-row+.5)*10]}
+(function build(){const cells=$('#cells');for(let dr=0;dr<10;dr++)for(let c=0;c<10;c++){const rb=9-dr,n=rb*10+(rb%2?9-c:c)+1;const d=document.createElement('div');d.className='cl '+(n===100?'end':LAD[n]?'t1':SNK[n]?'t2':((dr+c)%2?'a':'b'));d.textContent=n===100?'🏁 100':n;cells.appendChild(d)}
+ let s='<defs><linearGradient id="rail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset="1" stop-color="#a9802f"/></linearGradient></defs>';
+ for(const a in LAD){const[x1,y1]=xy(+a),[x2,y2]=xy(LAD[a]);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,px=-uy*1.7,py=ux*1.7;
+  s+=`<g stroke-linecap="round" opacity=".95"><line x1="${x1+px}" y1="${y1+py}" x2="${x2+px}" y2="${y2+py}" stroke="url(#rail)" stroke-width=".9"/><line x1="${x1-px}" y1="${y1-py}" x2="${x2-px}" y2="${y2-py}" stroke="url(#rail)" stroke-width=".9"/>`;
+  for(let t=2.5;t<L-1;t+=3.4){const cx=x1+ux*t,cy=y1+uy*t;s+=`<line x1="${cx+px}" y1="${cy+py}" x2="${cx-px}" y2="${cy-py}" stroke="#d9b45a" stroke-width=".6"/>`}s+='</g>'}
+ const SC=['#6fb3a3','#e0763a','#9a8ccf','#d98a5b','#8da2c0','#7fc47a','#c46f8e','#d9b45a'];let k=0;
+ for(const h in SNK){const[x1,y1]=xy(+h),[x2,y2]=xy(SNK[h]);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,a=Math.min(7,L*.22),col=SC[k++%SC.length];
+  const d=`M${x1} ${y1} C${x1+dx*.33+nx*a} ${y1+dy*.33+ny*a} ${x1+dx*.66-nx*a} ${y1+dy*.66-ny*a} ${x2} ${y2}`;
+  s+=`<g opacity=".95"><path d="${d}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3.2" stroke-linecap="round" transform="translate(.4,.6)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".7" stroke-dasharray="1.2 1.6" stroke-linecap="round"/>`;
+  s+=`<circle cx="${x1}" cy="${y1}" r="2.1" fill="${col}" stroke="#000" stroke-opacity=".3" stroke-width=".3"/><circle cx="${x1-.7}" cy="${y1-.5}" r=".45" fill="#fff"/><circle cx="${x1+.7}" cy="${y1-.5}" r=".45" fill="#fff"/><circle cx="${x1-.7}" cy="${y1-.5}" r=".2" fill="#000"/><circle cx="${x1+.7}" cy="${y1-.5}" r=".2" fill="#000"/></g>`}
+ $('#art').innerHTML=s})();
+function place(p){const n=pos[p];let[x,y]=xy(n);if(n===0){x=p?8:2;y=97}else if(pos[0]===pos[1]){x+=p?1.8:-1.8;y+=p?1.2:-1.2}toks[p].style.left=x+'%';toks[p].style.top=y+'%'}
+function placeAll(){place(0);place(1);toks.forEach((t,i)=>t.classList.toggle('active',i===turn&&!over))}
+function showScore(){$('#scores').innerHTML=`<span class="dot" style="background:var(--ball-gold)"></span> <b>${pos[0]}</b> · <span class="dot" style="background:var(--ball-copper)"></span> <b>${pos[1]}</b> &nbsp;`+winsLine(score)}
+function newGame(){gid++;pos=[0,0];turn=0;over=false;busy=false;toks.forEach(t=>t.classList.remove('slide'));face(1);placeAll();showScore();rollBtn.disabled=false;setStatus('Your turn — roll the die (or press Space)')}
+rollBtn.onclick=()=>{if(turn===0&&!busy&&!over)takeTurn(0)};
+document.addEventListener('keydown',e=>{if((e.code==='Space'||e.key==='Enter')&&!e.repeat){e.preventDefault();rollBtn.onclick()}});
+async function takeTurn(p){busy=true;rollBtn.disabled=true;const id=gid;dieEl.classList.remove('spin');void dieEl.offsetWidth;dieEl.classList.add('spin');
+ for(let k=0;k<6;k++){face(1+Math.floor(Math.random()*6));await sleep(70)}const roll=1+Math.floor(Math.random()*6);face(roll);await sleep(250);if(id!==gid)return;
+ const who=p===0?'You':'Computer';
+ if(pos[p]+roll>100){setStatus(`${who} rolled ${roll} — need exactly ${100-pos[p]} to finish`);await sleep(900)}
+ else{setStatus(`${who} rolled ${roll}`);for(let k=0;k<roll;k++){pos[p]++;placeAll();showScore();await sleep(190);if(id!==gid)return}
+  const jump=LAD[pos[p]]||SNK[pos[p]];if(jump){const up=!!LAD[pos[p]];setStatus(up?`${who} climbed a ladder! 🪜`:`${who} hit a snake! 🐍`);await sleep(250);toks[p].classList.add('slide');pos[p]=jump;placeAll();showScore();await sleep(800);toks[p].classList.remove('slide');if(id!==gid)return}
+  if(pos[p]===100){over=true;placeAll();if(p===0){score.w++;setStatus('You win!');showLater('You win! 🏆','You reached square 100 first!')}else{score.l++;setStatus('Computer wins');showLater('Computer wins','It reached 100 first. Roll again!')}store.set('sl',score);showScore();return}}
+ turn=1-turn;placeAll();busy=false;
+ if(turn===1){setStatus('Computer is rolling…');setTimeout(()=>{if(id===gid)takeTurn(1)},700)}else{rollBtn.disabled=false;setStatus('Your turn — roll the die (or press Space)')}}
+function showLater(t,x){const id=gid;setTimeout(()=>{if(id===gid)showResult(t,x)},700)}
+newGame();
+</script>
+</body>
+</html>
