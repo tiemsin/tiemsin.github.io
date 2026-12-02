@@ -202,22 +202,21 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
   box-shadow:0 16px 34px rgba(0,0,0,.55), 0 0 24px rgba(232,194,106,.12);
 }
 .thumb{
-  height:148px;width:100%;display:flex;align-items:center;justify-content:center;
-  font-size:64px;position:relative;
+  aspect-ratio:1 / 1;width:100%;display:flex;align-items:center;justify-content:center;
+  font-size:84px;position:relative;overflow:hidden;
   background:
     radial-gradient(circle at 50% 35%, rgba(255,255,255,.16), transparent 65%),
     linear-gradient(135deg,var(--c1,#d9b45a),var(--c2,#1c212b));
   border-bottom:1px solid rgba(255,255,255,.06);
 }
-/* Game icon: square image centered on the card's colored background */
+/* Game icon: square image filling the whole square picture area */
 .thumb img{
-  width:112px;height:112px;object-fit:cover;border-radius:24px;
-  box-shadow:0 10px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);
-  transition:transform .18s ease;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .25s ease;
 }
 .card:hover .thumb img{transform:scale(1.05)}
 .new-pill{
-  position:absolute;top:10px;right:10px;
+  position:absolute;top:10px;right:10px;z-index:2;
   padding:3px 9px;border-radius:999px;
   background:var(--metal-gold);color:#141109;
   font-size:11px;font-weight:800;letter-spacing:.05em;
@@ -324,8 +323,7 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
   .search input{width:100%}
   .footer-inner{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .thumb{font-size:48px;height:124px}
-  .thumb img{width:88px;height:88px;border-radius:20px}
+  .thumb{font-size:56px}
   .hero-art img{width:150px;height:150px;border-radius:30px}
   .modal-frame{aspect-ratio:4/5}
 }
