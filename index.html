@@ -255,7 +255,6 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
   </style>
 </head>
 <body>
-</script>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="#top" aria-label="Teams-In home">
@@ -409,15 +408,16 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
         </ul>
       </div>
       <div>
-        <h4>Info</h4>
+        <h4>Legal &amp; Help</h4>
         <ul>
           <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="mailto:zoletiemsin@gmail.com">Contact</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
         </ul>
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <span>© <span id="year"></span> Teams-In. All rights reserved.</span>
+      <span>© <span id="year"></span> Teams-In. All rights reserved. · <a class="to-top" href="privacy.html">Privacy</a> · <a class="to-top" href="terms.html">Terms</a> · <a class="to-top" href="contact.html">Contact</a></span>
       <a class="to-top" href="#top">Back to top ↑</a>
     </div>
   </footer>
@@ -457,7 +457,7 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
        512 × 512 px, square). WebP / JPG / SVG / GIF also work.
      • The title is made from the file name without the prefix:
        com1space-race.html → "Space Race"
-     • HTML files WITHOUT a com1/com2/com3 prefix are ignored (e.g. privacy.html, apps.html).
+     • HTML files WITHOUT a com1/com2/com3 prefix are ignored (e.g. privacy.html, terms.html, contact.html, apps.html).
      • Optional: add an entry to MANUAL_GAMES below for a custom title,
        description, category, controls, "added" date or featured: true.
      ===================================================================== */
@@ -856,9 +856,17 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
     }
     function parseApps(html) {
       var doc = new DOMParser().parseFromString(html, "text/html");
-      var items = doc.querySelectorAll("#apps li"), out = [], seen = {};
+      // Accept the list even if the <ol id="apps"> line was deleted or the tags got mixed up
+      var items = doc.querySelectorAll("#apps li");
+      if (!items.length) items = doc.querySelectorAll("li");
+      var out = [], seen = {};
+      if (!items.length) {
+        items = Array.prototype.map.call(doc.querySelectorAll('a[href*="play.google.com"]'), function (a) {
+          var wrap = doc.createElement("li"); wrap.appendChild(a.cloneNode(true)); return wrap;
+        });
+      }
       Array.prototype.forEach.call(items, function (li) {
-        var a = li.querySelector('a[href*="play.google.com"]');
+        var a = li.querySelector(':scope > a[href*="play.google.com"]') || li.querySelector('a[href*="play.google.com"]');
         var link = a ? a.getAttribute("href") : ((li.textContent.match(/https?:\/\/play\.google\.com\/\S+/) || [])[0] || "");
         var m = /[?&]id=([A-Za-z0-9_.]+)/.exec(link);
         if (!m || seen[m[1]]) return;
