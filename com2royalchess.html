@@ -126,13 +126,25 @@ const boardEl=document.getElementById("board"),statusEl=document.getElementById(
 let game=new Chess(),selected=null,legalTargets=[],lastMove=null,flipped=false,engine=null,engineReady=false,engineBusy=false,gameOver=false,resigned=false,pendingPromotion=null,historyBeforeHuman=null;
 const depth={beginner:5,intermediate:10,expert:17},skill={beginner:3,intermediate:10,expert:20};
 function initEngine(){
-  if(engine||engineReady)return;
+  if(engine || engineReady) return;
   try{
-    engine=new Worker("https://cdn.jsdelivr.net/npm/stockfish@17.1.0/bin/stockfish-17.1-lite-single-03e3232.js");
-    engine.onmessage=e=>handleEngineMessage(String(e.data));
-    engine.onerror=()=>{engineBusy=false;thinkingEl.textContent="Engine could not load. Check your internet connection and reload.";};
+    // Load Stockfish from the same website origin as this chess page.
+    // Keep the matching .js and .wasm files in the same folder as this HTML file.
+    engine = new Worker("./stockfish-17.1-lite-single-03e3232.js");
+    engine.onmessage = e => handleEngineMessage(String(e.data));
+    engine.onerror = () => {
+      engineBusy = false;
+      engineReady = false;
+      thinkingEl.textContent =
+        "Stockfish could not load. Check that its matching .js and .wasm files are beside this chess page, then reload.";
+    };
     engine.postMessage("uci");
-  }catch(e){thinkingEl.textContent="Unable to start Stockfish. Please use a modern browser and internet connection.";}
+  }catch(e){
+    engineBusy = false;
+    engineReady = false;
+    thinkingEl.textContent =
+      "Computer engine unavailable. Add the Stockfish .js and matching .wasm files beside this chess page.";
+  }
 }
 function handleEngineMessage(msg){
   if(msg==="uciok"){engine.postMessage("isready");return;}
@@ -224,7 +236,7 @@ function updateMoves(){
   movesEl.innerHTML=rows.join("");movesEl.scrollTop=movesEl.scrollHeight;
 }
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function reset(){if(engine&&engineBusy)engine.postMessage("stop");game=new Chess();selected=null;legalTargets=[];lastMove=null;engineBusy=false;gameOver=false;resigned=false;pendingPromotion=null;historyBeforeHuman=null;document.getElementById("promotion").classList.remove("show");thinkingEl.textContent=engineReady?"Stockfish ready":"Loading engine…";render();initEngine();}
+function reset(){if(engine&&engineBusy)engine.postMessage("stop");game=new Chess();selected=null;legalTargets=[];lastMove=null;engineBusy=false;gameOver=false;resigned=false;pendingPromotion=null;historyBeforeHuman=null;document.getElementById("promotion").classList.remove("show");thinkingEl.textContent=engineReady?"Stockfish ready":"Connecting to Stockfish…";render();initEngine();}
 document.getElementById("reset").onclick=reset;
 document.getElementById("undo").onclick=()=>{
   if(engine&&engineBusy)engine.postMessage("stop");engineBusy=false;
