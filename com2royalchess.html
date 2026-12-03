@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Chessboard</title>
+<style>
+:root{--bg:#101820;--panel:#192631;--panel2:#223440;--gold:#d7ad62;--text:#f4f1e9;--muted:#aebbc4;--light:#eee4d2;--dark:#77917f;--accent:#e3bd73;--danger:#e16b66;--green:#7bbd91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#263946,#101820 65%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;text-align:center;border-bottom:1px solid #ffffff18}
+header h1{margin:0;font-size:clamp(24px,4vw,36px);letter-spacing:2px;font-weight:800}
+header p{margin:7px 0 0;color:var(--muted);font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+nav{display:flex;justify-content:center;gap:8px;padding:16px 10px;flex-wrap:wrap}
+.tab{border:1px solid #ffffff25;background:#1a2933;color:var(--muted);padding:10px 22px;border-radius:8px;cursor:pointer;font-weight:700}
+.tab.active,.tab:hover{background:var(--gold);color:#17212a;border-color:var(--gold)}
+main{max-width:1200px;margin:auto;padding:8px 18px 35px}
+.panel{display:none}.panel.active{display:block}
+.game-layout{display:grid;grid-template-columns:minmax(280px,680px) minmax(260px,340px);gap:22px;align-items:start;justify-content:center}
+.board-wrap{background:#0b1218;padding:12px;border:1px solid #ffffff20;border-radius:13px;box-shadow:0 18px 45px #0007}
+.board-top,.board-bottom{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;padding:4px 2px}
+.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:3px solid #4a5b5c;overflow:hidden;border-radius:3px}
+.square{border:0;padding:0;position:relative;display:grid;place-items:center;aspect-ratio:1;cursor:pointer;min-width:0}
+.square.light{background:var(--light)}.square.dark{background:var(--dark)}
+.square.selected{box-shadow:inset 0 0 0 5px #e7c34d}
+.square.last{background-image:linear-gradient(#e8d64c66,#e8d64c66)}
+.square.legal:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#1b3d2c77}
+.square.capture:after{content:"";position:absolute;inset:4%;border:5px solid #b4483e99;border-radius:50%}
+.square.check{background-image:radial-gradient(circle,#ed3d3d99,#ed3d3d22 70%)}
+.piece{font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(27px,6.2vw,66px);line-height:1;z-index:1;user-select:none;filter:drop-shadow(0 1px 1px #0006)}
+.white-piece{color:#fffdf6;text-shadow:1px 1px 1px #18231f,-1px -1px 1px #18231f,0 2px 2px #0008}
+.black-piece{color:#17201d;text-shadow:0 1px 0 #fff8}
+.coord{position:absolute;font-size:10px;font-weight:700;z-index:2;opacity:.8}
+.coord.rank{top:3px;left:4px}.coord.file{bottom:2px;right:4px}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:linear-gradient(145deg,#1d2d38,#17232c);border:1px solid #ffffff1b;border-radius:12px;padding:17px;box-shadow:0 8px 25px #0003}
+.card h2,.card h3{margin:0 0 13px;font-size:15px;letter-spacing:.7px;text-transform:uppercase;color:var(--gold)}
+.status{font-size:17px;font-weight:800;min-height:26px}.substatus{font-size:12px;color:var(--muted);margin-top:5px;min-height:18px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button,select{font:inherit}
+.action{border:0;border-radius:7px;padding:11px 12px;background:var(--gold);color:#17212a;font-weight:800;cursor:pointer}
+.action.secondary{background:#30434f;color:var(--text);border:1px solid #ffffff1c}
+.action:hover{filter:brightness(1.1)}.action:disabled{opacity:.4;cursor:not-allowed}
+select{width:100%;padding:11px;border-radius:7px;background:#263945;color:var(--text);border:1px solid #ffffff30}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.thinking{color:var(--green);font-size:12px;min-height:17px;margin-top:10px}
+.move-list{max-height:210px;overflow:auto;font-family:ui-monospace,monospace;font-size:13px;line-height:1.9;color:#e8e6df}
+.move-row{display:grid;grid-template-columns:35px 1fr 1fr;padding:2px 6px;border-bottom:1px solid #ffffff0d}
+.move-row:nth-child(even){background:#ffffff08}.move-row span:first-child{color:var(--muted)}
+.promo{display:none;position:fixed;inset:0;background:#000b;z-index:10;place-items:center;padding:20px}.promo.show{display:grid}
+.promo-box{background:#1d2d38;padding:22px;border:1px solid var(--gold);border-radius:12px;text-align:center}
+.promo-options{display:flex;gap:8px;margin-top:15px}.promo-options button{font-size:35px;width:60px;height:60px;background:#eee4d2;border:0;border-radius:6px;cursor:pointer}
+.instructions{max-width:850px;margin:0 auto}.instructions .card{margin-bottom:15px}
+.instructions h2{color:var(--gold);font-size:20px}.instructions h3{color:#f0d7a4;margin-bottom:5px}
+.instructions p,.instructions li{color:#d1dbe0;line-height:1.7}
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.level{padding:13px;background:#243844;border:1px solid #ffffff1b;border-radius:9px}
+.level strong{display:block;color:var(--gold);margin-bottom:5px}
+.notice{color:var(--muted);font-size:12px;line-height:1.5}
+footer{text-align:center;color:#82919b;font-size:11px;padding:10px}
+@media(max-width:850px){.game-layout{grid-template-columns:minmax(0,680px);max-width:680px;margin:auto}.side{display:grid;grid-template-columns:1fr 1fr}.side .moves-card{grid-column:1/-1}}
+@media(max-width:520px){main{padding:5px 9px 25px}.board-wrap{padding:6px}.side{display:flex}.piece{font-size:clamp(25px,10vw,48px)}.tab{padding:9px 15px}.level-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>♜ PROFESSIONAL CHESSBOARD ♜</h1><p>Think strategically · Play intelligently · Master the game</p></header>
+<nav>
+<button class="tab active" data-tab="play">♟ Play Chess</button>
+<button class="tab" data-tab="instructions">☰ How to Play</button>
+</nav>
+<main>
+<section id="play" class="panel active">
+<div class="game-layout">
+<div class="board-wrap">
+<div class="board-top"><span id="blackLabel">● Black · Computer</span><span>YOUR OPPONENT</span></div>
+<div id="board" class="board" role="grid" aria-label="Chess board"></div>
+<div class="board-bottom"><span>YOU · White</span><span id="whiteLabel">● White · Player</span></div>
+</div>
+<aside class="side">
+<div class="card">
+<h2>Game status</h2><div id="status" class="status" aria-live="polite">Your move</div>
+<div id="detail" class="substatus">White to move</div><div id="thinking" class="thinking"></div>
+</div>
+<div class="card">
+<h2>Computer difficulty</h2>
+<label for="difficulty">Choose your challenge</label>
+<select id="difficulty">
+<option value="beginner">Beginner</option><option value="intermediate" selected>Intermediate</option><option value="expert">Expert</option>
+</select>
+<p class="notice">The computer uses Stockfish. Higher levels search deeper and play more accurately.</p>
+</div>
+<div class="card">
+<h2>Game controls</h2>
+<div class="controls">
+<button class="action" id="reset">↻ Reset game</button>
+<button class="action secondary" id="undo">↶ Take back</button>
+<button class="action secondary" id="flip">⇅ Flip board</button>
+<button class="action secondary" id="resign">⚑ Resign</button>
+</div>
+</div>
+<div class="card moves-card"><h2>Move history</h2><div id="moves" class="move-list">No moves yet.</div></div>
+</aside>
+</div>
+<p class="notice" style="text-align:center;margin-top:14px">You play as White. Select a piece, then select a highlighted square. The computer responds automatically.</p>
+</section>
+<section id="instructions" class="panel instructions">
+<div class="card"><h2>How to play chess</h2><p>Chess is a two-player strategy game. Your goal is to checkmate your opponent's king while protecting your own. You control the white pieces; the computer controls black.</p></div>
+<div class="card"><h3>1. Starting the game</h3><ul><li>White moves first, followed by Black.</li><li>Select one of your pieces to see its legal moves.</li><li>Click a highlighted destination to complete your move.</li><li>The computer will calculate and make its response automatically.</li></ul></div>
+<div class="card"><h3>2. How the pieces move</h3><ul><li><b>King:</b> One square in any direction. The king cannot move into check.</li><li><b>Queen:</b> Any number of squares horizontally, vertically, or diagonally.</li><li><b>Rook:</b> Any number of squares horizontally or vertically.</li><li><b>Bishop:</b> Any number of squares diagonally.</li><li><b>Knight:</b> An L-shaped move: two squares in one direction and one perpendicular. It can jump over pieces.</li><li><b>Pawn:</b> Moves forward one square, or two squares from its starting position. It captures diagonally.</li></ul></div>
+<div class="card"><h3>3. Special chess rules</h3><ul><li><b>Castling:</b> A king and rook move together under specific conditions to protect the king.</li><li><b>En passant:</b> A special pawn capture available immediately after an opposing pawn advances two squares.</li><li><b>Promotion:</b> A pawn reaching the opposite end of the board can become a queen, rook, bishop, or knight.</li><li><b>Check:</b> Your king is under attack. You must get out of check.</li><li><b>Checkmate:</b> The king is in check and no legal move can save it. The game ends.</li></ul></div>
+<div class="card"><h3>4. Choose your computer opponent</h3><div class="level-grid">
+<div class="level"><strong>Beginner</strong><span class="notice">A gentler opponent with shorter search depth. Ideal for learning piece movement and basic tactics.</span></div>
+<div class="level"><strong>Intermediate</strong><span class="notice">A stronger opponent that looks further ahead and recognizes more tactical opportunities.</span></div>
+<div class="level"><strong>Expert</strong><span class="notice">Deep Stockfish analysis for a demanding challenge. Best for experienced players.</span></div>
+</div></div>
+<div class="card"><h3>5. Game controls</h3><ul><li><b>Reset game:</b> Start a new game from the standard chess position.</li><li><b>Take back:</b> Undo your latest turn, including the computer's response.</li><li><b>Flip board:</b> Change the board's orientation.</li><li><b>Resign:</b> End the current game and concede.</li></ul></div>
+</section>
+</main>
+<div id="promotion" class="promo"><div class="promo-box"><h3>Choose your promotion</h3><p>Your pawn has reached the final rank.</p><div class="promo-options" id="promotionOptions"></div></div></div>
+<footer>Professional Chessboard · Powered by Stockfish and chess.js · Requires an internet connection for the chess engine and rules library.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(() => {
+"use strict";
+const PIECES={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
+const boardEl=document.getElementById("board"),statusEl=document.getElementById("status"),detailEl=document.getElementById("detail"),movesEl=document.getElementById("moves"),thinkingEl=document.getElementById("thinking");
+let game=new Chess(),selected=null,legalTargets=[],lastMove=null,flipped=false,engine=null,engineReady=false,engineBusy=false,gameOver=false,resigned=false,pendingPromotion=null,historyBeforeHuman=null;
+const depth={beginner:5,intermediate:10,expert:17},skill={beginner:3,intermediate:10,expert:20};
+function initEngine(){
+  if(engine||engineReady)return;
+  try{
+    engine=new Worker("https://cdn.jsdelivr.net/npm/stockfish@17.1.0/bin/stockfish-17.1-lite-single-03e3232.js");
+    engine.onmessage=e=>handleEngineMessage(String(e.data));
+    engine.onerror=()=>{engineBusy=false;thinkingEl.textContent="Engine could not load. Check your internet connection and reload.";};
+    engine.postMessage("uci");
+  }catch(e){thinkingEl.textContent="Unable to start Stockfish. Please use a modern browser and internet connection.";}
+}
+function handleEngineMessage(msg){
+  if(msg==="uciok"){engine.postMessage("isready");return;}
+  if(msg==="readyok"){engineReady=true;thinkingEl.textContent="Stockfish ready";return;}
+  if(msg.startsWith("bestmove")){
+    engineBusy=false;
+    const uci=msg.split(/\s+/)[1];
+    if(!uci||uci==="(none)"||gameOver)return;
+    const move={from:uci.slice(0,2),to:uci.slice(2,4)};
+    if(uci.length>4)move.promotion=uci[4];
+    const played=game.move(move);
+    if(played){lastMove={from:played.from,to:played.to};selected=null;render();historyBeforeHuman=null;}
+    return;
+  }
+}
+function startComputer(){
+  if(gameOver||game.turn()!=="b")return;
+  initEngine();
+  if(!engine){thinkingEl.textContent="Computer engine unavailable.";return;}
+  if(!engineReady){thinkingEl.textContent="Loading chess engine…";setTimeout(startComputer,400);return;}
+  engineBusy=true;thinkingEl.textContent="Computer is thinking…";
+  const level=document.getElementById("difficulty").value;
+  engine.postMessage("ucinewgame");
+  engine.postMessage("setoption name Skill Level value "+skill[level]);
+  engine.postMessage("position fen "+game.fen());
+  engine.postMessage("go depth "+depth[level]);
+}
+function render(){
+  boardEl.innerHTML="";
+  const files=flipped?["h","g","f","e","d","c","b","a"]:["a","b","c","d","e","f","g","h"];
+  const ranks=flipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1];
+  const checkSquare=game.in_check()?findKing(game.turn()):null;
+  ranks.forEach((rank,ri)=>files.forEach((file,fi)=>{
+    const sq=file+rank,piece=game.get(sq),el=document.createElement("button");
+    el.type="button";el.className="square "+(((ri+fi)%2===0)?"light":"dark");
+    el.setAttribute("role","gridcell");el.setAttribute("aria-label",sq+(piece?", "+piece.color+" "+piece.type:" empty"));
+    if(selected===sq)el.classList.add("selected");
+    if(lastMove&&(lastMove.from===sq||lastMove.to===sq))el.classList.add("last");
+    if(checkSquare===sq)el.classList.add("check");
+    if(legalTargets.includes(sq))el.classList.add(piece?"capture":"legal");
+    if(piece){const span=document.createElement("span");span.className="piece "+(piece.color==="w"?"white-piece":"black-piece");span.textContent=PIECES[piece.color+piece.type];el.appendChild(span);}
+    if(fi===0){const c=document.createElement("span");c.className="coord rank";c.textContent=rank;el.appendChild(c);}
+    if(ri===7){const c=document.createElement("span");c.className="coord file";c.textContent=file;el.appendChild(c);}
+    el.addEventListener("click",()=>onSquare(sq));boardEl.appendChild(el);
+  }));
+  updateStatus();updateMoves();
+  document.getElementById("undo").disabled=game.history().length===0;
+  document.getElementById("resign").disabled=gameOver;
+}
+function findKing(color){for(const rank of "12345678")for(const file of "abcdefgh"){const s=file+rank,p=game.get(s);if(p&&p.type==="k"&&p.color===color)return s;}return null;}
+function onSquare(sq){
+  if(gameOver||engineBusy||game.turn()!=="w"||pendingPromotion)return;
+  const piece=game.get(sq);
+  if(selected&&legalTargets.includes(sq)){
+    const candidates=game.moves({square:selected,verbose:true}).filter(m=>m.to===sq);
+    const promo=candidates.find(m=>m.promotion);
+    if(promo){showPromotion(selected,sq);return;}
+    makeHumanMove(selected,sq);return;
+  }
+  if(piece&&piece.color==="w"){
+    selected=sq;legalTargets=game.moves({square:sq,verbose:true}).map(m=>m.to);
+  }else{selected=null;legalTargets=[];}
+  render();
+}
+function makeHumanMove(from,to,promotion){
+  historyBeforeHuman=game.fen();
+  const m=game.move({from,to,...(promotion?{promotion}:{})});
+  if(!m)return;
+  lastMove={from:m.from,to:m.to};selected=null;legalTargets=[];render();
+  if(!game.game_over())startComputer();
+}
+function showPromotion(from,to){
+  pendingPromotion={from,to};const box=document.getElementById("promotionOptions");box.innerHTML="";
+  ["q","r","b","n"].forEach(t=>{const b=document.createElement("button");b.textContent=PIECES["w"+t];b.title=({q:"Queen",r:"Rook",b:"Bishop",n:"Knight"})[t];b.onclick=()=>{document.getElementById("promotion").classList.remove("show");makeHumanMove(from,to,t);pendingPromotion=null;};box.appendChild(b);});
+  document.getElementById("promotion").classList.add("show");
+}
+function updateStatus(){
+  if(game.in_checkmate()){statusEl.textContent="Checkmate!";detailEl.textContent=(game.turn()==="w"?"Black":"White")+" wins.";gameOver=true;}
+  else if(game.in_stalemate()){statusEl.textContent="Draw — Stalemate";detailEl.textContent="No legal moves are available.";gameOver=true;}
+  else if(game.in_threefold_repetition()){statusEl.textContent="Draw — Repetition";detailEl.textContent="Threefold repetition.";gameOver=true;}
+  else if(game.insufficient_material()){statusEl.textContent="Draw — Insufficient material";detailEl.textContent="Neither side can force checkmate.";gameOver=true;}
+  else if(game.in_draw()){statusEl.textContent="Draw";detailEl.textContent="The game is drawn.";gameOver=true;}
+  else if(game.in_check()){statusEl.textContent="Check!";detailEl.textContent=(game.turn()==="w"?"White":"Black")+" king is under attack.";}
+  else{statusEl.textContent=game.turn()==="w"?"Your move":"Computer's move";detailEl.textContent=game.turn()==="w"?"White to move":"Black to move";}
+}
+function updateMoves(){
+  const hist=game.history();if(!hist.length){movesEl.textContent="No moves yet.";return;}
+  const rows=[];for(let i=0;i<hist.length;i+=2){rows.push(`<div class="move-row"><span>${Math.floor(i/2)+1}.</span><span>${escapeHTML(hist[i])}</span><span>${hist[i+1]?escapeHTML(hist[i+1]):""}</span></div>`);}
+  movesEl.innerHTML=rows.join("");movesEl.scrollTop=movesEl.scrollHeight;
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function reset(){if(engine&&engineBusy)engine.postMessage("stop");game=new Chess();selected=null;legalTargets=[];lastMove=null;engineBusy=false;gameOver=false;resigned=false;pendingPromotion=null;historyBeforeHuman=null;document.getElementById("promotion").classList.remove("show");thinkingEl.textContent=engineReady?"Stockfish ready":"Loading engine…";render();initEngine();}
+document.getElementById("reset").onclick=reset;
+document.getElementById("undo").onclick=()=>{
+  if(engine&&engineBusy)engine.postMessage("stop");engineBusy=false;
+  if(game.history().length){game.undo();if(game.turn()==="b"&&game.history().length)game.undo();}
+  selected=null;legalTargets=[];lastMove=null;gameOver=false;resigned=false;thinkingEl.textContent="";render();
+};
+document.getElementById("flip").onclick=()=>{flipped=!flipped;render();};
+document.getElementById("resign").onclick=()=>{if(gameOver)return;gameOver=true;resigned=true;thinkingEl.textContent="Start a new game to play again.";render();};
+document.getElementById("difficulty").onchange=()=>{thinkingEl.textContent="Difficulty updated for the next computer move.";};
+document.querySelectorAll(".tab").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));});
+render();initEngine();
+})();
+</script>
+</body>
+</html>
