@@ -64,6 +64,46 @@ footer{text-align:center;color:#82919b;font-size:11px;padding:10px}
 font-size:18px;font-weight:900;letter-spacing:.6px;background:#8b2525;color:#fff;
 border:2px solid #e7b94b;box-shadow:0 4px 14px #0003}
 .check-alert[hidden]{display:none}
+
+
+/* Responsive viewport layout: desktop uses the available browser height. */
+@media (min-width:851px){
+  html,body{height:100%;min-height:0;overflow:hidden}
+  body{height:100dvh;min-height:0}
+  header{height:62px;padding:8px 14px 6px;display:flex;flex-direction:column;justify-content:center}
+  header h1{font-size:clamp(20px,2.2vw,29px);line-height:1.05}
+  header p{margin:4px 0 0;font-size:10px}
+  nav{height:46px;padding:5px 10px;gap:8px}
+  .tab{padding:7px 18px}
+  main{height:calc(100dvh - 108px);max-width:none;margin:0;padding:8px 14px 10px;overflow:hidden}
+  #play.panel.active{height:100%;min-height:0}
+  .game-layout{height:calc(100% - 27px);min-height:0;grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:16px;align-items:stretch}
+  .board-wrap{width:min(100%,calc(100dvh - 245px));max-width:100%;justify-self:end;align-self:center;padding:9px;min-width:0}
+  .board-top,.board-bottom{font-size:11px;padding:3px 2px}
+  .check-alert{margin:0 0 7px;padding:7px 10px;font-size:15px}
+  .side{height:100%;min-height:0;gap:9px;overflow:hidden}
+  .card{padding:11px}
+  .card h2,.card h3{margin-bottom:8px;font-size:13px}
+  .status{font-size:15px;min-height:20px}
+  .substatus,.notice{font-size:11px}
+  .action{padding:8px 9px;font-size:13px}
+  select{padding:8px;font-size:13px}
+  .moves-card{flex:1;min-height:0;display:flex;flex-direction:column}
+  .move-list{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+  #play>.notice{height:19px;margin:5px 0 0!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .board,.board-wrap{overflow:hidden}
+  .square{touch-action:manipulation}
+}
+/* On narrow screens, keep the board readable and allow normal page scrolling. */
+@media (max-width:850px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+  main{height:auto;overflow:visible}
+  .game-layout{height:auto}
+  .board-wrap{width:100%;max-width:680px;margin:0 auto}
+  .side{height:auto;overflow:visible}
+  .moves-card .move-list{max-height:210px}
+  .square{touch-action:manipulation}
+}
 </style>
 </head>
 <body>
@@ -196,7 +236,7 @@ function render(){
     if(piece){const span=document.createElement("span");span.className="piece "+(piece.color==="w"?"white-piece":"black-piece");span.textContent=PIECES[piece.color+piece.type];el.appendChild(span);}
     if(fi===0){const c=document.createElement("span");c.className="coord rank";c.textContent=rank;el.appendChild(c);}
     if(ri===7){const c=document.createElement("span");c.className="coord file";c.textContent=file;el.appendChild(c);}
-    el.addEventListener("click",()=>onSquare(sq));boardEl.appendChild(el);
+    el.addEventListener("mousedown",e=>e.preventDefault());el.addEventListener("click",()=>onSquare(sq));boardEl.appendChild(el);
   }));
   updateStatus();updateMoves();
   document.getElementById("undo").disabled=game.history().length===0;
