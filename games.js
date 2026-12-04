@@ -223,8 +223,33 @@ window.TEAMSIN_GAMES = {
     howto: ["Pick a topic and a difficulty level.", "Type your answer and press Check (or Enter).", "Use 💡 Hint if you are stuck, or 📘 Show Solution to see the working.", "Keep answering correctly to build your streak."],
     controls: "Type an answer · Enter to check · H for a hint"
   },
+  "com3Magnet_Lab.html": {
+    title: "Magnet Lab", genre: "Physics", emoji: "🧲", pick: 2, added: "2026-12-04",
+    desc: "See magnetic field lines, compasses and iron filings around bar magnets you can move.",
+    about: "Magnet Lab is an interactive magnetism simulator. Drag and rotate up to three bar magnets and watch the magnetic field update instantly as field lines, a grid of compasses or a sprinkle of iron filings. A probe compass measures the field anywhere, and the lab shows whether two magnets attract or repel. Students can also predict which everyday objects are magnetic and test themselves with a quiz.",
+    learn: ["Magnetic poles: like poles repel, unlike poles attract", "Field lines run from north to south and show field strength", "How compasses and iron filings reveal a magnetic field", "Which materials are magnetic (iron, nickel, cobalt, steel)"],
+    howto: ["Drag a magnet to move it; drag the ↻ handle to rotate it.", "Turn on field lines, the compass grid or iron filings.", "Drag the big compass to measure the field anywhere.", "Add a second magnet to see attraction and repulsion.", "Try “Magnetic or not?” and the Quiz tabs."],
+    controls: "Drag magnets and the compass · tabs for activity and quiz"
+  },
+  "com3Vector_Lab.html": {
+    title: "Vector Lab", genre: "Physics", emoji: "➕", pick: 3, added: "2026-12-04",
+    desc: "Sort scalars and vectors, add vectors by dragging arrows, and practise with worked solutions.",
+    about: "Vector Lab teaches the difference between scalar and vector quantities and how vectors combine. Students sort twenty quantities such as speed, velocity, mass and force, then explore a vector playground where they drag arrows and see the resultant, components and calculations update live using tip-to-tail or parallelogram methods. A practice mode generates fresh problems on resultants, components and forces with hints and worked solutions.",
+    learn: ["Scalar quantities (size only) vs vector quantities (size and direction)", "Adding and subtracting vectors: tip-to-tail and parallelogram methods", "Resolving a vector into x and y components", "Finding a resultant with Pythagoras and trigonometry"],
+    howto: ["Scalar or vector? — decide for each quantity and read the explanation.", "Vector playground — drag the arrow tips; watch R, the components and the table.", "Practice — answer to 1 decimal place; use 💡 Hint or 📘 Show solution if stuck."],
+    controls: "Tap answers · drag arrow tips · type numbers"
+  },
+  "com3Electromagnet_Lab.html": {
+    title: "Electromagnet Lab", genre: "Physics", emoji: "⚡", pick: 4, added: "2026-12-04",
+    desc: "Explore the field around a wire, build an electromagnet and induce a current with a magnet.",
+    about: "Electromagnet Lab brings electromagnetism to life in three experiments. See the circular magnetic field around a current-carrying wire and measure it with a probe. Build an electromagnet by changing the number of turns, the current and the core, and count how many paper clips it can lift. Then push a magnet through a coil to induce a voltage — with a live meter, a glowing bulb and a graph that show Faraday’s and Lenz’s laws in action.",
+    learn: ["The magnetic field around a wire and the right-hand grip rule (B = μ₀I / 2πr)", "Electromagnets: turns, current and an iron core (B = μ₀μᵣNI / L)", "Electromagnetic induction and Faraday’s law", "Lenz’s law — the induced current opposes the change"],
+    howto: ["Wire — change the current and drag the probe to measure the field.", "Electromagnet — adjust turns, current and core; reverse the current to swap the poles.", "Induction — drag the magnet through the coil or press Auto move; watch the meter and graph.", "Quiz — eight questions with explanations."],
+    controls: "Sliders and buttons · drag the probe and the magnet"
+  },
+
   "com3Electric_Circuit.html": {
-    title: "Circuit Bench", genre: "Science", emoji: "🔌", pick: 2, added: "2026-12-03",
+    title: "Circuit Bench", genre: "Physics", emoji: "🔌", pick: 5, added: "2026-12-03",
     desc: "Build circuits with batteries, bulbs and switches and watch the current flow.",
     about: "Circuit Bench is a virtual electronics workbench. Connect batteries, bulbs, switches and resistors, then watch how current moves through the circuit — shown as electron flow or conventional current. Try the built-in examples to compare series and parallel circuits and see why a bulb without a switch behaves differently.",
     learn: ["What makes a complete (closed) circuit", "Series versus parallel circuits", "How switches, bulbs and resistors affect current", "Electron flow compared with conventional current"],
@@ -232,7 +257,7 @@ window.TEAMSIN_GAMES = {
     controls: "Click or tap to place and connect parts · Undo"
   },
   "com3Sum_Rain.html": {
-    title: "Sum Rain", genre: "Math", emoji: "🧮", pick: 3, added: "2026-12-03",
+    title: "Sum Rain", genre: "Math", emoji: "🧮", pick: 6, added: "2026-12-03",
     desc: "Math answers rain down — pop the right one before it hits the floor.",
     about: "Sum Rain turns arithmetic practice into a fast, fun arcade game. A sum appears and answer bubbles fall from the sky; pop the correct one before it lands. Choose addition and subtraction, times tables, or a mixed mode with division. It builds speed and confidence with number facts without feeling like a worksheet.",
     learn: ["Quick addition and subtraction", "Times tables recall", "Mixed operations including division", "Mental math speed and accuracy"],
