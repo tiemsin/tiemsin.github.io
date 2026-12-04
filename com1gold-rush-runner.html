@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Gold Rush Runner is an endless running game through a night-time city. Jump crates, slide under drones and grab coins as the speed keeps climbing.">
+<link rel="canonical" href="https://jlt67x.com/com1gold-rush-runner.html">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teams-In">
+<meta property="og:title" content="Gold Rush Runner — Teams-In">
+<meta property="og:description" content="Jump crates, slide under drones and grab coins as the speed keeps climbing.">
+<meta property="og:url" content="https://jlt67x.com/com1gold-rush-runner.html">
+<meta property="og:image" content="https://jlt67x.com/com1gold-rush-runner.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="teamsin.js" defer></script>
+<!-- /teams-in -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Gold Rush Runner — Play Free Online | Teams-In</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.cw{position:relative;border-radius:12px;overflow:hidden;border:4px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6);touch-action:none;flex:none}
+.cw canvas{width:100%;height:100%;display:block;touch-action:none}
+.cw{width:min(94cqw,calc(94cqh * 2));aspect-ratio:2/1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Gold Rush Runner</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><button class="btn" id="pause" type="button">⏸</button><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="cw"><canvas id="cv" aria-label="Gold Rush Runner game"></canvas></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared canvas helpers ---- */
+const MET={gold:['#fff6d6','#e8c26a','#7a5615'],steel:['#ffffff','#b8c1ce','#4a5466'],copper:['#ffd9c2','#e0763a','#6e2a0e'],teal:['#d8fff4','#6fb3a3','#1f4a42'],violet:['#efe8ff','#9a8ccf','#352e5c'],rose:['#ffe0ea','#d96b8f','#5c1f33']};
+function makeCanvas(id,W,H,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W,H,s:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.s=cv.width/W;ctx.setTransform(o.s,0,0,o.s,0,0);if(onFit)try{onFit()}catch(e){/* game not set up yet */}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();const t=(e.touches&&(e.touches[0]||e.changedTouches[0]))||e;return{x:(t.clientX-r.left)/r.width*W,y:(t.clientY-r.top)/r.height*H}};
+  o.fit=fit;return o}
+function ball(ctx,x,y,r,c){const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(.45,c[1]);g.addColorStop(1,c[2]);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,Math.max(.1,r),0,Math.PI*2);ctx.fill()}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+function metal(ctx,x,y,w,h,c){const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,c[0]);g.addColorStop(.5,c[1]);g.addColorStop(1,c[2]);return g}
+function bgFill(ctx,W,H){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d2433');g.addColorStop(1,'#0c1017');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function makeLoop(fn){let last=0,id=0,on=false;function f(t){if(!on)return;const dt=Math.min(.033,last?(t-last)/1000:0.016);last=t;fn(dt);if(on)id=requestAnimationFrame(f)}
+  return{start(){if(on)return;on=true;last=0;id=requestAnimationFrame(f)},stop(){on=false;cancelAnimationFrame(id)},get on(){return on}}}
+function banner(ctx,W,H,t1,t2,y){ctx.save();ctx.fillStyle='rgba(8,10,14,.5)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';const yy=y==null?H/2:y;
+  ctx.fillStyle='#f7e7b4';ctx.font='800 '+Math.round(Math.min(W,H*1.2)*.075)+'px system-ui,sans-serif';ctx.fillText(t1,W/2,yy-Math.min(W,H)*.04);
+  if(t2){ctx.fillStyle='#cfd6df';ctx.font='600 '+Math.round(Math.min(W,H*1.2)*.036)+'px system-ui,sans-serif';ctx.fillText(t2,W/2,yy+Math.min(W,H)*.05)}ctx.restore()}
+function onHidden(fn){document.addEventListener('visibilitychange',()=>{if(document.hidden)fn()})}
+
+const W=800,H=400,GROUND=330,GRAV=2300,JUMP=-780;
+const G=makeCanvas('cv',W,H,()=>draw()),ctx=G.ctx;
+let state,p,obs,coins,parts,speed,dist,coinN,score,best=store.get('gr_best',0),spawnIn,t,slideT,skyline=[];
+const loop=makeLoop(update);
+for(let i=0;i<24;i++)skyline.push({x:i*60,w:40+Math.random()*30,h:60+Math.random()*120});
+function showScore(){$('#scores').innerHTML=`Score <b>${score}</b> · Coins <b>${coinN}</b> · Best <b>${best}</b>`}
+function newGame(){loop.stop();p={x:150,y:GROUND,vy:0,jumps:0};obs=[];coins=[];parts=[];speed=330;dist=0;coinN=0;score=0;spawnIn=1.2;t=0;slideT=0;state='ready';showScore();setStatus('Tap, Space or ↑ to jump (twice for a double jump) · ↓ or swipe down to slide');$('#pause').textContent='⏸';draw()}
+function start(){if(state==='ready'||state==='paused'){state='run';loop.start();$('#pause').textContent='⏸'}}
+function jump(){if(state==='over')return;if(state!=='run'){start();}if(p.jumps<2){p.vy=JUMP*(p.jumps?0.85:1);p.jumps++;slideT=0}}
+function slide(){if(state!=='run')return;if(p.y<GROUND){p.vy=Math.max(p.vy,900)}slideT=.65}
+function pause(){if(state==='run'){state='paused';loop.stop();$('#pause').textContent='▶';draw()}else if(state==='paused')start();else if(state==='ready')start()}
+function spawn(){const r=Math.random(),x=W+40;
+  if(r<.45){const h=34+Math.random()*30;obs.push({type:'crate',x,y:GROUND-h,w:38,h})}
+  else if(r<.75){obs.push({type:'drone',x,y:GROUND-66,w:58,h:26})}
+  else{obs.push({type:'crate',x,y:GROUND-36,w:36,h:36});obs.push({type:'crate',x:x+36,y:GROUND-36,w:36,h:36})}
+  const arc=Math.random()<.6;for(let i=0;i<5;i++)coins.push({x:x+160+i*34,y:arc?GROUND-60-Math.sin(i/4*Math.PI)*70:GROUND-40,got:false});
+  spawnIn=Math.max(.55,(1.25-speed/1400))+Math.random()*.6}
+function hitbox(){const sl=slideT>0&&p.y>=GROUND-1;return sl?{x:p.x-22,y:p.y-26,w:44,h:26}:{x:p.x-16,y:p.y-52,w:32,h:52}}
+function update(dt){t+=dt;speed=Math.min(780,speed+9*dt);dist+=speed*dt;slideT=Math.max(0,slideT-dt);
+  p.vy+=GRAV*dt;p.y+=p.vy*dt;if(p.y>=GROUND){p.y=GROUND;p.vy=0;p.jumps=0}
+  spawnIn-=dt;if(spawnIn<=0)spawn();
+  const hb=hitbox();
+  for(const o of obs){o.x-=speed*dt;if(o.type==='drone')o.y=GROUND-66+Math.sin(t*6+o.x*.02)*3;
+    if(hb.x<o.x+o.w-4&&hb.x+hb.w>o.x+4&&hb.y<o.y+o.h-3&&hb.y+hb.h>o.y+3){return crash()}}
+  obs=obs.filter(o=>o.x>-100);
+  for(const c of coins){c.x-=speed*dt;if(!c.got&&Math.abs(c.x-p.x)<26&&Math.abs(c.y-(p.y-26))<36){c.got=true;coinN++;for(let i=0;i<6;i++)parts.push({x:c.x,y:c.y,vx:(Math.random()-.5)*200,vy:-Math.random()*200,t:.4,c:'#f7e7b4'})}}
+  coins=coins.filter(c=>c.x>-30&&!c.got);
+  for(const q of parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=600*dt;q.t-=dt}parts=parts.filter(q=>q.t>0);
+  score=Math.floor(dist/10)+coinN*10;showScore();draw()}
+function crash(){state='over';loop.stop();for(let i=0;i<22;i++)parts.push({x:p.x,y:p.y-26,vx:(Math.random()-.5)*400,vy:-Math.random()*400,t:.8,c:'#e8c26a'});
+  const rec=score>best;if(rec){best=score;store.set('gr_best',best)}showScore();draw();setStatus('Crashed!');setTimeout(()=>showResult(rec?'New best! 🏆':'Crashed!',`Score ${score} · ${coinN} coins · Best ${best}`),400)}
+function draw(){if(!p)return;
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#141a28');sky.addColorStop(1,'#26304a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(232,194,106,.12)';ctx.beginPath();ctx.arc(640,90,46,0,7);ctx.fill();
+  const off=(dist*.15)%60;ctx.fillStyle='#1a2133';for(const b of skyline){const x=((b.x-dist*.15)%1440+1440)%1440-60;ctx.fillRect(x,GROUND-b.h,b.w,b.h);ctx.fillStyle='rgba(247,231,180,.18)';for(let wy=GROUND-b.h+10;wy<GROUND-10;wy+=16)for(let wx=x+6;wx<x+b.w-6;wx+=12)if(((wx*7+wy*3)|0)%5===0)ctx.fillRect(wx,wy,4,6);ctx.fillStyle='#1a2133'}
+  ctx.fillStyle=metal(ctx,0,GROUND,0,H-GROUND,['#3a4252','#2b303b','#161a22']);ctx.fillRect(0,GROUND,W,H-GROUND);
+  ctx.fillStyle='#a9802f';ctx.fillRect(0,GROUND,W,3);ctx.fillStyle='rgba(255,255,255,.06)';for(let x=-((dist)%48);x<W;x+=48)ctx.fillRect(x,GROUND+14,24,4);
+  for(const c of coins){const s=Math.abs(Math.sin(t*5+c.x*.05));ctx.save();ctx.translate(c.x,c.y);ctx.scale(.35+.65*s,1);ball(ctx,0,0,10,MET.gold);ctx.restore()}
+  for(const o of obs){if(o.type==='crate'){ctx.fillStyle=metal(ctx,o.x,o.y,o.w,o.h,MET.copper);rrect(ctx,o.x,o.y,o.w,o.h,5);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.moveTo(o.x+6,o.y+6);ctx.lineTo(o.x+o.w-6,o.y+o.h-6);ctx.moveTo(o.x+o.w-6,o.y+6);ctx.lineTo(o.x+6,o.y+o.h-6);ctx.stroke()}
+    else{ctx.fillStyle=metal(ctx,o.x,o.y,o.w,o.h,MET.steel);rrect(ctx,o.x,o.y+6,o.w,o.h-8,8);ctx.fill();ctx.fillStyle='#e0763a';ctx.beginPath();ctx.arc(o.x+o.w/2,o.y+o.h/2+2,5,0,7);ctx.fill();
+      ctx.strokeStyle='#cfd6df';ctx.lineWidth=2;const sp=(t*40)%1>.5?12:8;ctx.beginPath();ctx.moveTo(o.x+4,o.y+4);ctx.lineTo(o.x+4+sp,o.y+4);ctx.moveTo(o.x+o.w-4,o.y+4);ctx.lineTo(o.x+o.w-4-sp,o.y+4);ctx.stroke()}}
+  const sl=slideT>0&&p.y>=GROUND-1,run=state==='run'&&p.y>=GROUND;
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,GROUND+2,20,5,0,0,7);ctx.fill();
+  if(state!=='over'){
+    if(sl){ball(ctx,p.x,p.y-14,16,MET.gold);ctx.fillStyle='#1c212b';rrect(ctx,p.x+2,p.y-22,14,8,4);ctx.fill()}
+    else{const leg=run?Math.sin(t*22)*8:0;ctx.strokeStyle='#cfd6df';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x-5,p.y-12);ctx.lineTo(p.x-5+leg,p.y);ctx.moveTo(p.x+5,p.y-12);ctx.lineTo(p.x+5-leg,p.y);ctx.stroke();
+      ball(ctx,p.x,p.y-30,19,MET.gold);ctx.fillStyle='#1c212b';rrect(ctx,p.x+1,p.y-39,16,10,5);ctx.fill();ctx.fillStyle='#6fd0ff';ctx.fillRect(p.x+9,p.y-36,5,3)}}
+  for(const q of parts){ctx.globalAlpha=Math.max(0,q.t*1.6);ctx.fillStyle=q.c;ctx.fillRect(q.x-2,q.y-2,4,4)}ctx.globalAlpha=1;
+  if(state==='ready')banner(ctx,W,H,'GOLD RUSH RUNNER','Tap or press Space to run',H*.42);
+  if(state==='paused')banner(ctx,W,H,'PAUSED','Tap or press Space to continue',H*.42)}
+const cv=G.cv;let ty=0,tt=0;
+cv.addEventListener('touchstart',e=>{e.preventDefault();ty=e.touches[0].clientY;tt=Date.now()},{passive:false});
+cv.addEventListener('touchend',e=>{e.preventDefault();const dy=e.changedTouches[0].clientY-ty;if(dy>30)slide();else jump()},{passive:false});
+cv.addEventListener('mousedown',e=>{if(e.button===0)jump()});
+document.addEventListener('keydown',e=>{if(e.repeat)return;if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(state==='over')return;jump()}
+  else if(['ArrowDown','KeyS'].includes(e.code)){e.preventDefault();slide()}else if(e.code==='KeyP')pause();else if(e.code==='Enter'&&state==='over'){hideResult();newGame()}});
+$('#pause').onclick=()=>{$('#pause').blur();pause()};
+onHidden(()=>{if(state==='run')pause()});
+newGame();
+</script>
+</body>
+</html>

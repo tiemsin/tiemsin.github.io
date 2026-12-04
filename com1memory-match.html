@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Memory Match is a classic concentration game for all ages. Flip the cards and find every matching pair in as few moves as possible.">
+<link rel="canonical" href="https://jlt67x.com/com1memory-match.html">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teams-In">
+<meta property="og:title" content="Memory Match — Teams-In">
+<meta property="og:description" content="Flip the cards and find every matching pair in as few moves as possible.">
+<meta property="og:url" content="https://jlt67x.com/com1memory-match.html">
+<meta property="og:image" content="https://jlt67x.com/com1memory-match.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="teamsin.js" defer></script>
+<!-- /teams-in -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Memory Match — Play Free Online | Teams-In</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.mm{display:grid;gap:1.6%;width:var(--w);aspect-ratio:var(--ar)}
+.card{perspective:800px;cursor:pointer;touch-action:manipulation;min-width:0}
+.card .in{position:relative;width:100%;height:100%;transition:transform .35s ease;transform-style:preserve-3d}
+.card.open .in,.card.done .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:12%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.card .b{background:linear-gradient(135deg,#2b303b,#1a1f28);border:2px solid rgba(232,194,106,.55);box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.card .b::after{content:"";width:46%;aspect-ratio:1;border-radius:50%;background:var(--ball-gold);opacity:.9;box-shadow:inset 0 0 0 4px rgba(90,63,12,.4)}
+.card:hover .b{border-color:#f7e7b4}
+.card .f{transform:rotateY(180deg);background:linear-gradient(160deg,#f1f4f9,#c9d1dc);border:2px solid #a9802f;font-size:calc(var(--w) / var(--cols) * .5);box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.card.done .f{background:linear-gradient(160deg,#fff6d6,#ecd08a);box-shadow:0 0 16px rgba(247,231,180,.6);animation:win .4s ease}
+@keyframes win{50%{transform:rotateY(180deg) scale(1.08)}}
+.card.nope .f{background:linear-gradient(160deg,#ffd9c2,#f0a37a)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Memory Match</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Board size"><option value="easy">Easy · 12</option><option value="normal">Normal · 16</option><option value="hard">Hard · 30</option></select><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="mm" id="board" aria-label="Memory cards"></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const SYMS=['🍎','🚀','⭐','🎈','🐱','🌙','🎵','⚽','🍕','🦊','🌵','🎁','🐢','🍩','🔔','🌈','🐝','🍉'];
+const SIZE={easy:[4,3],normal:[4,4],hard:[6,5]};
+const board=$('#board'),diffEl=bindDiff('mm','normal');
+let cards,open,moves,found,pairs,startT,timer,lock,gid=0;
+const bestKey=()=>'mm_best_'+diffEl.value;
+function showScore(){const b=store.get(bestKey(),null);$('#scores').innerHTML=`Moves <b>${moves}</b> · Pairs <b>${found}/${pairs}</b> · Best <b>${b==null?'—':b}</b>`}
+function layout(){const[c,r]=SIZE[diffEl.value]||SIZE.normal;board.style.gridTemplateColumns=`repeat(${c},1fr)`;board.style.setProperty('--cols',c);board.style.setProperty('--ar',`${c}/${r*1.18}`);board.style.setProperty('--w',`min(94cqw, calc(94cqh * ${c} / ${(r*1.18).toFixed(2)}))`)}
+function newGame(){gid++;clearInterval(timer);layout();const[c,r]=SIZE[diffEl.value]||SIZE.normal;pairs=c*r/2;
+  const pick=SYMS.slice().sort(()=>Math.random()-.5).slice(0,pairs);const deck=pick.concat(pick).sort(()=>Math.random()-.5);
+  board.innerHTML='';cards=deck.map((s,i)=>{const el=document.createElement('div');el.className='card';el.setAttribute('role','button');el.setAttribute('aria-label','Card '+(i+1));
+    el.innerHTML='<div class="in"><div class="b"></div><div class="f">'+s+'️</div></div>';const o={el,s,done:false};el.addEventListener('click',()=>flip(o));board.appendChild(el);return o});
+  open=[];moves=0;found=0;startT=0;lock=false;showScore();setStatus('Find all the matching pairs')}
+function flip(o){if(lock||o.done||open.includes(o))return;if(!startT){startT=Date.now();const id=gid;timer=setInterval(()=>{if(id===gid)setStatus('Time '+fmt((Date.now()-startT)/1000))},500)}
+  o.el.classList.add('open');open.push(o);if(open.length<2)return;moves++;const[a,b]=open;
+  if(a.s===b.s){a.done=b.done=true;setTimeout(()=>{a.el.classList.add('done');b.el.classList.add('done')},250);found++;open=[];showScore();if(found===pairs)win()}
+  else{lock=true;showScore();setTimeout(()=>{a.el.classList.add('nope');b.el.classList.add('nope')},300);const id=gid;setTimeout(()=>{if(id!==gid)return;a.el.classList.remove('open','nope');b.el.classList.remove('open','nope');open=[];lock=false},900)}}
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function win(){clearInterval(timer);const secs=(Date.now()-startT)/1000,b=store.get(bestKey(),null),rec=b==null||moves<b;if(rec)store.set(bestKey(),moves);showScore();setStatus('All pairs found in '+fmt(secs));
+  setTimeout(()=>showResult(rec?'New best! 🏆':'All pairs found! 🎉',`${moves} moves in ${fmt(secs)}.`+(rec?'':' Best: '+b+' moves.')),700)}
+diffEl.addEventListener('change',()=>newGame());
+newGame();
+</script>
+</body>
+</html>

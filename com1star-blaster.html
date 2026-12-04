@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Star Blaster is a vertical space shooter. Pilot a gold starfighter through waves of drones, asteroids and bosses.">
+<link rel="canonical" href="https://jlt67x.com/com1star-blaster.html">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teams-In">
+<meta property="og:title" content="Star Blaster — Teams-In">
+<meta property="og:description" content="Pilot a gold starfighter through waves of drones, asteroids and bosses.">
+<meta property="og:url" content="https://jlt67x.com/com1star-blaster.html">
+<meta property="og:image" content="https://jlt67x.com/com1star-blaster.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="teamsin.js" defer></script>
+<!-- /teams-in -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Star Blaster — Play Free Online | Teams-In</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.cw{position:relative;border-radius:12px;overflow:hidden;border:4px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6);touch-action:none;flex:none}
+.cw canvas{width:100%;height:100%;display:block;touch-action:none}
+.cw{width:min(94cqw,calc(94cqh * .75));aspect-ratio:3/4}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Star Blaster</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><button class="btn" id="pause" type="button">⏸</button><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="cw"><canvas id="cv" aria-label="Star Blaster game"></canvas></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared canvas helpers ---- */
+const MET={gold:['#fff6d6','#e8c26a','#7a5615'],steel:['#ffffff','#b8c1ce','#4a5466'],copper:['#ffd9c2','#e0763a','#6e2a0e'],teal:['#d8fff4','#6fb3a3','#1f4a42'],violet:['#efe8ff','#9a8ccf','#352e5c'],rose:['#ffe0ea','#d96b8f','#5c1f33']};
+function makeCanvas(id,W,H,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W,H,s:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.s=cv.width/W;ctx.setTransform(o.s,0,0,o.s,0,0);if(onFit)try{onFit()}catch(e){/* game not set up yet */}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();const t=(e.touches&&(e.touches[0]||e.changedTouches[0]))||e;return{x:(t.clientX-r.left)/r.width*W,y:(t.clientY-r.top)/r.height*H}};
+  o.fit=fit;return o}
+function ball(ctx,x,y,r,c){const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(.45,c[1]);g.addColorStop(1,c[2]);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,Math.max(.1,r),0,Math.PI*2);ctx.fill()}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+function metal(ctx,x,y,w,h,c){const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,c[0]);g.addColorStop(.5,c[1]);g.addColorStop(1,c[2]);return g}
+function bgFill(ctx,W,H){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d2433');g.addColorStop(1,'#0c1017');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function makeLoop(fn){let last=0,id=0,on=false;function f(t){if(!on)return;const dt=Math.min(.033,last?(t-last)/1000:0.016);last=t;fn(dt);if(on)id=requestAnimationFrame(f)}
+  return{start(){if(on)return;on=true;last=0;id=requestAnimationFrame(f)},stop(){on=false;cancelAnimationFrame(id)},get on(){return on}}}
+function banner(ctx,W,H,t1,t2,y){ctx.save();ctx.fillStyle='rgba(8,10,14,.5)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';const yy=y==null?H/2:y;
+  ctx.fillStyle='#f7e7b4';ctx.font='800 '+Math.round(Math.min(W,H*1.2)*.075)+'px system-ui,sans-serif';ctx.fillText(t1,W/2,yy-Math.min(W,H)*.04);
+  if(t2){ctx.fillStyle='#cfd6df';ctx.font='600 '+Math.round(Math.min(W,H*1.2)*.036)+'px system-ui,sans-serif';ctx.fillText(t2,W/2,yy+Math.min(W,H)*.05)}ctx.restore()}
+function onHidden(fn){document.addEventListener('visibilitychange',()=>{if(document.hidden)fn()})}
+
+const W=480,H=640;
+const G=makeCanvas('cv',W,H,()=>draw()),ctx=G.ctx,diffEl=bindDiff('sbl','normal');
+let state,ship,shots,foes,bombs,drops,parts,stars=[],wave,score,best=store.get('sbl_best',0),lives,fireT,doubleT,shield,inv,waveT,boss,keys={},msg='',msgT=0,t=0;
+const loop=makeLoop(update);
+for(let i=0;i<70;i++)stars.push({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*1.2});
+const diff=()=>({easy:.75,normal:1,hard:1.3}[diffEl.value]||1);
+function showScore(){$('#scores').innerHTML=`Score <b>${score}</b> · Best <b>${best}</b> · Wave <b>${wave}</b>`}
+function newGame(){loop.stop();ship={x:W/2,y:H-80,tx:null,ty:null};shots=[];foes=[];bombs=[];drops=[];parts=[];wave=0;score=0;lives=3;fireT=0;doubleT=0;shield=false;inv=0;boss=null;waveT=1;state='ready';showScore();setStatus('Drag or use arrow keys to fly · you fire automatically');$('#pause').textContent='⏸';draw()}
+function start(){if(state==='ready'||state==='paused'){state='run';loop.start();$('#pause').textContent='⏸';setStatus('Clear the waves!')}}
+function pause(){if(state==='run'){state='paused';loop.stop();$('#pause').textContent='▶';draw()}else start()}
+function flash(m){msg=m;msgT=1.8}
+function nextWave(){wave++;showScore();if(wave%5===0){boss={x:W/2,y:-80,hp:60+wave*8,max:60+wave*8,t:0,fire:1.5};flash('⚠ BOSS WAVE '+wave);return}
+  flash('WAVE '+wave);const n=6+Math.min(wave*2,14);for(let i=0;i<n;i++){const kind=Math.random()<.25?'rock':'drone';
+    foes.push({kind,x:40+Math.random()*(W-80),y:-40-i*55,vx:0,vy:(kind==='rock'?90:70)*diff()+wave*4,r:kind==='rock'?16+Math.random()*10:16,hp:kind==='rock'?2:1,ph:Math.random()*6,fire:2+Math.random()*3})}}
+function boom(x,y,c,n){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*320,vy:(Math.random()-.5)*320,t:.5+Math.random()*.3,c})}
+function hurt(){if(inv>0)return;if(shield){shield=false;inv=1;flash('Shield lost!');return}lives--;inv=1.8;boom(ship.x,ship.y,'#e0763a',26);if(lives<=0)over();else flash('Lives: '+lives)}
+function over(){state='over';loop.stop();const rec=score>best;if(rec){best=score;store.set('sbl_best',best)}showScore();draw();setStatus('Ship destroyed');setTimeout(()=>showResult(rec?'New best! 🏆':'Game over',`Score ${score} · Wave ${wave} · Best ${best}`),500)}
+function update(dt){t+=dt;msgT=Math.max(0,msgT-dt);inv=Math.max(0,inv-dt);doubleT=Math.max(0,doubleT-dt);
+  for(const s of stars){s.y+=s.z*60*dt;if(s.y>H){s.y=0;s.x=Math.random()*W}}
+  const kx=(keys.ArrowLeft||keys.KeyA?-1:0)+(keys.ArrowRight||keys.KeyD?1:0),ky=(keys.ArrowUp||keys.KeyW?-1:0)+(keys.ArrowDown||keys.KeyS?1:0);
+  if(kx||ky){ship.x+=kx*360*dt;ship.y+=ky*360*dt;ship.tx=null}else if(ship.tx!=null){ship.x+=(ship.tx-ship.x)*Math.min(1,dt*14);ship.y+=(ship.ty-ship.y)*Math.min(1,dt*14)}
+  ship.x=Math.max(20,Math.min(W-20,ship.x));ship.y=Math.max(H*.45,Math.min(H-30,ship.y));
+  fireT-=dt;if(fireT<=0){fireT=.17;if(doubleT>0){shots.push({x:ship.x-10,y:ship.y-18},{x:ship.x+10,y:ship.y-18})}else shots.push({x:ship.x,y:ship.y-20})}
+  for(const s of shots)s.y-=620*dt;shots=shots.filter(s=>s.y>-10&&!s.dead);
+  if(!foes.length&&!boss){waveT-=dt;if(waveT<=0){nextWave();waveT=1.6}}
+  for(const f of foes){f.y+=f.vy*dt;if(f.kind==='drone'){f.ph+=dt*2;f.x+=Math.sin(f.ph)*70*dt;f.fire-=dt;if(f.fire<=0&&f.y>0&&f.y<H*.6){f.fire=(2.5+Math.random()*2.5)/diff();const a=Math.atan2(ship.y-f.y,ship.x-f.x);bombs.push({x:f.x,y:f.y+10,vx:Math.cos(a)*190*diff(),vy:Math.sin(a)*190*diff()})}}
+    for(const s of shots){if(!s.dead&&Math.hypot(s.x-f.x,s.y-f.y)<f.r+4){s.dead=true;f.hp--;if(f.hp<=0){f.dead=true;score+=f.kind==='rock'?15:25;boom(f.x,f.y,f.kind==='rock'?'#aeb8c7':'#e8c26a',14);if(Math.random()<.1)drops.push({x:f.x,y:f.y,type:rand(['D','S','H','D'])})}}}
+    if(!f.dead&&Math.hypot(ship.x-f.x,ship.y-f.y)<f.r+14){f.dead=true;boom(f.x,f.y,'#e8c26a',10);hurt()}
+    if(f.y>H+40)f.dead=true}
+  foes=foes.filter(f=>!f.dead);
+  if(boss){boss.t+=dt;boss.y+=(120-boss.y)*Math.min(1,dt*1.5);boss.x=W/2+Math.sin(boss.t*.8)*150;boss.fire-=dt;
+    if(boss.fire<=0){boss.fire=Math.max(.6,1.6-wave*.04)/diff();for(let i=-2;i<=2;i++){const a=Math.PI/2+i*.22;bombs.push({x:boss.x,y:boss.y+30,vx:Math.cos(a)*200*diff(),vy:Math.sin(a)*200*diff()})}}
+    for(const s of shots){if(!s.dead&&Math.abs(s.x-boss.x)<62&&Math.abs(s.y-boss.y)<30){s.dead=true;boss.hp--;score+=2;if(Math.random()<.3)boom(s.x,s.y,'#e0763a',2)}}
+    if(boss.hp<=0){boom(boss.x,boss.y,'#e8c26a',60);score+=300+wave*20;drops.push({x:boss.x,y:boss.y,type:'H'},{x:boss.x+30,y:boss.y,type:'D'});boss=null;flash('BOSS DOWN! +'+(300+wave*20));waveT=2}}
+  for(const b of bombs){b.x+=b.vx*dt;b.y+=b.vy*dt;if(Math.hypot(b.x-ship.x,b.y-ship.y)<12){b.dead=true;hurt()}}bombs=bombs.filter(b=>!b.dead&&b.y<H+10&&b.y>-10&&b.x>-10&&b.x<W+10);
+  for(const d of drops){d.y+=110*dt;if(Math.hypot(d.x-ship.x,d.y-ship.y)<26){d.dead=true;if(d.type==='D'){doubleT=12;flash('Double shot!')}if(d.type==='S'){shield=true;flash('Shield on!')}if(d.type==='H'){lives=Math.min(5,lives+1);flash('Extra life!')}score+=20}}drops=drops.filter(d=>!d.dead&&d.y<H+20);
+  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt}parts=parts.filter(p=>p.t>0);
+  if(score>best){best=score;store.set('sbl_best',best)}showScore();if(state==='run')draw()}
+function drawShip(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle=metal(ctx,-20,-22,40,44,MET.gold);ctx.beginPath();ctx.moveTo(0,-24);ctx.lineTo(18,14);ctx.lineTo(6,8);ctx.lineTo(0,16);ctx.lineTo(-6,8);ctx.lineTo(-18,14);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#1c212b';ctx.beginPath();ctx.ellipse(0,-4,5,9,0,0,7);ctx.fill();ctx.fillStyle='#6fd0ff';ctx.fillRect(-2,-8,4,5);
+  ctx.fillStyle=`rgba(224,118,58,${.6+Math.random()*.4})`;ctx.beginPath();ctx.moveTo(-5,14);ctx.lineTo(0,24+Math.random()*8);ctx.lineTo(5,14);ctx.fill();ctx.restore()}
+function draw(){if(!ship)return;ctx.fillStyle='#0a0d14';ctx.fillRect(0,0,W,H);for(const s of stars){ctx.fillStyle=`rgba(220,228,240,${s.z*.6})`;ctx.fillRect(s.x,s.y,s.z*1.6,s.z*1.6)}
+  for(const d of drops){ball(ctx,d.x,d.y,12,d.type==='D'?MET.teal:d.type==='S'?MET.violet:MET.rose);ctx.fillStyle='#10131a';ctx.font='800 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(d.type,d.x,d.y+1)}
+  for(const f of foes){if(f.kind==='rock'){ball(ctx,f.x,f.y,f.r,MET.steel);ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(f.x+f.r*.3,f.y+f.r*.2,f.r*.25,0,7);ctx.fill()}
+    else{ctx.fillStyle=metal(ctx,f.x-18,f.y-10,36,20,MET.copper);rrect(ctx,f.x-18,f.y-8,36,16,8);ctx.fill();ball(ctx,f.x,f.y-4,8,MET.steel);ctx.fillStyle='#e0763a';ctx.fillRect(f.x-2,f.y+6,4,4)}}
+  if(boss){ctx.fillStyle=metal(ctx,boss.x-64,boss.y-30,128,60,MET.violet);rrect(ctx,boss.x-64,boss.y-24,128,48,18);ctx.fill();ball(ctx,boss.x,boss.y-6,18,MET.copper);
+    ctx.fillStyle='#2b303b';ctx.fillRect(boss.x-60,boss.y-44,120,7);ctx.fillStyle='#e0763a';ctx.fillRect(boss.x-60,boss.y-44,120*boss.hp/boss.max,7)}
+  ctx.fillStyle='#f7e7b4';for(const s of shots)ctx.fillRect(s.x-1.5,s.y-8,3,12);
+  for(const b of bombs){ctx.fillStyle='#e0763a';ctx.beginPath();ctx.arc(b.x,b.y,4.5,0,7);ctx.fill()}
+  if(state!=='over'&&(inv<=0||Math.floor(t*12)%2===0)){drawShip(ship.x,ship.y);if(shield){ctx.strokeStyle='rgba(154,140,207,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(ship.x,ship.y,28,0,7);ctx.stroke()}}
+  for(const p of parts){ctx.globalAlpha=Math.max(0,p.t*1.5);ctx.fillStyle=p.c;ctx.fillRect(p.x-2,p.y-2,4,4)}ctx.globalAlpha=1;
+  for(let i=0;i<lives;i++)ball(ctx,W-18-i*20,20,7,MET.gold);if(doubleT>0){ctx.fillStyle='#6fb3a3';ctx.font='700 12px system-ui';ctx.textAlign='left';ctx.fillText('DOUBLE '+Math.ceil(doubleT),10,20)}
+  if(msgT>0){ctx.globalAlpha=Math.min(1,msgT);ctx.fillStyle='#f7e7b4';ctx.font='800 28px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(msg,W/2,H*.4);ctx.globalAlpha=1}
+  if(state==='ready')banner(ctx,W,H,'STAR BLASTER','Tap or press Space to launch');if(state==='paused')banner(ctx,W,H,'PAUSED','Tap or press Space to continue')}
+const cv=G.cv;
+cv.addEventListener('pointerdown',e=>{e.preventDefault();const p=G.pos(e);if(state!=='run'){start();return}ship.tx=p.x;ship.ty=p.y-40});
+cv.addEventListener('pointermove',e=>{if(state!=='run')return;if(e.pointerType==='mouse'||e.buttons||e.pressure>0){const p=G.pos(e);ship.tx=p.x;ship.ty=p.y-(e.pointerType==='mouse'?0:40)}});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code.startsWith('Arrow'))e.preventDefault();if(e.code==='Space'){e.preventDefault();if(state==='run')pause();else start()}if(e.code==='KeyP')pause()});
+document.addEventListener('keyup',e=>{keys[e.code]=false});
+$('#pause').onclick=()=>{$('#pause').blur();pause()};
+onHidden(()=>{if(state==='run')pause()});
+newGame();
+</script>
+</body>
+</html>

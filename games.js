@@ -39,8 +39,86 @@ window.TEAMSIN_GAMES = {
     controls: "Arrow keys / WASD · Swipe on mobile · Space to pause"
   },
 
+  "com1merge-2048.html": {
+    title: "Merge 2048", genre: "Puzzle", emoji: "🔢", pick: 2, added: "2026-12-03",
+    desc: "Slide the tiles, merge equal numbers and build your way to 2048.",
+    about: "Merge 2048 is the famous number-sliding puzzle in gold and steel. Every swipe moves all the tiles at once, and two tiles with the same number join into one with double the value. Plan ahead to keep your biggest tiles in a corner and reach 2048 — then keep going for a record score. It's also a sneaky way to practise doubling and powers of two.",
+    howto: ["Swipe, drag, or use the arrow keys / W A S D to slide all tiles.", "Two tiles with the same number merge into their sum.", "A new 2 or 4 appears after every move.", "Reach the 2048 tile to win — the game ends when no moves are left.", "Made a mistake? Use ↶ Undo to take back one move."],
+    controls: "Swipe or arrow keys · Undo button"
+  },
+  "com1bubble-burst.html": {
+    title: "Bubble Burst", genre: "Puzzle", emoji: "🫧", pick: 3, added: "2026-12-03",
+    desc: "Aim, bounce and pop groups of three or more matching bubbles.",
+    about: "Bubble Burst is a relaxing aim-and-pop shooter. Fire bubbles up into the cluster and match three or more of the same colour to pop them. Bubbles left hanging with nothing holding them up drop for bonus points. Use the side walls for trick shots, and clear the board before the bubbles reach the dashed line.",
+    howto: ["Drag or move the mouse to aim — the dotted line shows the path.", "Release (or press Space) to fire.", "Match 3 or more of the same colour to pop them.", "Every few missed shots a new row is added at the top.", "Don't let bubbles reach the dashed line."],
+    controls: "Drag to aim, release to shoot · ← → to aim, Space to fire"
+  },
+  "com1gold-rush-runner.html": {
+    title: "Gold Rush Runner", genre: "Action", emoji: "🏃", pick: 4, added: "2026-12-03",
+    desc: "Jump crates, slide under drones and grab coins as the speed keeps climbing.",
+    about: "Gold Rush Runner is an endless running game through a night-time city. Your little gold robot runs on its own — you jump over crates, slide under flying drones and collect coins along the way. The longer you survive, the faster it gets. Double jumps help you recover from a late tap.",
+    howto: ["Tap, press Space or ↑ to jump — tap again in the air for a double jump.", "Swipe down or press ↓ to slide under drones.", "Collect coins for bonus points.", "Hitting a crate or drone ends the run."],
+    controls: "Tap / Space / ↑ to jump · Swipe down / ↓ to slide"
+  },
+  "com1steel-breaker.html": {
+    title: "Steel Breaker", genre: "Classic", emoji: "🧱", pick: 5, added: "2026-12-03",
+    desc: "Smash every brick with a bouncing ball — grab power-ups and clear the levels.",
+    about: "Steel Breaker is a brick-breaking classic with a metallic finish. Bounce the ball off your paddle to smash rows of bricks. Some bricks take two hits, and gold bricks drop power-ups like a wider paddle, extra balls, slow motion and extra lives. Hit the ball near the edge of the paddle to send it at sharper angles.",
+    howto: ["Move the paddle with the mouse, your finger, or ← →.", "Tap or press Space to launch the ball.", "Break every brick to reach the next level.", "Catch falling capsules: W wide, M multi-ball, S slow, L extra life."],
+    controls: "Mouse / touch / ← → · Space to launch and pause"
+  },
+  "com1stack-tower.html": {
+    title: "Stack Tower", genre: "Reflex", emoji: "🏗️", pick: 6, added: "2026-12-03",
+    desc: "Tap to drop each sliding block — line them up perfectly to build sky-high.",
+    about: "Stack Tower is a one-tap timing game. A block slides back and forth above your tower; tap to drop it. Any part hanging over the edge is sliced off, so your tower gets narrower with every miss. Land a perfect drop to keep the full width — and three perfects in a row make the block grow back.",
+    howto: ["Tap, click or press Space to drop the moving block.", "Overhanging parts are cut off.", "Perfect drops keep the width; 3 in a row make it bigger.", "The game ends when you miss the tower completely."],
+    controls: "Tap / click / Space to drop"
+  },
+  "com1star-blaster.html": {
+    title: "Star Blaster", genre: "Action", emoji: "🚀", pick: 7, added: "2026-12-03",
+    desc: "Pilot a gold starfighter through waves of drones, asteroids and bosses.",
+    about: "Star Blaster is a vertical space shooter. Your ship fires automatically — your job is to dodge enemy shots and steer into position. Every fifth wave brings a boss with a big health bar and spread attacks. Collect power-ups for a double shot, a protective shield or an extra life.",
+    howto: ["Drag your finger, move the mouse, or use the arrow keys to fly.", "Your ship fires automatically.", "Avoid orange enemy shots and collisions.", "Power-ups: D double shot, S shield, H extra life.", "Press Space or ⏸ to pause."],
+    controls: "Drag / mouse / arrow keys · Space to pause"
+  },
+  "com1mine-hunter.html": {
+    title: "Mine Hunter", genre: "Puzzle", emoji: "💣", pick: 9, added: "2026-12-03",
+    desc: "Use number clues to uncover every safe square without hitting a mine.",
+    about: "Mine Hunter is the classic logic puzzle. Each number tells you how many mines touch that square, including diagonally. Use the clues to work out which squares are safe and flag the ones that hide mines. Your first tap is always safe, and every board is new — beat your best time on three sizes.",
+    howto: ["Tap a square to uncover it — numbers show how many mines touch it.", "Right-click, long-press, or turn on 🚩 Flag mode to mark a mine.", "Tap a number whose mines are all flagged to open its neighbours.", "Uncover every safe square to win."],
+    controls: "Tap to dig · Right-click or long-press to flag · Flag mode button"
+  },
+  "com1memory-match.html": {
+    title: "Memory Match", genre: "Brain", emoji: "🃏", pick: 10, added: "2026-12-03",
+    desc: "Flip the cards and find every matching pair in as few moves as possible.",
+    about: "Memory Match is a classic concentration game for all ages. Turn over two cards at a time and try to find matching pairs. Remember where each picture is hiding to finish in as few moves as possible. Choose 12, 16 or 30 cards — great for training memory and focus.",
+    howto: ["Tap a card to flip it, then flip a second card.", "If they match, they stay face up.", "If not, they turn back over — remember where they were!", "Find every pair in the fewest moves."],
+    controls: "Tap or click cards"
+  },
+  "com1pop-up-moles.html": {
+    title: "Pop-Up Moles", genre: "Reflex", emoji: "🔨", pick: 11, added: "2026-12-03",
+    desc: "Bop the moles as they pop up — chase the golden ones and avoid the bombs!",
+    about: "Pop-Up Moles is a fast reaction game. Moles pop out of nine holes for just a moment — tap them before they disappear. Golden moles are worth extra, and hitting several in a row builds a combo multiplier. But watch out for bombs: tapping one costs points and breaks your combo. You have 60 seconds.",
+    howto: ["Tap a mole while it's up to bop it.", "Golden moles score 50; normal moles score 10.", "Hit moles in a row to build a combo up to ×5.", "Don't tap the bombs!", "On a keyboard, use the number pad keys 1–9."],
+    controls: "Tap moles · Number keys 1–9"
+  },
+  "com1word-rain.html": {
+    title: "Word Rain", genre: "Typing", emoji: "⌨️", pick: 12, added: "2026-12-03",
+    desc: "Type the falling words before they hit the ground — a fun typing trainer.",
+    about: "Word Rain turns typing practice into a game. Words fall from the sky and you clear them by typing them — no need to press Enter. The word you are typing lights up in gold as you go. Levels bring longer words and faster rain, which makes it great for building keyboard speed and spelling.",
+    howto: ["Type a falling word to clear it — it lights up as you type.", "You don't need to press Enter.", "Words that reach the ground cost a life; you have three.", "Every 8 words takes you up a level with longer words."],
+    controls: "Keyboard (or your phone's keyboard)"
+  },
+  "com1paddle-duel.html": {
+    title: "Paddle Duel", genre: "Classic", emoji: "🏓", pick: 13, added: "2026-12-03",
+    desc: "The original paddle-and-ball duel — beat the computer or a friend to 7.",
+    about: "Paddle Duel is a modern take on the original video game. Move your paddle to return the ball and get it past your opponent. Hitting the ball with the edge of your paddle sends it at a sharper angle, and every hit speeds it up. Play the computer at three levels, or challenge a friend on the same device.",
+    howto: ["Move your paddle with the mouse, your finger, or W / S.", "Return the ball and get it past the other paddle.", "First to 7 points wins.", "2 Players: left uses W/S, right uses ↑/↓ — or each drag their side."],
+    controls: "Mouse / touch / W S · ↑ ↓ for player 2"
+  },
+
   "com1puffhop.html": {
-    title: "Puff Hop", genre: "Reflex", emoji: "🐦", pick: 2, added: "2026-12-02",
+    title: "Puff Hop", genre: "Reflex", emoji: "🐦", pick: 8, added: "2026-12-02",
     desc: "Flap through the gaps between pillars and see how far your little puff can fly.",
     about: "Puff Hop is a one-button flying game. Every tap gives your bird a gentle lift, and gravity does the rest. Thread the gaps between the pillars, drift past the clouds and beat your best distance. It is easy to learn and hard to put down.",
     howto: ["Press Space, W, the Up arrow, or click/tap to flap.", "Fly through the gaps between pillars.", "Touching a pillar or the ground ends the run.", "Press P or Esc to pause, F for fullscreen."],
@@ -48,7 +126,7 @@ window.TEAMSIN_GAMES = {
   },
 
   "com1Crowd_Cue.html": {
-    title: "Crowd Cue", genre: "Strategy", emoji: "👥", age: "16+", pick: 3, added: "2026-12-03",
+    title: "Crowd Cue", genre: "Strategy", emoji: "👥", age: "16+", pick: 14, added: "2026-12-03",
     desc: "Get a whole plaza of people doing the same activity — before the round runs out.",
     about: "Crowd Cue is a timing and strategy game set in a busy plaza. Each round you are told what the crowd should be doing, and you choose which activity is highlighted. People react one at a time and some are slow, so switching early and letting the change ripple through the crowd is the key to a high score. Rounds get shorter as you go.",
     howto: ["Read the cue panel to see what the crowd should be doing.", "Highlight that activity with keys 1–6 or by clicking it.", "Score points every second for the share of people in sync.", "Average 60% sync or better to build your streak bonus.", "Ten rounds — press Space to pause."],

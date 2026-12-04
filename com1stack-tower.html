@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Stack Tower is a one-tap timing game. Tap to drop each sliding block — line them up perfectly to build sky-high.">
+<link rel="canonical" href="https://jlt67x.com/com1stack-tower.html">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teams-In">
+<meta property="og:title" content="Stack Tower — Teams-In">
+<meta property="og:description" content="Tap to drop each sliding block — line them up perfectly to build sky-high.">
+<meta property="og:url" content="https://jlt67x.com/com1stack-tower.html">
+<meta property="og:image" content="https://jlt67x.com/com1stack-tower.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="teamsin.js" defer></script>
+<!-- /teams-in -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Stack Tower — Play Free Online | Teams-In</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.cw{position:relative;border-radius:12px;overflow:hidden;border:4px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6);touch-action:none;flex:none}
+.cw canvas{width:100%;height:100%;display:block;touch-action:none}
+.cw{width:min(94cqw,calc(94cqh * .625));aspect-ratio:5/8}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Stack Tower</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="cw"><canvas id="cv" aria-label="Stack Tower game"></canvas></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+/* ---- shared canvas helpers ---- */
+const MET={gold:['#fff6d6','#e8c26a','#7a5615'],steel:['#ffffff','#b8c1ce','#4a5466'],copper:['#ffd9c2','#e0763a','#6e2a0e'],teal:['#d8fff4','#6fb3a3','#1f4a42'],violet:['#efe8ff','#9a8ccf','#352e5c'],rose:['#ffe0ea','#d96b8f','#5c1f33']};
+function makeCanvas(id,W,H,onFit){const cv=document.getElementById(id),ctx=cv.getContext('2d');const o={cv,ctx,W,H,s:1};
+  function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);o.s=cv.width/W;ctx.setTransform(o.s,0,0,o.s,0,0);if(onFit)try{onFit()}catch(e){/* game not set up yet */}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);else window.addEventListener('resize',fit);fit();
+  o.pos=e=>{const r=cv.getBoundingClientRect();const t=(e.touches&&(e.touches[0]||e.changedTouches[0]))||e;return{x:(t.clientX-r.left)/r.width*W,y:(t.clientY-r.top)/r.height*H}};
+  o.fit=fit;return o}
+function ball(ctx,x,y,r,c){const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(.45,c[1]);g.addColorStop(1,c[2]);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,Math.max(.1,r),0,Math.PI*2);ctx.fill()}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+function metal(ctx,x,y,w,h,c){const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,c[0]);g.addColorStop(.5,c[1]);g.addColorStop(1,c[2]);return g}
+function bgFill(ctx,W,H){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d2433');g.addColorStop(1,'#0c1017');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function makeLoop(fn){let last=0,id=0,on=false;function f(t){if(!on)return;const dt=Math.min(.033,last?(t-last)/1000:0.016);last=t;fn(dt);if(on)id=requestAnimationFrame(f)}
+  return{start(){if(on)return;on=true;last=0;id=requestAnimationFrame(f)},stop(){on=false;cancelAnimationFrame(id)},get on(){return on}}}
+function banner(ctx,W,H,t1,t2,y){ctx.save();ctx.fillStyle='rgba(8,10,14,.5)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';const yy=y==null?H/2:y;
+  ctx.fillStyle='#f7e7b4';ctx.font='800 '+Math.round(Math.min(W,H*1.2)*.075)+'px system-ui,sans-serif';ctx.fillText(t1,W/2,yy-Math.min(W,H)*.04);
+  if(t2){ctx.fillStyle='#cfd6df';ctx.font='600 '+Math.round(Math.min(W,H*1.2)*.036)+'px system-ui,sans-serif';ctx.fillText(t2,W/2,yy+Math.min(W,H)*.05)}ctx.restore()}
+function onHidden(fn){document.addEventListener('visibilitychange',()=>{if(document.hidden)fn()})}
+
+const W=400,H=640,BH=26,BASEY=560;
+const G=makeCanvas('cv',W,H,()=>draw()),ctx=G.ctx;
+const COLS=[MET.gold,MET.steel,MET.copper,MET.teal,MET.violet,MET.rose];
+let state,stack,mover,falling,cam,score,best=store.get('st_best',0),combo,dirn,speed,flashT,msg;
+const loop=makeLoop(update);
+function showScore(){$('#scores').innerHTML=`Height <b>${score}</b> · Best <b>${best}</b>`}
+function newGame(){loop.stop();stack=[{x:100,w:200,y:BASEY,c:COLS[0]}];falling=[];cam=0;score=0;combo=0;speed=170;flashT=0;msg='';spawn();state='ready';showScore();setStatus('Tap or press Space to drop the block');loop.start()}
+function spawn(){const top=stack[stack.length-1];dirn=Math.random()<.5?1:-1;mover={x:dirn>0?-top.w:W,w:top.w,y:top.y-BH,c:COLS[stack.length%COLS.length]}}
+function drop(){if(state==='over')return;if(state==='ready')state='run';const top=stack[stack.length-1];const off=mover.x-top.x;
+  if(Math.abs(off)<5){mover.x=top.x;combo++;flashT=.5;msg=combo>=3?'PERFECT ×'+combo+'  +width':'PERFECT!';if(combo>=3){mover.w=Math.min(220,mover.w+12);mover.x-=6;mover.x=Math.max(0,mover.x)}stack.push(mover)}
+  else{combo=0;const l=Math.max(mover.x,top.x),r=Math.min(mover.x+mover.w,top.x+top.w);
+    if(r-l<=0){falling.push({...mover,vy:0,rot:0,vr:(Math.random()-.5)*3});mover=null;return gameOver()}
+    const cut=mover.x<top.x?{x:mover.x,w:top.x-mover.x}:{x:r,w:mover.x+mover.w-r};falling.push({x:cut.x,w:cut.w,y:mover.y,c:mover.c,vy:0,rot:0,vr:(mover.x<top.x?-1:1)*2});
+    stack.push({x:l,w:r-l,y:mover.y,c:mover.c})}
+  score=stack.length-1;if(score>best){best=score;store.set('st_best',best)}showScore();speed=Math.min(420,170+score*7);spawn();setStatus(combo?'Perfect! Keep it up':'Tap or press Space to drop')}
+function gameOver(){state='over';const rec=score>=best&&score>0;showScore();setStatus('Tower finished at '+score);setTimeout(()=>{loop.stop();showResult(rec?'New best! 🏆':'Tower toppled!',`Height ${score} · Best ${best}`)},1100)}
+function update(dt){if(mover&&state!=='over'){mover.x+=dirn*speed*dt;if(mover.x+mover.w>W+20&&dirn>0)dirn=-1;if(mover.x<-20&&dirn<0)dirn=1}
+  for(const f of falling){f.vy+=1400*dt;f.y+=f.vy*dt;f.rot+=f.vr*dt}falling=falling.filter(f=>f.y-cam<H+200);
+  const target=Math.max(0,(BASEY-(stack[stack.length-1].y))-260);cam+=(target-cam)*Math.min(1,dt*5);flashT=Math.max(0,flashT-dt);draw()}
+function block(b,ox,oy){const x=b.x+(ox||0),y=b.y+cam+(oy||0);ctx.fillStyle=metal(ctx,x,y,b.w,BH,b.c);rrect(ctx,x,y,b.w,BH,4);ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(x+4,y+3,Math.max(0,b.w-8),2);ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=1;ctx.stroke()}
+function draw(){if(!stack)return;const h=Math.min(1,cam/3000);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${18-h*10|0},${24-h*12|0},${38-h*14|0})`);g.addColorStop(1,'#26304a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<40;i++){const x=(i*97)%W,y=((i*53+cam*.3)%H);ctx.fillRect(x,y,1.5,1.5)}
+  ctx.fillStyle=metal(ctx,0,BASEY+BH+cam,0,200,['#3a4252','#2b303b','#161a22']);ctx.fillRect(0,BASEY+BH+cam,W,200);
+  const vis=stack.filter(b=>b.y+cam>-40&&b.y+cam<H+40);vis.forEach(b=>block(b));
+  if(mover){ctx.save();ctx.shadowColor='rgba(247,231,180,.35)';ctx.shadowBlur=12;block(mover);ctx.restore()}
+  for(const f of falling){ctx.save();ctx.translate(f.x+f.w/2,f.y+cam+BH/2);ctx.rotate(f.rot);block({x:-f.w/2,y:-BH/2-cam,w:f.w,c:f.c});ctx.restore()}
+  ctx.textAlign='center';ctx.fillStyle='#f7e7b4';ctx.font='800 54px system-ui,sans-serif';ctx.globalAlpha=.9;ctx.fillText(score,W/2,80);ctx.globalAlpha=1;
+  if(flashT>0){ctx.globalAlpha=Math.min(1,flashT*2);ctx.fillStyle='#fff6d6';ctx.font='800 22px system-ui';ctx.fillText(msg,W/2,120);ctx.globalAlpha=1}
+  if(state==='ready'){ctx.fillStyle='#cfd6df';ctx.font='600 17px system-ui';ctx.fillText('Tap or press Space to drop the block',W/2,H*.32);ctx.font='800 30px system-ui';ctx.fillStyle='#f7e7b4';ctx.fillText('STACK TOWER',W/2,H*.26)}}
+G.cv.addEventListener('pointerdown',e=>{e.preventDefault();drop()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowDown'){e.preventDefault();if(e.repeat)return;if(state==='over'&&e.code==='Enter'){hideResult();newGame();return}drop()}});
+onHidden(()=>{});
+newGame();
+</script>
+</body>
+</html>

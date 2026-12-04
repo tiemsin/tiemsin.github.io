@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Pop-Up Moles is a fast reaction game. Bop the moles as they pop up — chase the golden ones and avoid the bombs!">
+<link rel="canonical" href="https://jlt67x.com/com1pop-up-moles.html">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teams-In">
+<meta property="og:title" content="Pop-Up Moles — Teams-In">
+<meta property="og:description" content="Bop the moles as they pop up — chase the golden ones and avoid the bombs!">
+<meta property="og:url" content="https://jlt67x.com/com1pop-up-moles.html">
+<meta property="og:image" content="https://jlt67x.com/com1pop-up-moles.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="teamsin.js" defer></script>
+<!-- /teams-in -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pop-Up Moles — Play Free Online | Teams-In</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.field{--bw:min(94cqw,calc(94cqh * .9));width:var(--bw);aspect-ratio:10/11;display:flex;flex-direction:column;gap:2%}
+.timebar{height:3.5%;border-radius:99px;background:#11151c;overflow:hidden;border:1px solid var(--line)}
+.timebar i{display:block;height:100%;width:100%;background:var(--metal-gold);transition:width .25s linear}
+.holes{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3%;padding:4%;border-radius:18px;background:radial-gradient(circle at 50% 30%,#3d4a35,#24301f 70%,#1a2416);border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6)}
+.hole{position:relative;overflow:hidden;border-radius:0 0 50% 50%/0 0 30% 30%;cursor:pointer;touch-action:manipulation}
+.hole::after{content:"";position:absolute;left:4%;right:4%;bottom:4%;height:30%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#050403,#1d150b 70%);box-shadow:inset 0 6px 10px rgba(0,0,0,.9);z-index:0}
+.mole{position:absolute;left:18%;right:18%;bottom:10%;height:72%;transform:translateY(110%);transition:transform .14s ease-out;z-index:1;border-radius:50% 50% 38% 38%/60% 60% 40% 40%}
+.hole .lip{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,#3d4a35,#24301f);z-index:2;border-radius:0 0 40% 40%}
+.mole.up{transform:translateY(0)}
+.mole.hit{transform:translateY(18%) scaleY(.82);transition:transform .08s}
+.mole.m-normal{background:radial-gradient(circle at 35% 25%,#d9b08a,#9a6a43 45%,#5a3a20)}
+.mole.m-gold{background:radial-gradient(circle at 35% 25%,#fff6d6,#e8c26a 40%,#8a6420);box-shadow:0 0 22px rgba(247,231,180,.8)}
+.mole.m-bomb{border-radius:50%;height:62%;left:20%;right:20%;background:radial-gradient(circle at 35% 30%,#8d98aa,#3a4252 45%,#12151c)}
+.mole .eyes{position:absolute;top:28%;left:22%;right:22%;display:flex;justify-content:space-between}
+.mole .eyes i{width:22%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 30% #10131a;position:relative}
+.mole .eyes i::after{content:"";position:absolute;inset:28%;border-radius:50%;background:#10131a}
+.mole .nose{position:absolute;top:50%;left:42%;width:16%;aspect-ratio:1.3;border-radius:50%;background:#e0763a}
+.mole.hit .eyes i::after{inset:20% 10%;border-radius:0;height:12%;top:44%}
+.mole.m-bomb .eyes,.mole.m-bomb .nose{display:none}
+.mole.m-bomb::before{content:"";position:absolute;top:-14%;left:46%;width:8%;height:18%;background:#a9802f;border-radius:3px}
+.mole.m-bomb::after{content:"";position:absolute;top:-22%;left:42%;width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6d6,#e0763a 60%,transparent 70%);animation:spark .3s infinite alternate}
+@keyframes spark{to{transform:scale(1.4)}}
+.pts{position:absolute;left:50%;top:20%;transform:translateX(-50%);font:800 clamp(14px,4cqw,26px) system-ui;color:#f7e7b4;text-shadow:0 2px 6px #000;z-index:3;pointer-events:none;animation:rise .7s ease forwards}
+.pts.bad{color:#ff9a7a}
+@keyframes rise{to{transform:translate(-50%,-90%);opacity:0}}
+.go{display:block;margin:0 auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Pop-Up Moles</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="field"><div class="timebar"><i id="bar"></i></div><div class="holes" id="holes"></div></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const ROUND=60,holesEl=$('#holes'),bar=$('#bar'),diffEl=bindDiff('pm','normal');
+const KEYMAP={'7':0,'8':1,'9':2,'4':3,'5':4,'6':5,'1':6,'2':7,'3':8};
+let holes=[],score,combo,timeLeft,state,spawnT,tick,gid=0;
+const bestKey=()=>'pm_best_'+diffEl.value;
+for(let i=0;i<9;i++){const h=document.createElement('div');h.className='hole';h.innerHTML='<div class="mole"><div class="eyes"><i></i><i></i></div><div class="nose"></div></div><div class="lip"></div>';
+  const o={el:h,mole:h.querySelector('.mole'),up:false,type:null,timer:null};h.addEventListener('pointerdown',e=>{e.preventDefault();bonk(o)});holesEl.appendChild(h);holes.push(o)}
+const cfg=()=>({easy:{every:950,up:1300,bomb:.08},normal:{every:720,up:1000,bomb:.13},hard:{every:520,up:760,bomb:.18}}[diffEl.value]||{every:720,up:1000,bomb:.13});
+function showScore(){$('#scores').innerHTML=`Score <b>${score}</b> · Best <b>${store.get(bestKey(),0)}</b>`+(combo>1?` · Combo <b>×${combo}</b>`:'')}
+function newGame(){gid++;clearTimeout(spawnT);clearInterval(tick);holes.forEach(h=>hide(h,true));score=0;combo=0;timeLeft=ROUND;state='ready';bar.style.width='100%';showScore();setStatus('Tap the board to start · bop moles, avoid bombs!')}
+function start(){if(state!=='ready')return;state='run';const id=gid;setStatus(`${timeLeft}s left`);
+  tick=setInterval(()=>{if(id!==gid)return;timeLeft--;bar.style.width=(timeLeft/ROUND*100)+'%';setStatus(`${timeLeft}s left`);if(timeLeft<=0)end()},1000);spawn(id)}
+function spawn(id){if(id!==gid||state!=='run')return;const free=holes.filter(h=>!h.up);if(free.length){const h=rand(free),c=cfg(),r=Math.random();
+    const type=r<c.bomb?'bomb':r<c.bomb+.08?'gold':'normal';show(h,type,type==='gold'?c.up*.65:c.up)}
+  const c=cfg(),fast=1-Math.min(.35,(ROUND-timeLeft)/ROUND*.35);spawnT=setTimeout(()=>spawn(id),c.every*fast*(.7+Math.random()*.6))}
+function show(h,type,ms){h.type=type;h.up=true;h.mole.className='mole m-'+type;void h.mole.offsetWidth;h.mole.classList.add('up');
+  clearTimeout(h.timer);h.timer=setTimeout(()=>{if(h.up){if(h.type!=='bomb')combo=0;hide(h);showScore()}},ms)}
+function hide(h,instant){h.up=false;clearTimeout(h.timer);h.mole.classList.remove('up','hit')}
+function pop(h,txt,bad){const s=document.createElement('div');s.className='pts'+(bad?' bad':'');s.textContent=txt;h.el.appendChild(s);setTimeout(()=>s.remove(),700)}
+function bonk(h){if(state==='ready'){start();return}if(state!=='run'||!h.up)return;h.up=false;clearTimeout(h.timer);h.mole.classList.add('hit');
+  if(h.type==='bomb'){score=Math.max(0,score-30);combo=0;pop(h,'−30',true);if(navigator.vibrate)navigator.vibrate(80)}
+  else{combo++;const pts=(h.type==='gold'?50:10)*Math.min(combo,5);score+=pts;pop(h,'+'+pts+(combo>1?' ×'+Math.min(combo,5):''))}
+  showScore();setTimeout(()=>hide(h),160)}
+function end(){state='over';clearInterval(tick);clearTimeout(spawnT);holes.forEach(h=>hide(h));const b=store.get(bestKey(),0),rec=score>b;if(rec)store.set(bestKey(),score);showScore();setStatus("Time's up!");
+  setTimeout(()=>showResult(rec?'New best! 🏆':"Time's up!",`You scored ${score} on ${diffEl.options[diffEl.selectedIndex].text}.`),400)}
+holesEl.addEventListener('pointerdown',()=>{if(state==='ready')start()});
+document.addEventListener('keydown',e=>{if(e.key in KEYMAP){e.preventDefault();if(state==='ready')start();else bonk(holes[KEYMAP[e.key]])}else if(e.code==='Space'&&state==='ready'){e.preventDefault();start()}});
+diffEl.addEventListener('change',()=>newGame());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run'){end()}});
+newGame();
+</script>
+</body>
+</html>

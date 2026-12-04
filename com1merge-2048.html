@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Merge 2048 is the famous number-sliding puzzle in gold and steel. Slide the tiles, merge equal numbers and build your way to 2048.">
+<link rel="canonical" href="https://jlt67x.com/com1merge-2048.html">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teams-In">
+<meta property="og:title" content="Merge 2048 — Teams-In">
+<meta property="og:description" content="Slide the tiles, merge equal numbers and build your way to 2048.">
+<meta property="og:url" content="https://jlt67x.com/com1merge-2048.html">
+<meta property="og:image" content="https://jlt67x.com/com1merge-2048.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="teamsin.js" defer></script>
+<!-- /teams-in -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Merge 2048 — Play Free Online | Teams-In</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.m2{--bw:min(94cqw,94cqh);width:var(--bw);aspect-ratio:1;position:relative;border-radius:16px;background:linear-gradient(160deg,#2b303b,#161a22);border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6);touch-action:none}
+.m2 .in{position:absolute;inset:2.2%}
+.slot,.tile{position:absolute;width:25%;height:25%;padding:1.8%}
+.slot>div{width:100%;height:100%;border-radius:12%;background:#11151c;box-shadow:inset 0 3px 7px rgba(0,0,0,.6)}
+.tile{transition:left .11s ease,top .11s ease;z-index:1}
+.tile>div{width:100%;height:100%;border-radius:12%;display:grid;place-items:center;font:800 calc(var(--bw)*.095)/1 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.tile.d3>div{font-size:calc(var(--bw)*.078)}.tile.d4>div{font-size:calc(var(--bw)*.062)}.tile.d5>div{font-size:calc(var(--bw)*.05)}
+.tile.new>div{animation:appear .16s ease}
+.tile.pop>div{animation:pop .18s ease}
+@keyframes appear{from{transform:scale(.2);opacity:0}}
+@keyframes pop{50%{transform:scale(1.14)}}
+.v2>div{background:#3a4252;color:#e6ebf2}.v4>div{background:#4b566b;color:#eef1f6}
+.v8>div{background:linear-gradient(160deg,#eef1f6,#aeb8c7 55%,#7d889a);color:#1c212b}
+.v16>div{background:linear-gradient(160deg,#ffffff,#c9d1dc 50%,#8d98aa);color:#1c212b}
+.v32>div{background:linear-gradient(160deg,#d8fff4,#6fb3a3 55%,#2f6b5f);color:#0d2a24}
+.v64>div{background:linear-gradient(160deg,#b8f0e2,#4e9e8b 55%,#1f4a42);color:#fff}
+.v128>div{background:linear-gradient(160deg,#fff6d6,#ecd08a 50%,#c9a24f);color:#3d2b08}
+.v256>div{background:linear-gradient(160deg,#fff3c8,#e8c26a 50%,#b38930);color:#3d2b08}
+.v512>div{background:linear-gradient(160deg,#f7e7b4,#d9b45a 45%,#8a6420);color:#2a1d05}
+.v1024>div{background:linear-gradient(160deg,#ffd9c2,#e0763a 50%,#9c4318);color:#fff}
+.v2048>div{background:linear-gradient(160deg,#ffe6d6,#ff8a4c 45%,#b8461b);color:#fff;box-shadow:0 0 22px rgba(255,138,76,.75),0 4px 10px rgba(0,0,0,.45)}
+.vbig>div{background:linear-gradient(160deg,#efe8ff,#9a8ccf 50%,#4b3f80);color:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Merge 2048</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><button class="btn" id="undo" type="button">↶ Undo</button><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="m2" id="board" aria-label="Merge 2048 board"><div class="in" id="inner"></div></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const N=4,inner=$('#inner'),board=$('#board'),undoBtn=$('#undo');
+let grid,score,best=store.get('m2_best',0),over,won,prev=null,busy=false,nextId=1;
+for(let r=0;r<N;r++)for(let c=0;c<N;c++){const s=document.createElement('div');s.className='slot';s.style.left=c*25+'%';s.style.top=r*25+'%';s.innerHTML='<div></div>';inner.appendChild(s)}
+function showScore(){$('#scores').innerHTML=`Score <b>${score}</b> · Best <b>${best}</b>`}
+function cls(v){return 'tile '+(v>2048?'vbig':'v'+v)+(String(v).length>=3?' d'+Math.min(5,String(v).length):'')}
+function mk(v,r,c,isNew){const el=document.createElement('div');el.className=cls(v)+(isNew?' new':'');el.style.left=c*25+'%';el.style.top=r*25+'%';el.innerHTML='<div>'+v+'</div>';inner.appendChild(el);return{v,r,c,el,id:nextId++}}
+function empties(){const e=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!grid[r][c])e.push([r,c]);return e}
+function addRandom(){const e=empties();if(!e.length)return;const[r,c]=rand(e);grid[r][c]=mk(Math.random()<.9?2:4,r,c,true)}
+function newGame(){inner.querySelectorAll('.tile').forEach(t=>t.remove());grid=Array.from({length:N},()=>Array(N).fill(null));score=0;over=false;won=false;prev=null;busy=false;addRandom();addRandom();undoBtn.disabled=true;showScore();setStatus('Swipe or use arrow keys — join equal numbers')}
+function snapshot(){return{vals:grid.map(row=>row.map(t=>t?t.v:0)),score,won}}
+function restore(s){inner.querySelectorAll('.tile').forEach(t=>t.remove());grid=s.vals.map((row,r)=>row.map((v,c)=>v?mk(v,r,c,false):null));score=s.score;won=s.won;over=false}
+function canMove(){if(empties().length)return true;for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=grid[r][c].v;if(c<N-1&&grid[r][c+1].v===v)return true;if(r<N-1&&grid[r+1][c].v===v)return true}return false}
+function move(dir){if(over||busy)return;const[dr,dc]=[[0,-1],[-1,0],[0,1],[1,0]][dir];const before=snapshot();let moved=false,gained=0;const merged=new Set(),dying=[];
+  const rs=[...Array(N).keys()],cs=[...Array(N).keys()];if(dr===1)rs.reverse();if(dc===1)cs.reverse();
+  for(const r of rs)for(const c of cs){const t=grid[r][c];if(!t)continue;let nr=r,nc=c;
+    while(true){const tr=nr+dr,tc=nc+dc;if(tr<0||tr>=N||tc<0||tc>=N||grid[tr][tc])break;nr=tr;nc=tc}
+    const tr=nr+dr,tc=nc+dc,target=(tr>=0&&tr<N&&tc>=0&&tc<N)?grid[tr][tc]:null;
+    if(target&&target.v===t.v&&!merged.has(target.id)){grid[r][c]=null;target.v*=2;merged.add(target.id);gained+=target.v;t.r=tr;t.c=tc;dying.push([t,target]);moved=true}
+    else if(nr!==r||nc!==c){grid[r][c]=null;grid[nr][nc]=t;t.r=nr;t.c=nc;moved=true}}
+  if(!moved)return;prev=before;undoBtn.disabled=false;busy=true;score+=gained;
+  for(const row of grid)for(const t of row)if(t){t.el.style.left=t.c*25+'%';t.el.style.top=t.r*25+'%';t.el.classList.remove('new','pop')}
+  dying.forEach(([t])=>{t.el.style.left=t.c*25+'%';t.el.style.top=t.r*25+'%';t.el.style.zIndex=0});
+  setTimeout(()=>{dying.forEach(([t,target])=>{t.el.remove();target.el.className=cls(target.v)+' pop';target.el.firstChild.textContent=target.v;if(target.v===2048&&!won){won=true;setTimeout(()=>showResult('You made 2048! 🏆','Amazing! Tap “View board” to keep going for a higher score.'),300)}});
+    addRandom();if(score>best){best=score;store.set('m2_best',best)}showScore();busy=false;
+    if(!canMove()){over=true;setStatus('No moves left');setTimeout(()=>showResult('Game over',`Score ${score} · Best ${best}. Try Undo or play again!`),400)}},120)}
+undoBtn.onclick=()=>{if(!prev||busy)return;restore(prev);prev=null;undoBtn.disabled=true;hideResult();showScore();setStatus('Move undone')};
+const KEYS={ArrowLeft:0,ArrowUp:1,ArrowRight:2,ArrowDown:3,a:0,w:1,d:2,s:3,A:0,W:1,D:2,S:3};
+document.addEventListener('keydown',e=>{if(e.key in KEYS){e.preventDefault();move(KEYS[e.key])}});
+let sx=0,sy=0;board.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+board.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+board.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?2:0):(dy>0?3:1))});
+let md=null;board.addEventListener('mousedown',e=>{md={x:e.clientX,y:e.clientY}});window.addEventListener('mouseup',e=>{if(!md)return;const dx=e.clientX-md.x,dy=e.clientY-md.y;md=null;if(Math.max(Math.abs(dx),Math.abs(dy))<30)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?2:0):(dy>0?3:1))});
+newGame();
+</script>
+</body>
+</html>

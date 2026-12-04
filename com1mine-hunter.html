@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Mine Hunter is the classic logic puzzle. Use number clues to uncover every safe square without hitting a mine.">
+<link rel="canonical" href="https://jlt67x.com/com1mine-hunter.html">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teams-In">
+<meta property="og:title" content="Mine Hunter — Teams-In">
+<meta property="og:description" content="Use number clues to uncover every safe square without hitting a mine.">
+<meta property="og:url" content="https://jlt67x.com/com1mine-hunter.html">
+<meta property="og:image" content="https://jlt67x.com/com1mine-hunter.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="teamsin.js" defer></script>
+<!-- /teams-in -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mine Hunter — Play Free Online | Teams-In</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.mh{--bw:min(94cqw,94cqh);width:var(--bw);aspect-ratio:1;display:grid;gap:2px;padding:6px;border-radius:12px;background:#0d1118;border:3px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6);user-select:none;touch-action:manipulation}
+.mc{border:0;padding:0;margin:0;border-radius:18%;display:grid;place-items:center;font:800 calc(var(--bw) / var(--n) * .52)/1 system-ui,-apple-system,sans-serif;cursor:pointer;min-width:0;min-height:0;
+  background:linear-gradient(150deg,#c9d1dc,#8d98aa);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.25);color:#1c212b}
+.mc:hover:not(.r){filter:brightness(1.08)}
+.mc.r{background:#1b2029;box-shadow:inset 0 2px 5px rgba(0,0,0,.6);cursor:default}
+.mc.f{background:linear-gradient(150deg,#fff3c8,#e8c26a 55%,#a9802f)}
+.mc.boom{background:radial-gradient(circle,#ffd9c2,#e0763a 60%,#6e2a0e)}
+.mc.wrong{background:linear-gradient(150deg,#ffb3a0,#c4553a)}
+.n1{color:#7fb6ff}.n2{color:#7fd19b}.n3{color:#ff8f7a}.n4{color:#b8a6ff}.n5{color:#ffb86b}.n6{color:#6fd6c6}.n7{color:#f1f4f9}.n8{color:#aeb8c7}
+.mine{width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8d98aa,#3a4252 45%,#0b0d12);box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+#flagBtn[aria-pressed="true"]{background:var(--metal-gold);color:#141109;border-color:transparent}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Mine Hunter</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Size"><option value="easy">Easy 9×9</option><option value="normal">Normal 12×12</option><option value="hard">Hard 16×16</option></select><button class="btn" id="flagBtn" type="button" aria-pressed="false">🚩 Flag mode</button><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="mh" id="board" aria-label="Mine Hunter field"></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const SIZES={easy:[9,10],normal:[12,22],hard:[16,40]};
+const board=$('#board'),diffEl=bindDiff('mh','normal'),flagBtn=$('#flagBtn');
+let n,mines,cells,state,flags,revealed,startT,timer,flagMode=false,gid=0;
+const bestKey=()=>'mh_best_'+diffEl.value;
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function showScore(){const b=store.get(bestKey(),null);$('#scores').innerHTML=`Mines <b>${mines-flags}</b> · Best <b>${b==null?'—':fmt(b)}</b>`}
+function newGame(){gid++;clearInterval(timer);[n,mines]=SIZES[diffEl.value]||SIZES.normal;board.style.gridTemplateColumns=`repeat(${n},1fr)`;board.style.setProperty('--n',n);board.innerHTML='';cells=[];
+  for(let i=0;i<n*n;i++){const b=document.createElement('button');b.type='button';b.className='mc';b.dataset.i=i;b.setAttribute('aria-label','Hidden square');board.appendChild(b);cells.push({el:b,mine:false,adj:0,open:false,flag:false})}
+  state='ready';flags=0;revealed=0;startT=0;showScore();setStatus('Tap a square to start — your first tap is always safe')}
+const nb=i=>{const r=Math.floor(i/n),c=i%n,o=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const rr=r+dr,cc=c+dc;if(rr>=0&&rr<n&&cc>=0&&cc<n)o.push(rr*n+cc)}return o};
+function plant(safe){const ban=new Set([safe,...nb(safe)]);let k=0;while(k<mines){const i=Math.floor(Math.random()*n*n);if(ban.has(i)||cells[i].mine)continue;cells[i].mine=true;k++}
+  cells.forEach((c,i)=>{c.adj=nb(i).filter(j=>cells[j].mine).length})}
+function begin(i){plant(i);state='run';startT=Date.now();const id=gid;timer=setInterval(()=>{if(id===gid&&state==='run')setStatus('Time '+fmt((Date.now()-startT)/1000))},500)}
+function render(i){const c=cells[i],el=c.el;el.className='mc'+(c.open?' r':'')+(c.flag&&!c.open?' f':'');el.innerHTML='';
+  if(c.flag&&!c.open){el.textContent='🚩';el.setAttribute('aria-label','Flagged')}else if(c.open){if(c.mine){el.innerHTML='<span class="mine"></span>'}else if(c.adj){el.textContent=c.adj;el.classList.add('n'+c.adj)}el.setAttribute('aria-label',c.mine?'Mine':c.adj?c.adj+' mines nearby':'Empty')}}
+function open(i){const c=cells[i];if(c.open||c.flag)return;if(state==='ready')begin(i);if(state!=='run')return;
+  if(c.mine){c.open=true;render(i);c.el.classList.add('boom');return lose()}
+  const st=[i];while(st.length){const j=st.pop(),d=cells[j];if(d.open||d.flag)continue;d.open=true;revealed++;render(j);if(d.adj===0)nb(j).forEach(k=>{if(!cells[k].open&&!cells[k].mine)st.push(k)})}
+  if(revealed===n*n-mines)win()}
+function chord(i){const c=cells[i];if(!c.open||!c.adj)return;const around=nb(i);if(around.filter(j=>cells[j].flag).length===c.adj)around.forEach(j=>{if(!cells[j].flag&&!cells[j].open)open(j)})}
+function toggleFlag(i){const c=cells[i];if(c.open||state==='over'||state==='won')return;c.flag=!c.flag;flags+=c.flag?1:-1;render(i);showScore();if(navigator.vibrate)navigator.vibrate(15)}
+function lose(){state='over';clearInterval(timer);cells.forEach((c,i)=>{if(c.mine&&!c.flag){c.open=true;render(i)}else if(c.flag&&!c.mine){c.el.classList.add('wrong')}});setStatus('Boom! You hit a mine');setTimeout(()=>showResult('Boom! 💥','You hit a mine. Every board is new — try again!'),600)}
+function win(){state='won';clearInterval(timer);const secs=(Date.now()-startT)/1000,b=store.get(bestKey(),null),rec=b==null||secs<b;if(rec)store.set(bestKey(),secs);
+  cells.forEach((c,i)=>{if(c.mine&&!c.flag){c.flag=true;render(i)}});flags=mines;showScore();setStatus('Cleared in '+fmt(secs));setTimeout(()=>showResult(rec?'New best! 🏆':'Field cleared! 🎉',`You found every safe square in ${fmt(secs)}.`),400)}
+let pressT=null,pressI=-1,longDone=false;
+board.addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('[data-i]');if(b&&!longDone)toggleFlag(+b.dataset.i)});
+board.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-i]');if(!b||e.button===2)return;pressI=+b.dataset.i;longDone=false;clearTimeout(pressT);if(e.pointerType!=='mouse')pressT=setTimeout(()=>{longDone=true;toggleFlag(pressI)},420)});
+board.addEventListener('pointerup',()=>clearTimeout(pressT));board.addEventListener('pointerleave',()=>clearTimeout(pressT));
+board.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(longDone){longDone=false;return}if(state==='over'||state==='won')return;
+  if(cells[i].open){chord(i);return}if(flagMode)toggleFlag(i);else open(i)});
+flagBtn.onclick=()=>{flagMode=!flagMode;flagBtn.setAttribute('aria-pressed',flagMode);flagBtn.blur();setStatus(flagMode?'Flag mode: tap squares to place flags':'Dig mode: tap squares to uncover them')};
+diffEl.addEventListener('change',()=>newGame());
+newGame();
+</script>
+</body>
+</html>
