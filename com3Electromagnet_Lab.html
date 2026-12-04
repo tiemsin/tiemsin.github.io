@@ -90,6 +90,20 @@ user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
 .qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
 .badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
 
 
 </style>
@@ -198,16 +212,20 @@ const V=makeView('cv',()=>draw()),ctx=V.ctx,pane=$('#pane'),cv=V.cv;
 const MU0=4*Math.PI*1e-7,PXCM=40;
 let mode='wire',I=4,probe=null,drag=null;
 let N=100,Ic=2,core='air',dir=1;
+let tW=0,tC=0,ringN=[],endN=[{a:-1.57,w:0},{a:-1.57,w:0}],clipShow=0,clipT=0;
+const wrapA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
+function spring(n,target,dt){const d=wrapA(target-n.a);n.w+=(d*70-n.w*8)*dt;n.a+=n.w*dt}
 let T=200,Mstr=1,mag=null,mDir=1,auto=false,autoT=0,lastX=null,emf=0,vel=0,hist=[],loopOn=false,lastTime=0;
 function bg(){const W=V.W,H=V.H,g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a2030');g.addColorStop(1,'#10141c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(169,179,194,.06)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<W;x+=PXCM){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=0;y<H;y+=PXCM){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke()}
 function needle(x,y,ang,len,a){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha=a==null?1:a;ctx.fillStyle='#d6453a';ctx.beginPath();ctx.moveTo(len,0);ctx.lineTo(0,-len*.24);ctx.lineTo(0,len*.24);ctx.fill();ctx.fillStyle='#e6ebf2';ctx.beginPath();ctx.moveTo(-len,0);ctx.lineTo(0,-len*.24);ctx.lineTo(0,len*.24);ctx.fill();ctx.restore()}
-function compassAt(x,y,ang,on){ctx.save();ctx.fillStyle='#dfe5ee';ctx.strokeStyle='#a9802f';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.fill();ctx.stroke();ctx.restore();needle(x,y,on?ang:-Math.PI/2,13,on?1:.5)}
+function compassAt(x,y,ang,on,st,dt){ctx.save();ctx.fillStyle='#dfe5ee';ctx.strokeStyle='#a9802f';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.fill();ctx.stroke();ctx.restore();const tgt=on?ang:-Math.PI/2;if(st){spring(st,tgt,dt||0);needle(x,y,st.a,13,on?1:.6)}else needle(x,y,tgt,13,on?1:.5)}
 const fmtB=t=>t>=1?t.toFixed(2)+' T':t>=1e-3?(t*1e3).toFixed(t<1e-2?2:1)+' mT':(t*1e6).toFixed(1)+' μT';
 /* ---------- straight wire ---------- */
-function drawWire(){bg();const W=V.W,H=V.H,cx=W/2,cy=H/2;if(!probe)probe={x:cx+3*PXCM,y:cy-2*PXCM};const out=I>0,mag=Math.abs(I);
+function drawWire(dt){dt=dt||0;tW+=dt*Math.abs(I)/4;bg();const W=V.W,H=V.H,cx=W/2,cy=H/2;if(!probe)probe={x:cx+3*PXCM,y:cy-2*PXCM};const out=I>0,mag=Math.abs(I);
   if(mag>0){for(let r=40;r<Math.max(W,H);r+=40){const a=Math.min(.85,(mag/10)*(60/r)*1.6+.08);ctx.strokeStyle=`rgba(232,194,106,${a})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
-      for(let k=0;k<4;k++){const th=k*Math.PI/2+r*.013,x=cx+r*Math.cos(th),y=cy+r*Math.sin(th),tx=Math.sin(th)*(out?1:-1),ty=-Math.cos(th)*(out?1:-1);ctx.globalAlpha=a;chevron(ctx,x,y,Math.atan2(ty,tx),7,'#f7e7b4');ctx.globalAlpha=1}}}
-  if($('#tRing').checked){for(let k=0;k<8;k++){const th=k*Math.PI/4,R=4*PXCM,x=cx+R*Math.cos(th),y=cy+R*Math.sin(th);compassAt(x,y,Math.atan2(-Math.cos(th)*(out?1:-1),Math.sin(th)*(out?1:-1)),mag>0)}}
+      for(let k=0;k<4;k++){const th=k*Math.PI/2+r*.013-(out?1:-1)*tW*(60/r),x=cx+r*Math.cos(th),y=cy+r*Math.sin(th),tx=Math.sin(th)*(out?1:-1),ty=-Math.cos(th)*(out?1:-1);ctx.globalAlpha=a;chevron(ctx,x,y,Math.atan2(ty,tx),7,'#f7e7b4');ctx.globalAlpha=1}}}
+  if($('#tRing').checked){for(let k=0;k<8;k++){const th=k*Math.PI/4,R=4*PXCM,x=cx+R*Math.cos(th),y=cy+R*Math.sin(th);if(!ringN[k])ringN[k]={a:-Math.PI/2+(Math.random()-.5),w:0};compassAt(x,y,Math.atan2(-Math.cos(th)*(out?1:-1),Math.sin(th)*(out?1:-1)),mag>0,ringN[k],dt)}}
+  if(mag>0){const gl=ctx.createRadialGradient(cx,cy,10,cx,cy,60);gl.addColorStop(0,`rgba(255,170,110,${.25+.15*Math.sin(tW*6)})`);gl.addColorStop(1,'rgba(255,170,110,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy,60,0,7);ctx.fill()}
   const g=ctx.createRadialGradient(cx-6,cy-6,2,cx,cy,22);g.addColorStop(0,'#ffd9c2');g.addColorStop(.5,'#e0763a');g.addColorStop(1,'#6e2a0e');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,20,0,7);ctx.fill();
   ctx.strokeStyle='#1c212b';ctx.fillStyle='#1c212b';ctx.lineWidth=4;if(mag>0){if(out){ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill()}else{ctx.beginPath();ctx.moveTo(cx-8,cy-8);ctx.lineTo(cx+8,cy+8);ctx.moveTo(cx+8,cy-8);ctx.lineTo(cx-8,cy+8);ctx.stroke()}}
   ctx.fillStyle='#cfd6df';ctx.font='600 13px system-ui';ctx.textAlign='center';ctx.fillText(mag?(out?'current OUT of screen ⊙':'current INTO screen ⊗'):'no current',cx,cy+44);
@@ -218,7 +236,7 @@ function drawWire(){bg();const W=V.W,H=V.H,cx=W/2,cy=H/2;if(!probe)probe={x:cx+3
   $('#wR').textContent=(rpx/PXCM).toFixed(1)+' cm';$('#wB').textContent=mag?fmtB(B):'0';$('#wD').textContent=mag?(out?'anticlockwise ↺':'clockwise ↻'):'—'}
 /* ---------- electromagnet ---------- */
 function coilB(){const L=0.1,Bair=MU0*N*Ic/L;if(core==='air')return Bair;return 1.6*Math.tanh(200*Bair/1.6)}
-function drawCoil(){bg();const W=V.W,H=V.H,cx=W/2,cy=H*.42,len=Math.min(W*.5,4*PXCM*2.5),rad=Math.min(H*.13,52),B=coilB(),on=Ic>0;
+function drawCoil(dt){dt=dt||0;tC+=dt*Math.min(3,Ic)/2;bg();const W=V.W,H=V.H,cx=W/2,cy=H*.42,len=Math.min(W*.5,4*PXCM*2.5),rad=Math.min(H*.13,52),B=coilB(),on=Ic>0;
   const rightN=dir>0;const strength=on?Math.min(1,Math.log10(1+B*1e4)/4.2):0;
   // field lines outside: dipole model
   if(on){const q=1,poleR={x:cx+len/2,y:cy,q:rightN?1:-1},poleL={x:cx-len/2,y:cy,q:rightN?-1:1};const P=[poleR,poleL];
@@ -226,21 +244,21 @@ function drawCoil(){bg();const W=V.W,H=V.H,cx=W/2,cy=H*.42,len=Math.min(W*.5,4*P
     const Np=rightN?poleR:poleL,Sp=rightN?poleL:poleR,nl=Math.round(6+strength*10);ctx.strokeStyle=`rgba(232,194,106,${.25+strength*.6})`;ctx.lineWidth=1.6;
     for(let k=0;k<nl*2;k++){const back=k>=nl,P0=back?Sp:Np,sd=back?-1:1;const a=((k%nl)+.5)/nl*Math.PI*2;let x=P0.x+Math.cos(a)*16,y=P0.y+Math.sin(a)*16;if(Math.abs(y-cy)<rad&&Math.abs(x-cx)<len/2)continue;const pts=[[x,y]];
       for(let i=0;i<500;i++){const[bx,by]=f(x,y),b=Math.hypot(bx,by);x+=sd*5*bx/b;y+=sd*5*by/b;pts.push([x,y]);if(x<-40||x>W+40||y<-40||y>H+40)break;if(Math.abs(y-cy)<rad*.9&&Math.abs(x-cx)<len/2-4&&i>3)break}
-      ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(const p of pts)ctx.lineTo(p[0],p[1]);ctx.stroke();if(pts.length>30){const p=pts[22],q=pts[23];chevron(ctx,p[0],p[1],Math.atan2((q[1]-p[1])*sd,(q[0]-p[0])*sd),6,'#f7e7b4')}}
-    for(let k=-2;k<=2;k++){const y=cy+k*rad*.32;arrowLine(ctx,cx-len/2+10,y,cx+len/2-10,y,`rgba(232,194,106,${.3+strength*.6})`,1.6,0);for(let s=-1;s<=1;s++)chevron(ctx,cx+s*len/4,y,rightN?0:Math.PI,6,'#f7e7b4')}}
+      ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(const p of pts)ctx.lineTo(p[0],p[1]);ctx.stroke();ctx.save();ctx.setLineDash([8,16]);ctx.lineDashOffset=-sd*tC*60;ctx.strokeStyle=`rgba(255,236,170,${.35+strength*.55})`;ctx.lineWidth=2.2;ctx.stroke();ctx.restore();if(pts.length>30){const p=pts[22],q=pts[23];chevron(ctx,p[0],p[1],Math.atan2((q[1]-p[1])*sd,(q[0]-p[0])*sd),6,'#f7e7b4')}}
+    for(let k=-2;k<=2;k++){const y=cy+k*rad*.32;arrowLine(ctx,cx-len/2+10,y,cx+len/2-10,y,`rgba(232,194,106,${.3+strength*.6})`,1.6,0);const span=len-30;for(let s=0;s<3;s++){const ph=((tC*60+s*span/3)%span),x=rightN?cx-len/2+15+ph:cx+len/2-15-ph;chevron(ctx,x,y,rightN?0:Math.PI,6,'#f7e7b4')}}}
   if(core==='iron'){const g=ctx.createLinearGradient(0,cy-rad*.6,0,cy+rad*.6);g.addColorStop(0,'#8d98aa');g.addColorStop(.5,'#4a5466');g.addColorStop(1,'#2b303b');ctx.fillStyle=g;rrect(ctx,cx-len/2-24,cy-rad*.55,len+48,rad*1.1,6);ctx.fill();ctx.fillStyle='#cfd6df';ctx.font='600 11px system-ui';ctx.textAlign='center';ctx.fillText('iron core',cx,cy+3)}
   const loops=Math.max(6,Math.min(28,Math.round(N/10)));ctx.lineWidth=Math.max(3,Math.min(7,len/loops*.45));
   for(let k=0;k<loops;k++){const x=cx-len/2+(k+.5)*len/loops;ctx.strokeStyle='rgba(176,90,40,.55)';ctx.beginPath();ctx.ellipse(x,cy,6,rad,0,-Math.PI/2,Math.PI/2,true);ctx.stroke()}
   for(let k=0;k<loops;k++){const x=cx-len/2+(k+.5)*len/loops;const g=ctx.createLinearGradient(x-6,0,x+6,0);g.addColorStop(0,'#ffd9c2');g.addColorStop(.5,'#e0763a');g.addColorStop(1,'#8a3a14');ctx.strokeStyle=g;ctx.beginPath();ctx.ellipse(x,cy,6,rad,0,-Math.PI/2,Math.PI/2);ctx.stroke()}
-  if(on){const up=dir>0;for(let k=0;k<loops;k+=Math.max(1,Math.floor(loops/5))){const x=cx-len/2+(k+.5)*len/loops+6;chevron(ctx,x+2,cy,up?Math.PI/2:-Math.PI/2,6,'#fff6d6')}}
+  if(on){const up=dir>0,span=rad*1.7;for(let k=0;k<loops;k+=Math.max(1,Math.floor(loops/6))){const x=cx-len/2+(k+.5)*len/loops+6;for(let j=0;j<2;j++){const ph=(tC*80+j*span/2+k*7)%span;const y=up?cy-span/2+ph:cy+span/2-ph;chevron(ctx,x+2,y,up?Math.PI/2:-Math.PI/2,6,'#fff6d6')}}}
   ctx.font='800 26px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
   if(on){ctx.fillStyle=rightN?'#ff8a7d':'#8fb0ff';ctx.fillText(rightN?'N':'S',cx+len/2+42,cy);ctx.fillStyle=rightN?'#8fb0ff':'#ff8a7d';ctx.fillText(rightN?'S':'N',cx-len/2-42,cy)}
   const by=cy+rad+46;ctx.strokeStyle='#cfd6df';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx-len/2+6,cy+rad);ctx.lineTo(cx-len/2+6,by);ctx.lineTo(cx-30,by);ctx.moveTo(cx+30,by);ctx.lineTo(cx+len/2-6,by);ctx.lineTo(cx+len/2-6,cy+rad);ctx.stroke();
   ctx.fillStyle='#1c212b';ctx.fillRect(cx-30,by-18,60,36);const lp=dir>0;ctx.strokeStyle='#e8c26a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx-8,by-16);ctx.lineTo(cx-8,by+16);ctx.stroke();ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx+8,by-9);ctx.lineTo(cx+8,by+9);ctx.stroke();
   ctx.fillStyle='#cfd6df';ctx.font='700 12px system-ui';ctx.fillText(lp?'+':'−',cx-20,by-22);ctx.fillText(lp?'−':'+',cx+20,by-22);ctx.font='600 12px system-ui';ctx.fillText(on?Ic.toFixed(1)+' A':'switched off',cx,by+32);
-  const clips=on?Math.min(20,Math.floor(B*1e3/3)):0,px=cx+len/2+(core==='iron'?24:4);for(let i=0;i<clips;i++){const y=cy+rad*.4+i*13,sway=Math.sin(i*.9)*3;ctx.strokeStyle='#c9d1dc';ctx.lineWidth=2;rrect(ctx,px-5+sway,y,10,15,4);ctx.stroke()}
-  if(!clips){ctx.strokeStyle='#8d98aa';ctx.lineWidth=2;for(let i=0;i<8;i++){rrect(ctx,px-30+i*9,H-26-(i%2)*4,10,15,4);ctx.stroke()}}
-  compassAt(cx+len/2+110,cy,on?(rightN?0:Math.PI):0,on);compassAt(cx-len/2-110,cy,on?(rightN?0:Math.PI):0,on);
+  const clips=on?Math.min(20,Math.floor(B*1e3/3)):0,px=cx+len/2+(core==='iron'?24:4);clipT+=dt;if(clipT>.09){clipT=0;if(clipShow<clips)clipShow++;else if(clipShow>clips)clipShow--}for(let i=0;i<clipShow;i++){const y=cy+rad*.4+i*13,sway=Math.sin(i*.9)*3;ctx.strokeStyle='#c9d1dc';ctx.lineWidth=2;rrect(ctx,px-5+sway,y,10,15,4);ctx.stroke()}
+  if(clipShow<1){ctx.strokeStyle='#8d98aa';ctx.lineWidth=2;for(let i=0;i<8;i++){rrect(ctx,px-30+i*9,H-26-(i%2)*4,10,15,4);ctx.stroke()}}
+  compassAt(cx+len/2+110,cy,on?(rightN?0:Math.PI):0,on,endN[0],dt);compassAt(cx-len/2-110,cy,on?(rightN?0:Math.PI):0,on,endN[1],dt);
   $('#cB').textContent=on?fmtB(B):'0 (switched off)';$('#cP').textContent=on?(rightN?'North pole':'South pole'):'not a magnet';$('#cK').textContent=clips}
 /* ---------- induction ---------- */
 function indGeom(){const W=V.W,H=V.H;return{cx:W*.58,cy:H*.4,len:Math.min(W*.22,160),rad:Math.min(H*.16,70),gx:W*.83,gy:H*.15}}
@@ -269,10 +287,10 @@ function drawInd(){bg();const W=V.W,H=V.H,g=indGeom();if(!mag)mag={x:W*.18};cons
   const facing=leftOf?(mDir>0?'N':'S'):(mDir>0?'S':'N');let txt='—';
   if(!inCoil&&(approach||leave)&&leftOf){txt=approach?`${facing} — repels the approaching ${facing} pole`:`${facing==='N'?'S':'N'} — attracts the leaving ${facing} pole`}else if(Math.abs(vel)>8)txt='current flows · opposing the motion';else txt='no change → no current';$('#iP').textContent=txt}
 /* ---------- loop / input ---------- */
-function frame(t){if(!loopOn)return;const dt=lastTime?Math.min(.05,(t-lastTime)/1000):0;lastTime=t;stepInd(dt);drawInd();requestAnimationFrame(frame)}
+function frame(t){if(!loopOn)return;const dt=lastTime?Math.min(.05,(t-lastTime)/1000):0;lastTime=t;if(mode==='ind'){stepInd(dt);drawInd()}else if(mode==='wire')drawWire(dt);else if(mode==='coil')drawCoil(dt);requestAnimationFrame(frame)}
 function startLoop(){if(loopOn)return;loopOn=true;lastTime=0;requestAnimationFrame(frame)}
 function stopLoop(){loopOn=false}
-function draw(){if(mode==='wire')drawWire();else if(mode==='coil')drawCoil();else if(mode==='ind'&&!loopOn)drawInd()}
+function draw(){if(loopOn)return;if(mode==='wire')drawWire();else if(mode==='coil')drawCoil();else if(mode==='ind')drawInd()}
 cv.addEventListener('pointerdown',e=>{const p=V.pos(e);cv.setPointerCapture(e.pointerId);if(mode==='wire'){probe=p;drag='probe';draw()}
   else if(mode==='ind'){const g=indGeom();if(mag&&Math.abs(p.x-mag.x)<90&&Math.abs(p.y-g.cy)<40){drag={t:'mag',ox:p.x-mag.x};auto=false;$('#auto').textContent='▶ Auto move'}}});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const p=V.pos(e);if(drag==='probe'){probe=p;draw()}else if(drag.t==='mag'){mag.x=Math.max(60,Math.min(V.W-60,p.x-drag.ox))}});
@@ -306,13 +324,13 @@ const QUIZ=[
  {q:'The unit of magnetic field strength (magnetic flux density) is the…',a:['tesla (T)','volt (V)','newton (N)','ampere (A)'],why:'Magnetic flux density B is measured in teslas.'},
  {q:'Inside a long current-carrying coil (solenoid), the magnetic field is…',a:['strong and nearly uniform','zero','strongest at the very centre of each wire','pointing randomly'],why:'The fields from all the turns add up to a strong, nearly uniform field inside.'}];
 function setMode(m){mode=m;showSide(m);const isQuiz=m==='quiz';pane.hidden=!isQuiz;cv.style.visibility=isQuiz?'hidden':'visible';stopLoop();
-  if(m==='wire'){setStatus('Change the current · drag the probe to measure B');draw()}
-  if(m==='coil'){setStatus('Change turns, current and core — how many clips can it lift?');draw()}
+  if(m==='wire'){setStatus('Change the current · drag the probe to measure B');startLoop()}
+  if(m==='coil'){setStatus('Change turns, current and core — how many clips can it lift?');startLoop()}
   if(m==='ind'){setStatus('Drag the magnet through the coil — or press Auto move');hist=[];startLoop()}
   if(isQuiz){setStatus('Electromagnetism quiz');runQuiz(pane,QUIZ,8,'em_quiz','Electromagnetism quiz')}}
 setModes(setMode);
 function newGame(){if(mode==='wire'){probe=null;I=4;$('#sI').value=4;$('#sI').oninput({target:$('#sI')})}else if(mode==='coil'){N=100;Ic=2;core='air';dir=1;$('#sN').value=100;$('#sC').value=2;$('#core').value='air';$('#vN').textContent=100;$('#vC').textContent='2.0 A';draw()}else if(mode==='ind'){mag=null;lastX=null;auto=false;$('#auto').textContent='▶ Auto move';hist=[];emf=0;vel=0}else setMode('quiz')}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();else if(mode==='ind')startLoop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();else if(mode!=='quiz')startLoop()});
 setMode('wire');
 </script>
 </body>

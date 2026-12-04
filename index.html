@@ -242,6 +242,13 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
 .icon-btn:hover{border-color:var(--gold);color:var(--gold-hi)}
 .modal-frame{position:relative;width:100%;aspect-ratio:16/10;max-height:68vh;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .modal-frame iframe{width:100%;height:100%;border:0;display:block}
+.modal-frame:fullscreen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border:0;border-radius:0}
+.modal-frame:-webkit-full-screen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border:0;border-radius:0}
+.modal-frame.pseudo-fs{position:fixed;inset:0;z-index:500;width:100vw;height:100vh;height:100dvh;max-height:none;aspect-ratio:auto;border:0;border-radius:0}
+.fs-exit{position:absolute;bottom:14px;right:14px;z-index:5;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(232,194,106,.7);background:rgba(16,19,26,.88);color:#f7e7b4;font:700 14px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fs-exit:hover{background:rgba(232,194,106,.25)}
+.modal-frame:fullscreen .fs-exit,.modal-frame:-webkit-full-screen .fs-exit,.modal-frame.pseudo-fs .fs-exit{display:inline-flex}
+.fs-exit.dim{opacity:.35}.fs-exit.dim:hover,.fs-exit.dim:focus{opacity:1}
 .modal-controls{margin-top:10px;font-size:13px;color:var(--muted)}
 .modal .ad-slot{margin:14px 0 0}
 .modal-frame.tall{max-height:76vh}
@@ -838,6 +845,10 @@ a.card:hover{text-decoration:none}
       f.setAttribute("referrerpolicy", "same-origin");
       f.addEventListener("load", function () { try { f.focus(); if (f.contentWindow) f.contentWindow.focus(); } catch (e) {} });
       modalFrame.appendChild(f);
+      var ex = document.createElement("button");
+      ex.type = "button"; ex.className = "fs-exit"; ex.id = "fs-exit";
+      ex.setAttribute("aria-label", "Exit full screen"); ex.textContent = "✕ Exit full screen";
+      modalFrame.appendChild(ex);
       modalInfo.innerHTML = infoHTML(g);
       modal.hidden = false;
       fillAds(modal);
@@ -848,16 +859,49 @@ a.card:hover{text-decoration:none}
     }
     function closeGame(fromHistory) {
       if (modal.hidden) return;
+      exitFullscreen();
       modal.hidden = true; modalFrame.innerHTML = ""; current = null;
       document.body.style.overflow = "";
       if (!fromHistory && location.hash.indexOf("#play-") === 0) { try { history.replaceState(null, "", "#" + state.tab); } catch (e) {} }
       renderSidebar();
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
-    function fullscreen() {
-      var f = modalFrame.querySelector("iframe"); if (!f) return;
-      var req = f.requestFullscreen || f.webkitRequestFullscreen; if (req) req.call(f);
+    /* Full screen: the whole player box goes full screen (not just the game),
+       so the "✕ Exit full screen" button inside it stays visible. Phones that
+       can't do real full screen (iPhone) get a screen-filling view instead. */
+    function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+    function isFullscreen() { return fsElement() === modalFrame || modalFrame.classList.contains("pseudo-fs"); }
+    function focusGame() { var f = modalFrame.querySelector("iframe"); try { if (f) { f.focus(); if (f.contentWindow) f.contentWindow.focus(); } } catch (e) {} }
+    var dimTimer;
+    function wakeExitButton() {
+      var b = $("fs-exit"); if (!b) return;
+      b.classList.remove("dim"); clearTimeout(dimTimer);
+      dimTimer = setTimeout(function () { b.classList.add("dim"); }, 3000);
     }
+    function fullscreen() {
+      if (!modalFrame.querySelector("iframe")) return;
+      if (isFullscreen()) { exitFullscreen(); return; }
+      var req = modalFrame.requestFullscreen || modalFrame.webkitRequestFullscreen;
+      var fallback = function () { modalFrame.classList.add("pseudo-fs"); document.body.style.overflow = "hidden"; wakeExitButton(); focusGame(); };
+      if (req) {
+        try { var pr = req.call(modalFrame); if (pr && pr.catch) pr.catch(fallback); }
+        catch (e) { fallback(); }
+      } else fallback();
+      wakeExitButton(); setTimeout(focusGame, 150);
+    }
+    function exitFullscreen() {
+      modalFrame.classList.remove("pseudo-fs");
+      if (fsElement()) {
+        try {
+          if (document.exitFullscreen) { var pr = document.exitFullscreen(); if (pr && pr.catch) pr.catch(function () {}); }
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } catch (e) {}
+      }
+      setTimeout(focusGame, 150);
+    }
+    document.addEventListener("fullscreenchange", function () { if (fsElement()) wakeExitButton(); });
+    document.addEventListener("webkitfullscreenchange", function () { if (fsElement()) wakeExitButton(); });
+    modalFrame.addEventListener("pointermove", function () { if (isFullscreen()) wakeExitButton(); });
     function share(id) {
       var g = byId(id); if (!g) return;
       var url = SITE_URL + "#play-" + g.id;
@@ -1021,11 +1065,12 @@ a.card:hover{text-decoration:none}
       if (go) { e.preventDefault(); setTab(go.getAttribute("data-goto") || go.getAttribute("data-nav"), { scroll: true }); return; }
       var chip = e.target.closest("[data-genre]");
       if (chip) { state.genre = chip.getAttribute("data-genre"); renderFilters(); renderGrid(); return; }
+      if (e.target.closest("#fs-exit")) { exitFullscreen(); return; }
       if (e.target === modal || e.target.closest("#modal-close")) closeGame();
       if (e.target.closest("#modal-full")) fullscreen();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeGame();
+      if (e.key === "Escape") { if (modalFrame.classList.contains("pseudo-fs")) { exitFullscreen(); return; } closeGame(); }
       var t = e.target.closest && e.target.closest("[role=tab]");
       if (t && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
         var keys = Object.keys(SECTIONS), i = keys.indexOf(state.tab);

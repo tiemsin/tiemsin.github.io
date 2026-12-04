@@ -90,6 +90,20 @@ user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
 .qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
 .badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
 
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .item{background:#1c212b;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
@@ -101,6 +115,11 @@ user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .item.ok{border-color:#7fd19b;background:rgba(127,209,155,.08)}
 .item.no{border-color:#e0763a;background:rgba(224,118,58,.08)}
 .item .res{font-size:12.5px;color:#cfd6df;line-height:1.4}
+.item{animation:popIn .35s ease both}
+.item.hit.ok{animation:bounce .55s ease}
+.item.hit.no{animation:shake .4s ease}
+.item.hit.ok .em{animation:pull .6s ease}
+@keyframes pull{40%{transform:translateY(-8px) rotate(-12deg)}100%{transform:none}}
 .sorthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
 .sorthead h2{margin:0;font-size:19px}
 </style>
@@ -190,7 +209,7 @@ $('#ov-btn').onclick=hideResult;$('#ov-close').style.display='none';
 document.head.insertAdjacentHTML('beforeend','<style>.side>div{display:flex;flex-direction:column;gap:12px}.side>div[hidden]{display:none}</style>');
 function rrect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
 
-const V=makeView('cv',()=>{clampAll();draw()}),ctx=V.ctx,pane=$('#pane');
+const V=makeView('cv',()=>{clampAll();markDirty();draw()}),ctx=V.ctx,pane=$('#pane');
 let mags=[],sel=0,strength=1,probe={x:0,y:0},drag=null,mode='field',filings=[],inited=false;
 const N_COL='#d6453a',S_COL='#3d6fd6';
 function mk(x,y,ang){return{x,y,ang,len:150,w:40}}
@@ -199,19 +218,27 @@ function fieldAt(x,y,skip){let bx=0,by=0;for(const m of mags){if(m===skip)contin
 function inside(m,x,y,pad){const c=Math.cos(-m.ang),s=Math.sin(-m.ang),dx=x-m.x,dy=y-m.y,u=dx*c-dy*s,v=dx*s+dy*c;return Math.abs(u)<=m.len/2+(pad||0)&&Math.abs(v)<=m.w/2+(pad||0)}
 const inAny=(x,y,pad)=>mags.some(m=>inside(m,x,y,pad));
 function initLayout(){if(inited||V.W<50)return;inited=true;mags=[mk(V.W/2,V.H/2,0)];probe={x:V.W/2,y:V.H/2-110};makeFilings()}
-function clampAll(){initLayout();for(const m of mags){m.x=Math.max(40,Math.min(V.W-40,m.x));m.y=Math.max(30,Math.min(V.H-30,m.y))}probe.x=Math.max(30,Math.min(V.W-30,probe.x));probe.y=Math.max(30,Math.min(V.H-30,probe.y));makeFilings()}
+function clampAll(){initLayout();dirty=true;for(const m of mags){m.x=Math.max(40,Math.min(V.W-40,m.x));m.y=Math.max(30,Math.min(V.H-30,m.y))}probe.x=Math.max(30,Math.min(V.W-30,probe.x));probe.y=Math.max(30,Math.min(V.H-30,probe.y));makeFilings()}
 function makeFilings(){filings=[];const n=Math.round(V.W*V.H/240);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=0;i<n;i++)filings.push([rnd()*V.W,rnd()*V.H,rnd()])}
 function trace(x,y,dir){const pts=[[x,y]];let end='out';for(let i=0;i<700;i++){let[bx,by]=fieldAt(x,y);let b=Math.hypot(bx,by);if(b<1e-4){end='weak';break}
     const mx=x+dir*2.5*bx/b,my=y+dir*2.5*by/b;[bx,by]=fieldAt(mx,my);b=Math.hypot(bx,by);if(b<1e-4)break;x+=dir*5*bx/b;y+=dir*5*by/b;pts.push([x,y]);
     if(x<-60||y<-60||x>V.W+60||y>V.H+60){end='out';break}
     if(i>2&&inAny(x,y,-2)){end='body';break}}
   return{pts,end}}
-function drawLine(l,col){const p=l.pts;if(p.length<3)return;ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(const q of p)ctx.lineTo(q[0],q[1]);ctx.stroke();
-  let acc=0;for(let i=1;i<p.length-1;i++){acc+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(acc>80){acc=0;const a=Math.atan2(p[i+1][1]-p[i][1],p[i+1][0]-p[i][0])*(l.rev?-1:1)+(l.rev?Math.PI:0);chevron(ctx,p[i][0],p[i][1],l.rev?Math.atan2(p[i-1][1]-p[i][1],p[i-1][0]-p[i][0]):Math.atan2(p[i+1][1]-p[i][1],p[i+1][0]-p[i][0]),6,col)}}}
 function fieldLines(){const lines=[];for(const m of mags){const[pN,pS]=poles(m);
     for(let k=0;k<18;k++){const a=k/18*Math.PI*2,sx=pN.x+Math.cos(a)*14,sy=pN.y+Math.sin(a)*14;if(inside(m,sx,sy,-1))continue;lines.push(trace(sx,sy,1))}
     for(let k=0;k<18;k++){const a=k/18*Math.PI*2+.17,sx=pS.x+Math.cos(a)*14,sy=pS.y+Math.sin(a)*14;if(inside(m,sx,sy,-1))continue;const l=trace(sx,sy,-1);if(l.end==='out'){l.rev=true;lines.push(l)}}}
+  for(const l of lines){const p=l.pts,path=new Path2D();path.moveTo(p[0][0],p[0][1]);for(const q of p)path.lineTo(q[0],q[1]);l.path=path;l.marks=[];let acc=0;
+    for(let i=1;i<p.length-1;i++){acc+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(acc>80){acc=0;l.marks.push([p[i][0],p[i][1],l.rev?Math.atan2(p[i-1][1]-p[i][1],p[i-1][0]-p[i][0]):Math.atan2(p[i+1][1]-p[i][1],p[i+1][0]-p[i][0])])}}}
   return lines}
+let dirty=true,cache={lines:[],fil:null},needles={},probeN={a:-1.2,w:0},t=0,loopOn=false,lastT=0;
+function markDirty(){dirty=true}
+function compute(){cache.lines=mags.length?fieldLines():[];
+  const off=document.createElement('canvas'),d=Math.min(window.devicePixelRatio||1,2);off.width=Math.max(1,V.W*d);off.height=Math.max(1,V.H*d);const o=off.getContext('2d');o.setTransform(d,0,0,d,0,0);o.lineWidth=1.3;
+  if(mags.length)for(const[x,y,r]of filings){if(inAny(x,y,4))continue;const[bx,by]=fieldAt(x,y),b=Math.hypot(bx,by);const a=Math.min(.85,Math.log10(1+b*8)*.75);if(a<.05)continue;const l=3+r*3,ux=bx/b*l,uy=by/b*l;o.strokeStyle=`rgba(207,214,223,${a})`;o.beginPath();o.moveTo(x-ux,y-uy);o.lineTo(x+ux,y+uy);o.stroke()}
+  cache.fil=off;dirty=false}
+const wrapA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
+function spring(n,target,dt){const d=wrapA(target-n.a);n.w+=(d*70-n.w*8)*dt;n.a+=n.w*dt}
 function needle(x,y,ang,len,alpha){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha=alpha;ctx.fillStyle=N_COL;ctx.beginPath();ctx.moveTo(len,0);ctx.lineTo(0,-len*.22);ctx.lineTo(0,len*.22);ctx.fill();ctx.fillStyle='#e6ebf2';ctx.beginPath();ctx.moveTo(-len,0);ctx.lineTo(0,-len*.22);ctx.lineTo(0,len*.22);ctx.fill();ctx.restore()}
 function drawMagnet(m,i){ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.ang);const L=m.len,Wd=m.w;
   ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=12;ctx.shadowOffsetY=5;
@@ -219,25 +246,31 @@ function drawMagnet(m,i){ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.ang);con
   g=ctx.createLinearGradient(0,-Wd/2,0,Wd/2);g.addColorStop(0,'#8fb0ff');g.addColorStop(.5,S_COL);g.addColorStop(1,'#1d3a80');ctx.fillStyle=g;rrect(ctx,-L/2,-Wd/2,L/2,Wd,[8,0,0,8]);ctx.fill();ctx.shadowColor='transparent';
   if(i===sel){ctx.strokeStyle='#f7e7b4';ctx.lineWidth=3;rrect(ctx,-L/2-3,-Wd/2-3,L+6,Wd+6,10);ctx.stroke()}
   ctx.fillStyle='#fff';ctx.font='800 22px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.save();ctx.translate(L/4,0);ctx.rotate(-m.ang);ctx.fillText('N',0,1);ctx.restore();ctx.save();ctx.translate(-L/4,0);ctx.rotate(-m.ang);ctx.fillText('S',0,1);ctx.restore();
-  ctx.fillStyle='#1c212b';ctx.strokeStyle='#e8c26a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(L/2+20,0,11,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#f7e7b4';ctx.font='700 13px system-ui';ctx.save();ctx.translate(L/2+20,0);ctx.rotate(-m.ang);ctx.fillText('↻',0,1);ctx.restore();ctx.restore()}
+  const pulse=i===sel?1+Math.sin(t*4)*.08:1;ctx.fillStyle='#1c212b';ctx.strokeStyle='#e8c26a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(L/2+20,0,11*pulse,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#f7e7b4';ctx.font='700 13px system-ui';ctx.save();ctx.translate(L/2+20,0);ctx.rotate(-m.ang);ctx.fillText('↻',0,1);ctx.restore();ctx.restore()}
 function interaction(){if(mags.length<2)return null;const a=mags[0],b=mags[1];let fx=0,fy=0;for(const p of poles(b)){const[bx,by]=fieldAt(p.x,p.y,b);fx+=p.q*bx;fy+=p.q*by}
   const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||1,along=(fx*dx+fy*dy)/d;return{along,fx,fy,mag:Math.hypot(fx,fy)}}
-function draw(){if(!inited)return;const W=V.W,H=V.H;const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a2030');g.addColorStop(1,'#10141c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+function draw(dt){if(!inited)return;dt=dt||0;t+=dt;if(dirty)compute();const W=V.W,H=V.H;const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a2030');g.addColorStop(1,'#10141c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(169,179,194,.06)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<W;x+=40){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=0;y<H;y+=40){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
   if(!mags.length){ctx.fillStyle='#9aa3b2';ctx.font='600 16px system-ui';ctx.textAlign='center';ctx.fillText('Add a magnet to begin',W/2,H/2);return}
-  if($('#tFil').checked){ctx.lineWidth=1.3;for(const[x,y,r]of filings){if(inAny(x,y,4))continue;const[bx,by]=fieldAt(x,y),b=Math.hypot(bx,by);const a=Math.min(.85,Math.log10(1+b*8)*.75);if(a<.05)continue;const l=3+r*3,ux=bx/b*l,uy=by/b*l;ctx.strokeStyle=`rgba(207,214,223,${a})`;ctx.beginPath();ctx.moveTo(x-ux,y-uy);ctx.lineTo(x+ux,y+uy);ctx.stroke()}}
-  if($('#tLines').checked){for(const l of fieldLines())drawLine(l,'rgba(232,194,106,.75)')}
-  if($('#tComp').checked){for(let y=28;y<H;y+=48)for(let x=28;x<W;x+=48){if(inAny(x,y,14))continue;const[bx,by]=fieldAt(x,y),b=Math.hypot(bx,by);needle(x,y,Math.atan2(by,bx),12,Math.min(1,.25+Math.log10(1+b*20)*.5))}}
+  if($('#tFil').checked&&cache.fil)ctx.drawImage(cache.fil,0,0,W,H);
+  if($('#tLines').checked){ctx.lineWidth=1.6;for(const l of cache.lines){ctx.setLineDash([]);ctx.strokeStyle='rgba(232,194,106,.38)';ctx.stroke(l.path);
+      ctx.setLineDash([10,16]);ctx.lineDashOffset=(l.rev?1:-1)*t*40;ctx.strokeStyle='rgba(255,236,170,.95)';ctx.lineWidth=2.2;ctx.stroke(l.path);ctx.lineWidth=1.6;
+      for(const[x,y,a]of l.marks)chevron(ctx,x,y,a,6,'rgba(247,231,180,.9)')}ctx.setLineDash([])}
+  if($('#tComp').checked){for(let y=28;y<H;y+=48)for(let x=28;x<W;x+=48){if(inAny(x,y,14))continue;const[bx,by]=fieldAt(x,y),b=Math.hypot(bx,by);const key=x+','+y;const n=needles[key]||(needles[key]={a:Math.random()*6.28,w:0});spring(n,Math.atan2(by,bx),dt);needle(x,y,n.a,12,Math.min(1,.25+Math.log10(1+b*20)*.5))}}
   mags.forEach(drawMagnet);
   const it=interaction();if(it){const a=mags[0],b=mags[1],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;const at=it.along>0;ctx.fillStyle=at?'#7fd19b':'#ff9a7a';ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.fillText(at?'ATTRACT':'REPEL',mx,my-30);
-    const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,s=at?1:-1;if(it.mag>0.02){arrowLine(ctx,b.x,b.y,b.x+ux*s*40,b.y+uy*s*40,at?'#7fd19b':'#ff9a7a',4);arrowLine(ctx,a.x,a.y,a.x-ux*s*40,a.y-uy*s*40,at?'#7fd19b':'#ff9a7a',4)}}
+    const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,s=at?1:-1,L=34+Math.sin(t*5)*8;if(it.mag>0.02){arrowLine(ctx,b.x,b.y,b.x+ux*s*L,b.y+uy*s*L,at?'#7fd19b':'#ff9a7a',4);arrowLine(ctx,a.x,a.y,a.x-ux*s*L,a.y-uy*s*L,at?'#7fd19b':'#ff9a7a',4)}}
   const[bx,by]=fieldAt(probe.x,probe.y),b=Math.hypot(bx,by);
   ctx.save();ctx.translate(probe.x,probe.y);ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=10;ctx.fillStyle='#e6ebf2';ctx.beginPath();ctx.arc(0,0,28,0,7);ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='#a9802f';ctx.lineWidth=4;ctx.stroke();
   ctx.fillStyle='#1c212b';ctx.font='700 9px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('N',0,-20);ctx.fillText('S',0,20);ctx.fillText('E',20,0);ctx.fillText('W',-20,0);ctx.restore();
-  if(!inAny(probe.x,probe.y,0))needle(probe.x,probe.y,Math.atan2(by,bx),22,1);
-  $('#rB').textContent=inAny(probe.x,probe.y,0)?'inside magnet':(b*100).toFixed(1)+' units';
+  const inMag=inAny(probe.x,probe.y,0);if(!inMag){spring(probeN,Math.atan2(by,bx),dt);needle(probe.x,probe.y,probeN.a,22,1)}
+  $('#rB').textContent=inMag?'inside magnet':(b*100).toFixed(1)+' units';
   let deg=(-Math.atan2(by,bx)*180/Math.PI+360)%360;$('#rD').textContent=b>1e-4?Math.round(deg)+'° '+['→','↗','↑','↖','←','↙','↓','↘'][Math.round(deg/45)%8]:'—';
   $('#rI').textContent=it?(it.along>0?'Attract 🤝':'Repel ↔'):'Add another to compare'}
+function frame(ts){if(!loopOn)return;const dt=lastT?Math.min(.05,(ts-lastT)/1000):0;lastT=ts;draw(dt);requestAnimationFrame(frame)}
+function startLoop(){if(loopOn)return;loopOn=true;lastT=0;requestAnimationFrame(frame)}
+function stopLoop(){loopOn=false}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();else if(mode==='field')startLoop()});
 /* interaction */
 const cv=V.cv;
 cv.addEventListener('pointerdown',e=>{if(mode!=='field')return;const p=V.pos(e);cv.setPointerCapture(e.pointerId);
@@ -247,18 +280,18 @@ cv.addEventListener('pointerdown',e=>{if(mode!=='field')return;const p=V.pos(e);
   probe.x=p.x;probe.y=p.y;drag={t:'probe'};draw()});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const p=V.pos(e);if(drag.t==='probe'){probe.x=p.x;probe.y=p.y}else if(drag.t==='move'){drag.m.x=p.x-drag.ox;drag.m.y=p.y-drag.oy}else{drag.m.ang=Math.atan2(p.y-drag.m.y,p.x-drag.m.x);if(!e.shiftKey){const s=Math.PI/12;drag.m.ang=Math.round(drag.m.ang/s)*s}}clampAll();draw()});
 cv.addEventListener('pointerup',()=>{drag=null});
-['tLines','tComp','tFil'].forEach(id=>$('#'+id).onchange=draw);
-$('#sS').oninput=e=>{strength=+e.target.value;$('#vS').textContent=strength.toFixed(1)+'×';draw()};
+['tLines','tComp','tFil'].forEach(id=>$('#'+id).onchange=()=>draw());
+$('#sS').oninput=e=>{strength=+e.target.value;$('#vS').textContent=strength.toFixed(1)+'×';markDirty()};
 $('#add').onclick=()=>{if(mags.length>=3){setStatus('Up to 3 magnets at a time');return}const y=mags.length===1?Math.min(V.H-50,mags[0].y+120):V.H/2-120;mags.push(mk(V.W/2+(mags.length===1?0:-60),y,0));sel=mags.length-1;clampAll();draw()};
-$('#flip').onclick=()=>{if(mags[sel]){mags[sel].ang+=Math.PI;draw()}};
-$('#del').onclick=()=>{if(mags.length){mags.splice(sel,1);sel=Math.max(0,mags.length-1);draw()}};
+$('#flip').onclick=()=>{if(mags[sel]){mags[sel].ang+=Math.PI;markDirty()}};
+$('#del').onclick=()=>{if(mags.length){mags.splice(sel,1);sel=Math.max(0,mags.length-1);markDirty()}};
 /* Magnetic or not? */
 const ITEMS=[['📎','Steel paper clip',1,'Steel is mostly iron, so it is attracted to a magnet.'],['🔩','Iron nail',1,'Iron is the most common magnetic metal.'],['🥫','Steel food can',1,'Most food cans are steel (iron) with a thin coating of tin.'],['🥤','Aluminium drink can',0,'Aluminium is a metal, but it is not magnetic.'],['🪙','Copper coin',0,'Copper is not a magnetic metal.'],['💍','Gold ring',0,'Gold is not magnetic.'],['🥄','Pure silver spoon',0,'Pure silver is not magnetic.'],['🔑','Brass key',0,'Brass is made of copper and zinc — neither is magnetic.'],['✂️','Steel scissors',1,'Ordinary scissors are made of steel, which contains iron.'],['⚙️','Nickel washer',1,'Nickel is magnetic — along with iron and cobalt.'],['🔵','Cobalt disc',1,'Cobalt is magnetic and is used to make strong magnets.'],['📏','Plastic ruler',0,'Plastics are not magnetic.'],['🪵','Wooden block',0,'Wood is not magnetic.'],['🔮','Glass marble',0,'Glass is not magnetic.'],['📄','Sheet of paper',0,'Paper is not magnetic — but a magnetic field passes right through it!'],['🧲','Iron filings',1,'Tiny pieces of iron — they line up along magnetic field lines.']];
-let sortAns={};
+let sortAns={},lastHit=-1;
 function renderSort(){const done=Object.keys(sortAns).length,right=Object.values(sortAns).filter(Boolean).length;$('#sA').textContent=done+' / '+ITEMS.length;$('#sC').textContent=right;
   pane.innerHTML=`<div class="sorthead"><h2>Is it attracted to a magnet?</h2><span class="explain" style="padding:6px 10px">Correct: <b>${right}</b> of ${done}</span></div><div class="items">`+ITEMS.map((it,i)=>{const a=sortAns[i];const st=a==null?'':(a?'ok':'no');
-    return `<div class="item ${st}"><div class="em">${it[0]}</div><div class="nm">${escH(it[1])}</div>`+(a==null?`<div class="bt"><button data-i="${i}" data-v="1">🧲 Magnetic</button><button data-i="${i}" data-v="0">🚫 Not magnetic</button></div>`:`<div class="res"><b>${it[2]?'Magnetic':'Not magnetic'}</b> ${a?'✓':'✗'}<br>${escH(it[3])}</div>`)+`</div>`}).join('')+`</div>`;
-  pane.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sortAns[i]=(+b.dataset.v===ITEMS[i][2]);renderSort();if(Object.keys(sortAns).length===ITEMS.length){const r=Object.values(sortAns).filter(Boolean).length;showResult(r===ITEMS.length?'All correct! 🏆':'Sorting complete',`You classified ${r} of ${ITEMS.length} objects correctly.`)}})}
+    return `<div class="item ${st}${i===lastHit?' hit':''}" style="animation-delay:${a==null&&lastHit<0?i*0.03:0}s"><div class="em">${it[0]}</div><div class="nm">${escH(it[1])}</div>`+(a==null?`<div class="bt"><button data-i="${i}" data-v="1">🧲 Magnetic</button><button data-i="${i}" data-v="0">🚫 Not magnetic</button></div>`:`<div class="res"><b>${it[2]?'Magnetic':'Not magnetic'}</b> ${a?'✓':'✗'}<br>${escH(it[3])}</div>`)+`</div>`}).join('')+`</div>`;
+  pane.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sortAns[i]=(+b.dataset.v===ITEMS[i][2]);lastHit=i;renderSort();if(Object.keys(sortAns).length===ITEMS.length){const r=Object.values(sortAns).filter(Boolean).length;showResult(r===ITEMS.length?'All correct! 🏆':'Sorting complete',`You classified ${r} of ${ITEMS.length} objects correctly.`)}})}
 /* Quiz */
 const QUIZ=[
  {q:'Which pair of poles will attract each other?',a:['North and south','North and north','South and south','Any two poles'],why:'Unlike poles attract; like poles (N–N or S–S) repel.'},
@@ -278,13 +311,13 @@ const QUIZ=[
  {q:'Which object would NOT be picked up by a magnet?',a:['An aluminium can','A steel paper clip','An iron nail','A steel food can'],why:'Aluminium is not magnetic, even though it is a metal.'},
  {q:'The Earth behaves as if it has…',a:['a giant bar magnet inside it','no magnetic field','only a north pole','an electric charge only'],why:"Earth's magnetic field is shaped much like that of a huge bar magnet."}];
 /* modes */
-function setMode(m){mode=m;showSide(m);const isField=m==='field';pane.hidden=isField;cv.style.visibility=isField?'visible':'hidden';
+function setMode(m){mode=m;showSide(m);const isField=m==='field';pane.hidden=isField;cv.style.visibility=isField?'visible':'hidden';if(isField)startLoop();else stopLoop();
   if(m==='field'){setStatus('Drag magnets · ↻ to rotate · drag the compass');draw()}
   if(m==='sort'){setStatus('Predict: is each object magnetic?');renderSort()}
   if(m==='quiz'){setStatus('Magnetism quiz');runQuiz(pane,QUIZ,8,'ml_quiz','Magnetism quiz')}}
 setModes(setMode);
-function newGame(){if(mode==='field'){inited=false;strength=1;$('#sS').value=1;$('#vS').textContent='1.0×';sel=0;initLayout();clampAll();draw()}else if(mode==='sort'){sortAns={};renderSort()}else setMode('quiz')}
-initLayout();setMode('field');
+function newGame(){if(mode==='sort')lastHit=-1;if(mode==='field'){needles={};inited=false;strength=1;$('#sS').value=1;$('#vS').textContent='1.0×';sel=0;initLayout();clampAll();draw()}else if(mode==='sort'){sortAns={};renderSort()}else setMode('quiz')}
+initLayout();clampAll();setMode('field');
 </script>
 </body>
 </html>

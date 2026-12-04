@@ -90,8 +90,25 @@ user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .qz .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
 .qz .ansrow label{min-width:90px;color:#cfd6df;font-size:14px}
 .badge-ok{color:#7fd19b;font-weight:700}.badge-no{color:#ff9a7a;font-weight:700}
+/* animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{30%{transform:translateY(-10px) scale(1.04)}60%{transform:translateY(2px)}100%{transform:none}}
+@keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(127,209,155,.7)}100%{box-shadow:0 0 0 14px rgba(127,209,155,0)}}
+.qz>*{animation:slideIn .35s ease both}
+.qz .opt{animation:slideIn .35s ease both}
+.qz .opt:nth-of-type(1){animation-delay:.05s}.qz .opt:nth-of-type(2){animation-delay:.1s}.qz .opt:nth-of-type(3){animation-delay:.15s}.qz .opt:nth-of-type(4){animation-delay:.2s}
+.qz .opt.ok{animation:glowOk .7s ease}
+.qz .opt.no{animation:shake .4s ease}
+.qz .why .explain{animation:popIn .35s ease both}
+.side>div:not([hidden]){animation:slideIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.qz>*,.qz .opt,.qz .why .explain,.side>div{animation:none!important}}
 
-.card1{max-width:560px;margin:4px auto 0;text-align:center}
+.card1{max-width:560px;margin:4px auto 0;text-align:center;animation:slideIn .35s ease both}
+.card1 .choice button{animation:popIn .4s ease both}.card1 .choice button:nth-child(2){animation-delay:.08s}
+.card1 .choice button.no{animation:shake .4s ease}.card1 .choice button.ok{animation:glowOk .7s ease}
+.card1 .big{animation:popIn .45s ease both}
 .card1 .big{font:800 clamp(26px,5cqw,40px)/1.2 system-ui;margin:18px 0 6px;color:#f7e7b4}
 .card1 .eg{color:var(--muted);margin-bottom:18px;font-size:15px}
 .card1 .choice{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -138,6 +155,7 @@ user-select:none;-webkit-user-select:none;touch-action:manipulation}
       <label class="ctl"><span>Scale A by k <b id="vK">k = 1.0</b></span><input type="range" id="sK" min="-2" max="2" step="0.5" value="1"></label>
       <label class="tg"><input type="checkbox" id="tComp"> Show x and y components</label>
       <label class="tg"><input type="checkbox" id="tSnap" checked> Snap to grid (0.5)</label>
+      <div class="btnrow"><button class="btn gold" id="animBtn" type="button">▶ Animate tip-to-tail</button></div>
       <table class="tbl"><thead><tr><th></th><th>x</th><th>y</th><th>size</th><th>angle</th></tr></thead><tbody id="tb"></tbody></table>
       <div class="formula" id="fx">Rx = …</div>
       <div class="explain"><p><b>Drag the arrow tips</b> to change the vectors. Add vectors by adding their components: <b>Rx = Ax + Bx</b>, <b>Ry = Ay + By</b>.</p><p>Size: <b>|R| = √(Rx² + Ry²)</b>. Angle (from +x, anticlockwise): <b>θ = tan⁻¹(Ry / Rx)</b>.</p><p>Multiplying by a negative number reverses a vector’s direction.</p></div>
@@ -212,7 +230,7 @@ function renderSort(){$('#sP').textContent=Math.min(sI,20)+' / 20';$('#sC').text
     $('#sC').textContent=sRight;pane.querySelector('.next').onclick=()=>{sI++;renderSort()};pane.querySelector('.next').focus()})}
 /* ---------- Playground ---------- */
 const COL={A:'#e8c26a',B:'#8fb0ff',C:'#6fb3a3',R:'#e0763a'};
-let vec={A:[3,2],B:[1,3],C:[-2,1]},k=1,dragV=null;
+let vec={A:[3,2],B:[1,3],C:[-2,1]},k=1,dragV=null,Rd=null,anim=null,pt=0,loopOn=false,lastT=0;
 const U=()=>Math.max(26,Math.min(48,Math.min(V.W,V.H)/14));
 const O=()=>({x:V.W*.42,y:V.H*.6});
 const toPx=(x,y)=>{const o=O(),u=U();return[o.x+x*u,o.y-y*u]};
@@ -221,29 +239,40 @@ const mag=v=>Math.hypot(v[0],v[1]),ang=v=>{if(mag(v)<1e-9)return null;let a=Math
 const f1=x=>(Math.abs(x)<0.05?0:x).toFixed(1);
 function vecArrow(x0,y0,v,col,w,label,dash){const[a,b]=toPx(0,0),[c,d]=toPx(v[0],v[1]);const dx=c-a,dy=d-b;if(dash)ctx.setLineDash(dash);arrowLine(ctx,x0,y0,x0+dx,y0+dy,col,w,14);ctx.setLineDash([]);
   if(label){ctx.fillStyle=col;ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';const nx=-dy,ny=dx,nl=Math.hypot(nx,ny)||1;ctx.fillText(label,x0+dx/2+nx/nl*14,y0+dy/2+ny/nl*14)}}
-function drawPlay(){const W=V.W,H=V.H,u=U(),o=O();ctx.fillStyle='#10141c';ctx.fillRect(0,0,W,H);
+function drawPlay(dt){dt=dt||0;pt+=dt;const W=V.W,H=V.H,u=U(),o=O();ctx.fillStyle='#10141c';ctx.fillRect(0,0,W,H);
   ctx.lineWidth=1;for(let i=-40;i<=40;i++){const x=o.x+i*u,y=o.y-i*u;ctx.strokeStyle=i%5?'rgba(169,179,194,.07)':'rgba(169,179,194,.16)';if(x>=0&&x<=W){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}if(y>=0&&y<=H){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}}
   ctx.strokeStyle='rgba(207,214,223,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,o.y);ctx.lineTo(W,o.y);ctx.moveTo(o.x,0);ctx.lineTo(o.x,H);ctx.stroke();
   ctx.fillStyle='#9aa3b2';ctx.font='600 12px system-ui';ctx.fillText('+x',W-18,o.y-8);ctx.fillText('+y',o.x+14,12);ctx.textAlign='center';for(let i=-20;i<=20;i++){if(!i||i%2)continue;const x=o.x+i*u;if(x>10&&x<W-10)ctx.fillText(i,x,o.y+14);const y=o.y-i*u;if(y>10&&y<H-10)ctx.fillText(i,o.x-12,y+4)}
-  const op=$('#op').value,useC=$('#tC').checked&&op==='add',meth=$('#meth').value,R=result(),comp=$('#tComp').checked;
+  const op=$('#op').value,useC=$('#tC').checked&&op==='add',meth=$('#meth').value,Rt=result(),comp=$('#tComp').checked;if(!Rd)Rd=Rt.slice();const f=Math.min(1,dt*12);Rd[0]+=(Rt[0]-Rd[0])*f;Rd[1]+=(Rt[1]-Rd[1])*f;if(!dt){Rd=Rt.slice()}const R=Rd;
+  if(anim){anim.t+=dt;if(anim.t>anim.total+0.6)anim=null}
   const A=[vec.A[0]*k,vec.A[1]*k],Bv=op==='sub'?[-vec.B[0],-vec.B[1]]:vec.B;
   const[ax,ay]=toPx(A[0],A[1]);
   if(comp){for(const[v,c]of[[A,COL.A],[vec.B,COL.B],[R,COL.R]]){const[x,y]=toPx(v[0],v[1]);ctx.setLineDash([4,5]);ctx.strokeStyle=c;ctx.globalAlpha=.7;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(x,o.y);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}}
-  if(meth==='tip'){vecArrow(ax,ay,Bv,op==='sub'?'rgba(143,176,255,.75)':COL.B,3,op==='sub'?'−B':'B',[8,6]);if(useC){const[bx,by]=toPx(A[0]+vec.B[0],A[1]+vec.B[1]);vecArrow(bx,by,vec.C,COL.C,3,'C',[8,6])}}
+  if(anim){const e=x=>x<0?0:x>1?1:(1-Math.cos(x*Math.PI))/2;const pB=e(anim.t-.2),pC=e(anim.t-1.3),pR=e(anim.t-(useC?2.4:1.3));
+    const[bsx,bsy]=[o.x+(ax-o.x)*pB,o.y+(ay-o.y)*pB];vecArrow(bsx,bsy,Bv,COL.B,4,op==='sub'?'−B':'B',pB<1?null:[8,6]);
+    if(useC){const[ex,ey]=toPx(A[0]+vec.B[0],A[1]+vec.B[1]);vecArrow(o.x+(ex-o.x)*pC,o.y+(ey-o.y)*pC,vec.C,COL.C,4,'C',pC<1?null:[8,6])}
+    if(pR>0)vecArrow(o.x,o.y,[Rt[0]*pR,Rt[1]*pR],COL.R,5,pR>.6?'R':null);
+    vecArrow(o.x,o.y,A,COL.A,4,k===1?'A':k+'A');ctx.fillStyle='#f7e7b4';ctx.font='700 14px system-ui';ctx.textAlign='left';ctx.fillText(pB<1?'Step 1: slide B so its tail sits on the tip of A':(useC&&pC<1?'Step 2: slide C onto the tip of B':'R joins the start of A to the end of the last arrow'),14,22);}
+  else if(meth==='tip'){vecArrow(ax,ay,Bv,op==='sub'?'rgba(143,176,255,.75)':COL.B,3,op==='sub'?'−B':'B',[8,6]);if(useC){const[bx,by]=toPx(A[0]+vec.B[0],A[1]+vec.B[1]);vecArrow(bx,by,vec.C,COL.C,3,'C',[8,6])}}
   else{const[bx,by]=toPx(Bv[0],Bv[1]);ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(207,214,223,.4)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax+bx-o.x,ay+by-o.y);ctx.lineTo(bx,by);ctx.stroke();ctx.setLineDash([]);if(op==='sub')vecArrow(o.x,o.y,Bv,'rgba(143,176,255,.75)',3,'−B',[8,6])}
-  vecArrow(o.x,o.y,R,COL.R,5,'R');vecArrow(o.x,o.y,A,COL.A,4,k===1?'A':k+'A');vecArrow(o.x,o.y,vec.B,COL.B,4,'B');if($('#tC').checked)vecArrow(o.x,o.y,vec.C,COL.C,4,'C');
-  for(const key of['A','B'].concat($('#tC').checked?['C']:[])){const[x,y]=toPx(vec[key][0],vec[key][1]);ctx.fillStyle='#10141c';ctx.strokeStyle=COL[key];ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();ctx.stroke()}
-  const rows=[['A'+(k!==1?' (×'+k+')':''),A,COL.A],['B',vec.B,COL.B]].concat($('#tC').checked?[['C',vec.C,COL.C]]:[]).concat([['R',R,COL.R]]);
+  if(!anim){vecArrow(o.x,o.y,R,COL.R,5,'R');vecArrow(o.x,o.y,A,COL.A,4,k===1?'A':k+'A');vecArrow(o.x,o.y,vec.B,COL.B,4,'B');if($('#tC').checked)vecArrow(o.x,o.y,vec.C,COL.C,4,'C')}
+  for(const key of['A','B'].concat($('#tC').checked?['C']:[])){if(anim)break;const[x,y]=toPx(vec[key][0],vec[key][1]);const pr=dragV===key?12:9+Math.sin(pt*3+key.charCodeAt(0))*1.5;ctx.fillStyle='#10141c';ctx.strokeStyle=COL[key];ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,pr,0,7);ctx.fill();ctx.stroke()}
+  const rows=[['A'+(k!==1?' (×'+k+')':''),A,COL.A],['B',vec.B,COL.B]].concat($('#tC').checked?[['C',vec.C,COL.C]]:[]).concat([['R',Rt,COL.R]]);
   $('#tb').innerHTML=rows.map(([n,v,c])=>{const a=ang(v);return `<tr><td style="color:${c};font-weight:800">${n}</td><td>${f1(v[0])}</td><td>${f1(v[1])}</td><td>${mag(v).toFixed(2)}</td><td>${a==null?'—':a.toFixed(1)+'°'}</td></tr>`}).join('');
   const sgn=x=>(x<0?'− '+f1(-x):'+ '+f1(x));const xs=op==='sub'?`${f1(A[0])} − ${f1(vec.B[0])}`:`${f1(A[0])} ${sgn(vec.B[0])}`+(useC?` ${sgn(vec.C[0])}`:''),ys=op==='sub'?`${f1(A[1])} − ${f1(vec.B[1])}`:`${f1(A[1])} ${sgn(vec.B[1])}`+(useC?` ${sgn(vec.C[1])}`:'');
-  $('#fx').innerHTML=`Rx = ${xs} = <b>${f1(R[0])}</b><br>Ry = ${ys} = <b>${f1(R[1])}</b><br>|R| = √(${f1(R[0])}² + ${f1(R[1])}²) = <b>${mag(R).toFixed(2)}</b>`}
+  $('#fx').innerHTML=`Rx = ${xs} = <b>${f1(Rt[0])}</b><br>Ry = ${ys} = <b>${f1(Rt[1])}</b><br>|R| = √(${f1(Rt[0])}² + ${f1(Rt[1])}²) = <b>${mag(Rt).toFixed(2)}</b>`}
+function frame(ts){if(!loopOn)return;const dt=lastT?Math.min(.05,(ts-lastT)/1000):0;lastT=ts;drawPlay(dt);requestAnimationFrame(frame)}
+function startLoop(){if(loopOn)return;loopOn=true;lastT=0;requestAnimationFrame(frame)}
+function stopLoop(){loopOn=false}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();else if(mode==='play')startLoop()});
 function fromPx(x,y){const o=O(),u=U();return[(x-o.x)/u,(o.y-y)/u]}
 cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;const p=V.pos(e);let best=null,bd=26;for(const key of['A','B','C']){if(key==='C'&&!$('#tC').checked)continue;const[x,y]=toPx(vec[key][0],vec[key][1]);const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=key}}
   if(best){dragV=best;cv.setPointerCapture(e.pointerId)}});
-cv.addEventListener('pointermove',e=>{if(!dragV)return;const p=V.pos(e);let[x,y]=fromPx(p.x,p.y);if($('#tSnap').checked){x=Math.round(x*2)/2;y=Math.round(y*2)/2}vec[dragV]=[x,y];drawPlay()});
+cv.addEventListener('pointermove',e=>{if(!dragV)return;anim=null;const p=V.pos(e);let[x,y]=fromPx(p.x,p.y);if($('#tSnap').checked){x=Math.round(x*2)/2;y=Math.round(y*2)/2}vec[dragV]=[x,y]});
 cv.addEventListener('pointerup',()=>{dragV=null});
-['tC','op','meth','tComp','tSnap'].forEach(id=>$('#'+id).addEventListener('change',()=>{$('#lgC').style.opacity=$('#tC').checked?1:.35;drawPlay()}));
-$('#sK').oninput=e=>{k=+e.target.value;$('#vK').textContent='k = '+k.toFixed(1);drawPlay()};
+['tC','op','meth','tComp','tSnap'].forEach(id=>$('#'+id).addEventListener('change',()=>{$('#lgC').style.opacity=$('#tC').checked?1:.35}));
+$('#sK').oninput=e=>{k=+e.target.value;$('#vK').textContent='k = '+k.toFixed(1)};
+$('#animBtn').onclick=()=>{$('#op').value==='sub'&&($('#op').value='add');const useC=$('#tC').checked;anim={t:0,total:useC?3.4:2.4};$('#animBtn').blur()};
 /* ---------- Practice ---------- */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const r1=x=>Math.round(x*10)/10;
@@ -277,10 +306,10 @@ function renderPrac(){$('#pQ').textContent=Math.min(pI+1,pq.length)+' / '+pq.len
 /* ---------- modes ---------- */
 function setMode(m){mode=m;showSide(m);const play=m==='play';pane.hidden=play;cv.style.visibility=play?'visible':'hidden';
   if(m==='sort'){setStatus('Is each quantity a scalar or a vector?');startSort()}
-  if(play){setStatus('Drag the arrow tips · watch the resultant R');V.fit();drawPlay()}
+  if(play){setStatus('Drag the arrow tips · watch the resultant R');V.fit();drawPlay();startLoop()}else stopLoop();
   if(m==='prac'){setStatus('Vector practice — answers to 1 decimal place');startPrac()}}
 setModes(setMode);
-function newGame(){if(mode==='sort')startSort();else if(mode==='play'){vec={A:[3,2],B:[1,3],C:[-2,1]};k=1;$('#sK').value=1;$('#vK').textContent='k = 1.0';drawPlay()}else startPrac()}
+function newGame(){if(mode==='sort')startSort();else if(mode==='play'){vec={A:[3,2],B:[1,3],C:[-2,1]};k=1;anim=null;Rd=null;$('#sK').value=1;$('#vK').textContent='k = 1.0'}else startPrac()}
 setMode('sort');
 </script>
 </body>
