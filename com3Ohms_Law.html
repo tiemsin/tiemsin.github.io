@@ -1,0 +1,457 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ohm's Law Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: brass-framed instrument panel. Header, live equation + sliders, then tabbed views. Single dark look to match the icon. */
+:root{
+  color-scheme:dark;
+  --bg:#08111f; --panel:#0d1d36; --panel2:#132845; --line:#2c5a85;
+  --text:#f2f5fa; --muted:#b4c3d8; --gold:#e8c772;
+  --volt:#ffd24a; --amp:#55d6ff; --ohm:#ff9457; --good:#6fe39a; --bad:#ff8585;
+  --head:'Barlow Semi Condensed','Arial Narrow',sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg) radial-gradient(ellipse at 50% 0,#13294a,var(--bg) 70%) no-repeat top/100% 900px;color:var(--text);font:17px/1.55 var(--body);min-height:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-block:18px 36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:2.3rem;color:var(--gold)} h2{font-size:1.7rem} h3{font-size:1.3rem;color:var(--gold)}
+p{margin:0}
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header svg{width:68px;height:68px;border-radius:14px;flex:none}
+header .t{flex:1;min-width:200px}
+header p{color:var(--muted)}
+button{font:600 1rem var(--body);color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"],button[aria-selected="true"],button.main{background:var(--gold);border-color:var(--gold);color:#14100a}
+button:disabled{opacity:.4;cursor:default}
+.panel{background:var(--panel);border:1px solid #8d7438;border-radius:18px;padding:18px;min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.v{color:var(--volt)} .i{color:var(--amp)} .r{color:var(--ohm)}
+
+.console{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.meter{background:var(--panel2);border-radius:14px;padding:12px 16px;border:2px solid currentColor;text-align:center}
+.meter .name{font:700 1.2rem var(--head);display:block}
+.meter output{display:block;font:700 3rem/1.15 var(--head);font-variant-numeric:tabular-nums;color:#fff}
+.meter input{width:100%;height:30px}
+#vIn{accent-color:var(--volt)} #rIn{accent-color:var(--ohm)}
+.meter small{color:var(--muted);font-size:.95rem;display:block}
+.equation{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font:700 2.1rem var(--head);font-variant-numeric:tabular-nums}
+.frac{display:inline-grid;text-align:center;line-height:1.25}
+.frac>span:first-child{border-bottom:3px solid var(--text);padding:0 8px}
+.eqnote{text-align:center;color:var(--muted);margin-top:6px}
+
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{flex:1;min-width:130px;font-size:1.05rem}
+.circuit{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+svg.diagram{width:100%;height:auto;display:block}
+svg.diagram text{font-family:var(--head);font-weight:700;fill:var(--text)}
+.scroll{overflow-x:auto}
+.scroll svg.diagram{min-width:320px}
+.say{background:var(--panel2);border-radius:12px;padding:12px 14px;margin-top:12px}
+.say b{color:var(--gold);display:block}
+.dots{display:flex;gap:6px;margin:10px 0}
+.dots span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.dots span.on{background:var(--gold)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:10px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+input[type=number]{font:700 1.6rem var(--head);width:9ch;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:#07101d;color:#fff}
+.question{font-size:1.4rem;margin:12px 0 16px;max-width:60ch}
+.feedback{margin-top:14px;font-size:1.15rem;font-weight:600;min-height:1.6em}
+.work{font:700 1.7rem var(--head);margin-top:8px}
+.big{font:700 3.2rem var(--head);text-align:center;margin:14px 0}
+ul{padding-left:20px;margin:10px 0 0} li{margin-bottom:8px}
+@media (max-width:860px){.circuit,.split{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.console{grid-template-columns:minmax(0,1fr)} h1{font-size:1.9rem} .equation{font-size:1.6rem}}
+</style>
+
+<div class="wrap">
+<header>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="bg" cx="50%" cy="32%" r="75%"><stop offset="0" stop-color="#13294a"/><stop offset="1" stop-color="#050c18"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e3a4"/><stop offset="1" stop-color="#ad8433"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ff9a4d" stop-opacity=".85"/><stop offset="1" stop-color="#ff9a4d" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<rect x="16" y="16" width="480" height="480" rx="56" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<circle cx="256" cy="256" r="210" fill="#0d1d36" stroke="url(#gold)" stroke-width="9"/>
+<path d="M256 256V50A206 206 0 0 1 434 153Z" fill="#1c3a55"/>
+<g fill="none" stroke="#2c5a85" stroke-width="3"><circle cx="256" cy="256" r="140"/><circle cx="256" cy="256" r="70"/><path d="M50 256H462M256 50V462"/></g>
+<path d="M76 256H146L164 214L201 298L238 214L275 298L312 214L349 298L367 256H436" fill="none" stroke="#e4e9f1" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="364" cy="150" r="82" fill="url(#glow)"/>
+<path d="M364 92L376 130L406 108L397 143L436 148L402 164L428 194L390 186L392 224L370 192L346 220L350 183L312 190L340 163L310 138L350 141Z" fill="#ee7b3c"/>
+<circle cx="366" cy="157" r="17" fill="#fff0bf"/>
+<text x="256" y="420" font-family="DejaVu Serif, Georgia, serif" font-size="92" font-weight="bold" text-anchor="middle" fill="url(#gold)">Ω</text>
+</svg>
+
+  <div class="t"><h1>Ohm's Law Lab</h1><p>See how voltage, current and resistance are connected.</p></div>
+  <button id="full">Full screen</button>
+</header>
+
+<section class="panel" aria-label="Controls and live equation">
+  <div class="console">
+    <label class="meter v"><span class="name">Voltage (V)</span><output id="vOut"></output>
+      <input id="vIn" type="range" min="0" max="24" step="1" value="12"><small>The push from the battery, in volts</small></label>
+    <label class="meter r"><span class="name">Resistance (R)</span><output id="rOut"></output>
+      <input id="rIn" type="range" min="4" max="100" step="1" value="12"><small>Opposition to the flow, in ohms</small></label>
+    <div class="meter i"><span class="name">Current (I)</span><output id="iOut"></output>
+      <small id="iNote">The rate of charge flow, in amperes</small><small>You control V and R. I follows.</small></div>
+  </div>
+  <div class="equation" id="eq"></div>
+  <p class="eqnote" id="eqNote"></p>
+</section>
+
+<nav role="tablist" aria-label="Lesson views">
+  <button role="tab" data-tab="circuit" aria-selected="true">Circuit</button>
+  <button role="tab" data-tab="graph" aria-selected="false">Graph</button>
+  <button role="tab" data-tab="water" aria-selected="false">Water model</button>
+  <button role="tab" data-tab="triangle" aria-selected="false">Formula triangle</button>
+  <button role="tab" data-tab="practice" aria-selected="false">Practice</button>
+</nav>
+
+<main>
+<section id="circuit" class="circuit">
+  <div class="panel">
+    <div class="row">
+      <button id="sw" aria-pressed="true">Switch: closed</button>
+      <button id="flowE" aria-pressed="false">Show electron flow</button>
+    </div>
+    <div class="scroll">
+    <svg class="diagram" viewBox="0 0 800 470" role="img" aria-label="Series circuit with battery, switch, resistor, ammeter and voltmeter">
+      <g fill="none" stroke="#8ea3bf" stroke-width="7" stroke-linecap="round">
+        <path d="M120 200V80H270M370 80H560V150M560 310V390H390M290 390H120V260"/>
+        <path d="M560 120H690V188M690 272V340H560" stroke-width="4"/>
+      </g>
+      <g id="dots"></g>
+      <!-- battery -->
+      <path d="M85 200H155" stroke="#ffd24a" stroke-width="8"/><path d="M100 225H140" stroke="#ffd24a" stroke-width="16"/>
+      <path d="M85 240H155" stroke="#ffd24a" stroke-width="8"/><path d="M100 260H140" stroke="#ffd24a" stroke-width="16"/>
+      <text x="164" y="196" font-size="30">+</text><text x="166" y="276" font-size="30">−</text>
+      <text id="sBat" x="164" y="238" font-size="30" style="fill:#ffd24a"></text>
+      <text x="44" y="238" font-size="21" text-anchor="middle">Battery</text>
+      <!-- switch -->
+      <circle cx="270" cy="80" r="9" fill="#f2f5fa"/><circle cx="370" cy="80" r="9" fill="#f2f5fa"/>
+      <line id="lever" x1="270" y1="80" x2="370" y2="80" stroke="#f2f5fa" stroke-width="8" stroke-linecap="round"/>
+      <text x="320" y="122" font-size="22" text-anchor="middle">Switch</text>
+      <!-- resistor -->
+      <rect id="glow" x="522" y="140" width="76" height="180" rx="30" fill="#ff9457" opacity="0"/>
+      <path d="M560 150L535 163L585 190L535 217L585 244L535 271L585 298L560 310" fill="none" stroke="#ff9457" stroke-width="9" stroke-linejoin="round"/>
+      <text x="510" y="222" font-size="22" text-anchor="end">Resistor</text>
+      <text id="sRes" x="510" y="254" font-size="30" text-anchor="end" style="fill:#ff9457"></text>
+      <!-- voltmeter -->
+      <circle cx="690" cy="230" r="44" fill="#132845" stroke="#ffd24a" stroke-width="6"/>
+      <text x="690" y="245" font-size="42" text-anchor="middle">V</text>
+      <text id="sVm" x="690" y="380" font-size="30" text-anchor="middle" style="fill:#ffd24a"></text>
+      <text x="690" y="410" font-size="21" text-anchor="middle">Voltmeter</text>
+      <!-- ammeter -->
+      <circle cx="340" cy="390" r="44" fill="#132845" stroke="#55d6ff" stroke-width="6"/>
+      <text x="340" y="405" font-size="42" text-anchor="middle">A</text>
+      <text id="sAm" x="220" y="440" font-size="30" text-anchor="middle" style="fill:#55d6ff"></text>
+      <text x="340" y="460" font-size="21" text-anchor="middle">Ammeter</text>
+    </svg>
+    </div>
+    <p class="eqnote" id="flowNote"></p>
+  </div>
+
+  <aside class="panel" aria-live="polite">
+    <h3>Teacher guide</h3>
+    <div class="dots" id="progress"></div>
+    <h2 id="stepTitle"></h2>
+    <div class="say"><b>Explain</b><span id="stepSay"></span></div>
+    <div class="say"><b>Ask the class</b><span id="stepAsk"></span></div>
+    <div class="say" id="stepAnsBox" hidden><b>Answer</b><span id="stepAns"></span></div>
+    <div class="row" style="margin-top:14px">
+      <button id="prev">Back</button>
+      <button id="reveal">Show answer</button>
+      <button id="next" class="main">Next step</button>
+    </div>
+  </aside>
+</section>
+
+<section id="graph" class="split" hidden>
+  <div class="panel">
+    <h2>Current against voltage</h2>
+    <div class="scroll"><svg class="diagram" id="plot" viewBox="0 0 700 460" role="img" aria-label="Graph of current against voltage"></svg></div>
+  </div>
+  <div class="panel">
+    <h3>Collect evidence</h3>
+    <p>Keep R fixed. Set a voltage, record the point, then change the voltage and record again.</p>
+    <div class="row" style="margin-top:12px"><button id="rec" class="main">Record point</button><button id="clr">Clear points</button></div>
+    <div class="scroll"><table><thead><tr><th>V (volts)</th><th>R (ohms)</th><th>I (amps)</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="say"><b>What the line shows</b>A straight line through zero means current is proportional to voltage. The slope is 1 ÷ R, so more resistance gives a flatter line.</div>
+  </div>
+</section>
+
+<section id="water" class="split" hidden>
+  <div class="panel">
+    <h2>Think of water in a pipe</h2>
+    <div class="scroll">
+    <svg class="diagram" viewBox="0 0 700 400" role="img" aria-label="Water tank pushing water through a narrow pipe">
+      <rect x="40" y="40" width="160" height="300" rx="8" fill="#07101d" stroke="#8ea3bf" stroke-width="5"/>
+      <rect id="tank" x="43" width="154" fill="#1f7fb8"/>
+      <rect x="198" y="270" width="462" height="70" fill="#1f7fb8"/>
+      <path id="pinchTop" fill="#ff9457"/><path id="pinchBot" fill="#ff9457"/>
+      <path d="M200 270H660M40 340H660" stroke="#8ea3bf" stroke-width="5" fill="none"/>
+      <g id="drops"></g>
+      <text x="120" y="28" font-size="24" text-anchor="middle" style="fill:#ffd24a">Pressure = voltage</text>
+      <text x="430" y="250" font-size="24" text-anchor="middle" style="fill:#ff9457">Narrow section = resistance</text>
+      <text x="430" y="382" font-size="24" text-anchor="middle" style="fill:#55d6ff">Flow rate = current</text>
+    </svg>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Match the ideas</h3>
+    <ul>
+      <li><b class="v">Voltage</b> is like water pressure. A fuller tank pushes harder.</li>
+      <li><b class="r">Resistance</b> is like a narrow section of pipe. A tighter section holds back the flow.</li>
+      <li><b class="i">Current</b> is like the amount of water passing each second.</li>
+    </ul>
+    <div class="say"><b>Where the model stops</b>Water can spill out of a broken pipe. Charge does not pour out of a broken wire; the current stops.</div>
+  </div>
+</section>
+
+<section id="triangle" class="split" hidden>
+  <div class="panel">
+    <h2>Cover the quantity you want</h2>
+    <div class="scroll">
+    <svg class="diagram" viewBox="0 0 600 440" style="max-width:600px;margin:auto">
+      <path d="M300 20L580 420H20Z" fill="#132845" stroke="#e8c772" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M160 220H440M300 220V420" stroke="#e8c772" stroke-width="6"/>
+      <text x="300" y="180" font-size="110" text-anchor="middle" style="fill:#ffd24a">V</text>
+      <text x="200" y="365" font-size="110" text-anchor="middle" style="fill:#55d6ff">I</text>
+      <text x="400" y="365" font-size="110" text-anchor="middle" style="fill:#ff9457">R</text>
+      <circle id="cover" r="68" fill="#e8c772"/>
+      <text id="coverQ" font-size="80" text-anchor="middle" style="fill:#14100a">?</text>
+    </svg>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <button data-cover="V" aria-pressed="false">Find V</button>
+      <button data-cover="I" aria-pressed="true">Find I</button>
+      <button data-cover="R" aria-pressed="false">Find R</button>
+    </div>
+    <div class="big" id="triF"></div>
+    <div class="work" id="triW" style="text-align:center"></div>
+    <div class="say"><b>How to read it</b>Side by side means multiply. One above the other means divide.</div>
+  </div>
+</section>
+
+<section id="practice" class="panel" hidden>
+  <div class="row" style="justify-content:space-between"><h2>Class practice</h2><b id="score">Score: 0 of 0</b></div>
+  <p class="question" id="q"></p>
+  <form class="row" id="form">
+    <label for="ans">Answer</label><input id="ans" type="number" step="any" inputmode="decimal"><b id="unit" style="font-size:1.4rem"></b>
+    <button class="main" type="submit">Check</button>
+    <button type="button" id="hint">Hint</button>
+    <button type="button" id="sol">Show working</button>
+    <button type="button" id="newq">New question</button>
+  </form>
+  <p class="feedback" id="fb" role="status"></p>
+  <div class="work" id="work"></div>
+</section>
+</main>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const num = n => String(Math.round(n * 100) / 100);
+const state = {v:12, r:12, closed:true, electrons:false, cover:'I', points:[]};
+const current = () => state.closed ? state.v / state.r : 0;
+const V = t => `<span class="v">${t}</span>`, I = t => `<span class="i">${t}</span>`, R = t => `<span class="r">${t}</span>`;
+const frac = (a,b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+
+function render(){
+  const {v,r,closed} = state, i = current();
+  $('vIn').value = v; $('rIn').value = r;
+  $('vOut').textContent = v + ' V';
+  $('rOut').textContent = r + ' Ω';
+  $('iOut').textContent = i.toFixed(2) + ' A';
+  $('iNote').textContent = closed ? 'The rate of charge flow, in amperes' : 'Switch open: no current';
+  $('eq').innerHTML = closed
+    ? `${I('I')} = ${frac(V('V'),R('R'))} = ${frac(V(v+' V'),R(r+' Ω'))} = ${I(i.toFixed(2)+' A')}`
+    : `${I('I')} = ${I('0.00 A')}`;
+  const exact = Math.abs(i*100 - Math.round(i*100)) < 1e-9;
+  $('eqNote').textContent = !closed ? 'The path is broken, so charge cannot flow. Close the switch.'
+    : (exact ? `Same law another way: ${v} V = ${num(i)} A × ${r} Ω` : 'Current is rounded to two decimal places.');
+  $('sw').textContent = 'Switch: ' + (closed ? 'closed' : 'open');
+  $('sw').setAttribute('aria-pressed', closed);
+  $('lever').setAttribute('x2', closed ? 370 : 345);
+  $('lever').setAttribute('y2', closed ? 80 : 22);
+  $('sBat').textContent = v + ' V';
+  $('sRes').textContent = r + ' Ω';
+  $('sVm').textContent = (closed ? v : 0) + ' V';
+  $('sAm').textContent = i.toFixed(2) + ' A';
+  $('glow').setAttribute('opacity', Math.min(.55, Math.sqrt((closed?v:0)*i/144)*.55));
+  $('flowNote').textContent = state.electrons
+    ? 'Blue dots: electrons drift from the negative terminal to the positive terminal.'
+    : 'Yellow dots: conventional current moves from the positive terminal to the negative terminal.';
+  // water model
+  const h = 10 + v/24*285;
+  $('tank').setAttribute('y', 337-h); $('tank').setAttribute('height', h);
+  const d = 6 + (r-4)/96*25;
+  $('pinchTop').setAttribute('d', `M350 270Q430 ${270+2*d} 510 270Z`);
+  $('pinchBot').setAttribute('d', `M350 340Q430 ${340-2*d} 510 340Z`);
+  drawPlot(); drawTriangle();
+}
+
+/* moving dots */
+const LOOP = [[120,80],[560,80],[560,390],[120,390]], SIDE = [440,310,440,310], LEN = 1500;
+function pointAt(s){
+  for(let k=0;k<4;k++){
+    if(s <= SIDE[k]){const a=LOOP[k], b=LOOP[(k+1)%4], f=s/SIDE[k]; return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f];}
+    s -= SIDE[k];
+  }
+  return LOOP[0];
+}
+const make = (parent,n,rad) => Array.from({length:n}, () => parent.appendChild(Object.assign(document.createElementNS(NS,'circle'),{})) ).map(c => (c.setAttribute('r',rad), c));
+const dots = make($('dots'), 30, 6), drops = make($('drops'), 24, 5);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let offset = 0, wOff = 0, last = null;
+function tick(t){
+  const dt = last === null ? 0 : Math.min(.05, (t-last)/1000); last = t;
+  const i = current();
+  if(!still){
+    offset = (offset + (state.electrons ? -1 : 1) * i * 60 * dt + LEN) % LEN;
+    wOff = (wOff + state.v/state.r * 70 * dt) % 460;
+  }
+  dots.forEach((c,k) => {
+    const [x,y] = pointAt((offset + k*LEN/dots.length) % LEN);
+    c.setAttribute('cx',x); c.setAttribute('cy',y);
+    c.setAttribute('fill', state.electrons ? '#55d6ff' : '#ffd24a');
+    c.setAttribute('opacity', i ? 1 : 0);
+  });
+  drops.forEach((c,k) => {
+    c.setAttribute('cx', 200 + (wOff + k*460/drops.length) % 460);
+    c.setAttribute('cy', 295 + (k%3)*10);
+    c.setAttribute('fill', '#d8f4ff');
+    c.setAttribute('opacity', state.v ? 1 : 0);
+  });
+  requestAnimationFrame(tick);
+}
+
+/* graph */
+const X = v => 80 + v/24*590, Y = i => 390 - i/6*360;
+function drawPlot(){
+  let s = '';
+  for(let v=0; v<=24; v+=4) s += `<path d="M${X(v)} 30V390" stroke="#23466b"/><text x="${X(v)}" y="418" font-size="20" text-anchor="middle">${v}</text>`;
+  for(let i=0; i<=6; i++) s += `<path d="M80 ${Y(i)}H670" stroke="#23466b"/><text x="66" y="${Y(i)+7}" font-size="20" text-anchor="end">${i}</text>`;
+  s += `<path d="M80 30V390H670" fill="none" stroke="#b4c3d8" stroke-width="3"/>
+    <text x="375" y="452" font-size="24" text-anchor="middle" style="fill:#ffd24a">Voltage (V)</text>
+    <text transform="translate(26 210) rotate(-90)" font-size="24" text-anchor="middle" style="fill:#55d6ff">Current (A)</text>
+    <path d="M${X(0)} ${Y(0)}L${X(24)} ${Y(24/state.r)}" stroke="#ff9457" stroke-width="5"/>
+    <text x="95" y="56" font-size="26" style="fill:#ff9457">Line for R = ${state.r} Ω</text>`;
+  state.points.forEach(p => s += `<circle cx="${X(p.v)}" cy="${Y(p.i)}" r="7" fill="#fff" stroke="#08111f" stroke-width="2"/>`);
+  s += `<circle cx="${X(state.v)}" cy="${Y(current())}" r="11" fill="#55d6ff" stroke="#fff" stroke-width="3"/>`;
+  $('plot').innerHTML = s;
+  $('rows').innerHTML = state.points.length
+    ? state.points.map(p => `<tr><td>${p.v}</td><td>${p.r}</td><td>${p.i.toFixed(2)}</td></tr>`).join('')
+    : '<tr><td colspan="3" style="text-align:left">No points yet. Press Record point.</td></tr>';
+}
+
+/* triangle */
+function drawTriangle(){
+  const c = state.cover, pos = {V:[300,142], I:[200,328], R:[400,328]}[c];
+  $('cover').setAttribute('cx',pos[0]); $('cover').setAttribute('cy',pos[1]);
+  $('coverQ').setAttribute('x',pos[0]); $('coverQ').setAttribute('y',pos[1]+28);
+  const {v,r} = state, i = v/r;
+  const eq = Math.abs(i*100 - Math.round(i*100)) < 1e-9 ? '=' : '≈';
+  $('triF').innerHTML = c==='V' ? `${V('V')} = ${I('I')} × ${R('R')}` : c==='I' ? `${I('I')} = ${frac(V('V'),R('R'))}` : `${R('R')} = ${frac(V('V'),I('I'))}`;
+  $('triW').innerHTML = c==='V' ? `${I(num(i)+' A')} × ${R(r+' Ω')} ${eq} ${V(v+' V')}`
+    : c==='I' ? `${V(v+' V')} ÷ ${R(r+' Ω')} ${eq} ${I(num(i)+' A')}`
+    : v ? `${V(v+' V')} ÷ ${I(num(i)+' A')} ${eq} ${R(r+' Ω')}` : 'Raise the voltage above 0 V to work out R.';
+}
+
+/* lesson */
+const steps = [
+ ['Meet the circuit','The battery pushes charge. The resistor opposes the flow. The ammeter measures current in the loop and the voltmeter measures voltage across the resistor.','Which meter is in the main loop, and which is connected across a part?','The ammeter is in series, in the loop. The voltmeter is in parallel, across the resistor.',{v:12,r:12,closed:true}],
+ ['Open the switch','Current needs a complete path. With the switch open, the path is broken.','The battery is still 12 V. What will the ammeter read?','0 A. No complete path means no current.',{v:12,r:12,closed:false}],
+ ['Close the switch','Charge now flows all the way round. The moving dots show the current.','With 6 V and 12 Ω, how big is the current?','I = 6 ÷ 12 = 0.50 A.',{v:6,r:12,closed:true}],
+ ['Double the voltage','We keep the resistance at 12 Ω and change only the voltage.','The voltage goes from 6 V to 12 V. What happens to the current?','It doubles, from 0.50 A to 1.00 A. Current is proportional to voltage.',{v:12,r:12,closed:true}],
+ ['Double the resistance','Now we keep 12 V and make the resistance larger. Drag R from 12 Ω to 24 Ω.','Will the dots move faster or slower?','Slower. The current halves to 0.50 A. Current is inversely proportional to resistance.',{v:12,r:12,closed:true}],
+ ['State the law','For a resistor at constant temperature, I = V ÷ R. The same law can be written V = I × R or R = V ÷ I.','A 6 Ω resistor is connected to 18 V. What is the current?','I = 18 ÷ 6 = 3.00 A.',{v:18,r:6,closed:true}],
+ ['Prove it with a graph','Open the Graph tab. Record points at several voltages without changing R, then change R and compare the lines.','What does a steeper line tell you?','A steeper line means less resistance.',{v:4,r:8,closed:true}],
+ ['Check understanding','Open the Practice tab and solve questions together. Note that a filament bulb does not give a straight line because its resistance rises as it heats.','What three things must you write in every answer?','The formula, the numbers put into it, and the answer with its unit.',{v:12,r:12,closed:true}]
+];
+let step = 0;
+function showStep(apply){
+  const [title,say,ask,ans,set] = steps[step];
+  $('stepTitle').textContent = `${step+1}. ${title}`;
+  $('stepSay').textContent = say; $('stepAsk').textContent = ask; $('stepAns').textContent = ans;
+  $('stepAnsBox').hidden = true; $('reveal').textContent = 'Show answer';
+  $('prev').disabled = step === 0;
+  $('next').textContent = step === steps.length-1 ? 'Start again' : 'Next step';
+  $('progress').innerHTML = steps.map((_,k) => `<span class="${k<=step?'on':''}"></span>`).join('');
+  if(apply) Object.assign(state,set);
+  render();
+}
+$('prev').onclick = () => { step--; showStep(true); };
+$('next').onclick = () => { step = (step+1) % steps.length; showStep(true); };
+$('reveal').onclick = () => { const b=$('stepAnsBox'); b.hidden = !b.hidden; $('reveal').textContent = b.hidden ? 'Show answer' : 'Hide answer'; };
+
+/* practice */
+let p, right = 0, tried = 0, counted = false;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function newQuestion(){
+  const i = pick([0.5,1,2,3,4,5]), r = pick([2,4,6,8,10,12,20,50]), v = num(i*r), type = pick(['V','I','R']);
+  p = {
+    V:{q:`A current of ${i} A flows through a ${r} Ω resistor. What is the voltage across it?`, a:i*r, u:'V', h:'Use V = I × R.', w:`V = I × R = ${i} × ${r} = ${v} V`},
+    I:{q:`A ${r} Ω resistor is connected to a ${v} V supply. What current flows?`, a:i, u:'A', h:'Use I = V ÷ R.', w:`I = V ÷ R = ${v} ÷ ${r} = ${i} A`},
+    R:{q:`A resistor has ${v} V across it and carries ${i} A. What is its resistance?`, a:r, u:'Ω', h:'Use R = V ÷ I.', w:`R = V ÷ I = ${v} ÷ ${i} = ${r} Ω`}
+  }[type];
+  counted = false;
+  $('q').textContent = p.q; $('unit').textContent = p.u;
+  $('ans').value = ''; $('fb').textContent = ''; $('work').textContent = '';
+}
+function feedback(text,color){ $('fb').textContent = text; $('fb').style.color = `var(--${color})`; }
+const score = () => $('score').textContent = `Score: ${right} of ${tried}`;
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const x = parseFloat($('ans').value);
+  if(Number.isNaN(x)) return feedback('Type a number first.','gold');
+  const ok = Math.abs(x - p.a) < 0.01;
+  if(!counted){ counted = true; tried++; if(ok) right++; score(); }
+  feedback(ok ? 'Correct.' : 'Not yet. Check which formula you need, then try again.', ok ? 'good' : 'bad');
+};
+$('hint').onclick = () => feedback(p.h,'gold');
+$('sol').onclick = () => { $('work').textContent = p.w; if(!counted){ counted = true; tried++; score(); } };
+$('newq').onclick = newQuestion;
+
+/* controls */
+$('vIn').oninput = e => { state.v = +e.target.value; render(); };
+$('rIn').oninput = e => { state.r = +e.target.value; render(); };
+$('sw').onclick = () => { state.closed = !state.closed; render(); };
+$('flowE').onclick = e => { state.electrons = !state.electrons; e.target.setAttribute('aria-pressed',state.electrons); render(); };
+$('rec').onclick = () => {
+  const pt = {v:state.v, r:state.r, i:current()};
+  if(!state.points.some(q => q.v===pt.v && q.r===pt.r && q.i===pt.i)) state.points.push(pt);
+  render();
+};
+$('clr').onclick = () => { state.points = []; render(); };
+document.querySelectorAll('[data-cover]').forEach(b => b.onclick = () => {
+  state.cover = b.dataset.cover;
+  document.querySelectorAll('[data-cover]').forEach(o => o.setAttribute('aria-pressed', o===b));
+  render();
+});
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(o => { o.setAttribute('aria-selected', o===b); $(o.dataset.tab).hidden = o!==b; });
+});
+$('full').onclick = () => {
+  const d = document;
+  const request = d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.();
+  if(request) request.catch(() => $('full').textContent = 'Full screen unavailable');
+  else $('full').textContent = 'Full screen unavailable';
+};
+
+newQuestion();
+showStep(true);
+requestAnimationFrame(tick);
+})();
+</script>
+
+</body></html>
