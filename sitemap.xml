@@ -1,12 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://jlt67x.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>1.0</priority>
   </url>
-
   <url>
-    <loc>https://jlt67x.com/apps.html</loc>
+    <loc>https://jlt67x.com/about.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.4</priority>
   </url>
-
+  <url>
+    <loc>https://jlt67x.com/privacy.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/terms.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/contact.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com1Crowd_Cue.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com1puffhop.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com1snake.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2Chess.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2battleship.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2checkers.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2connect-four.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2dots-and-boxes.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2gomoku.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2mancala.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2peg-solitaire.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2reversi.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2snakes-and-ladders.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com2tic-tac-toe.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com3Electric_Circuit.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com3Geometry_Quest.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jlt67x.com/com3Sum_Rain.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

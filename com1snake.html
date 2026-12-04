@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Steel Snake is a polished take on the arcade classic. The classic snake game with a shiny metallic twist. Eat, grow and don&#x27;t hit yourself!">
+<link rel="canonical" href="https://jlt67x.com/com1snake.html">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teams-In">
+<meta property="og:title" content="Steel Snake — Teams-In">
+<meta property="og:description" content="The classic snake game with a shiny metallic twist. Eat, grow and don&#x27;t hit yourself!">
+<meta property="og:url" content="https://jlt67x.com/com1snake.html">
+<meta property="og:image" content="https://jlt67x.com/com1snake.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="teamsin.js" defer></script>
+<!-- /teams-in -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Steel Snake — Play Free Online | Teams-In</title>
+<meta name="theme-color" content="#0b0d12">
+<style>
+:root{--bg:#0b0d12;--panel:#161a22;--panel2:#1c212b;--line:#2b303b;--text:#eef1f6;--muted:#9aa3b2;--gold:#e8c26a;--gold-hi:#f7e7b4;--gold-lo:#a9802f;--steel:#a9b3c2;--copper:#e0763a;
+--metal-gold:linear-gradient(135deg,#f7e7b4 0%,#d9b45a 45%,#a9802f 100%);--metal-steel:linear-gradient(135deg,#f1f4f9 0%,#aeb8c7 48%,#6f7a8b 100%);
+--ball-gold:radial-gradient(circle at 35% 30%,#fff6d6 0%,#e8c26a 38%,#8a6420 100%);--ball-steel:radial-gradient(circle at 35% 30%,#ffffff 0%,#b8c1ce 40%,#4a5466 100%);--ball-copper:radial-gradient(circle at 35% 30%,#ffd9c2 0%,#e0763a 42%,#6e2a0e 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(700px 400px at 85% -10%,rgba(169,179,194,.14),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(232,194,106,.10),transparent 60%),#0b0d12;
+user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:7px 12px;background:rgba(22,26,34,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--steel),transparent);opacity:.5}
+.bar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.status{flex:1 1 150px;text-align:center;font-weight:600;color:var(--gold-hi);font-size:14px;min-height:20px}
+.scores{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.scores b{color:var(--text)}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn,.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.sel{padding-right:12px}
+.btn:hover,.sel:hover{border-color:var(--gold)}
+.btn.gold{background:var(--metal-gold);color:#141109;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:10px;container-type:size}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(4,6,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;animation:fade .25s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.ov-card{background:linear-gradient(180deg,#1c212b,#161a22);border:1px solid rgba(232,194,106,.45);border-radius:18px;padding:22px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:86vw;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ov-card h2{margin:0 0 6px;font-size:26px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov-card p{margin:0 0 16px;color:var(--muted)}
+.ov-card .btn{margin:3px}
+@media (max-width:480px){.bar h1{display:none}.status{order:-1;flex-basis:100%}}
+.snk{width:min(94cqw,94cqh);aspect-ratio:1;border-radius:12px;overflow:hidden;border:4px solid #a9802f;box-shadow:0 0 0 2px #3a2c10,0 18px 40px rgba(0,0,0,.6);touch-action:none;position:relative}
+.snk canvas{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7b4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f9"/><stop offset=".5" stop-color="#aeb8c7"/><stop offset="1" stop-color="#6f7a8b"/></linearGradient>
+</defs></svg>
+<header class="bar">
+  <h1>Steel Snake</h1>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scores" id="scores"></div>
+  <div class="ctrls"><select id="diff" class="sel" aria-label="Speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option></select><button class="btn" id="pause" type="button">⏸ Pause</button><button class="btn gold" id="newBtn" type="button">New game</button></div>
+</header>
+<main class="stage" id="stage">
+<div class="snk" id="wrap"><canvas id="cv" aria-label="Snake game board"></canvas></div>
+</main>
+<div class="overlay" id="overlay" hidden><div class="ov-card"><h2 id="ov-title"></h2><p id="ov-text"></p><button class="btn gold" id="ov-btn" type="button">Play again</button><button class="btn" id="ov-close" type="button">View board</button></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function setStatus(t){$('#status').textContent=t}
+function showResult(t,x){$('#ov-title').textContent=t;$('#ov-text').textContent=x;$('#overlay').hidden=false}
+function hideResult(){$('#overlay').hidden=true}
+const store={get(k,d){try{const v=localStorage.getItem('teamsin_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('teamsin_'+k,JSON.stringify(v))}catch(e){}}};
+function bindDiff(key,def){const el=document.getElementById('diff');if(!el)return{value:def};el.value=store.get(key+'_diff',def);if(!el.value)el.value=def;el.onchange=()=>{store.set(key+'_diff',el.value);el.blur()};return el}
+function winsLine(s){return `You <b>${s.w}</b> · CPU <b>${s.l}</b>`+(s.d!=null?` · Draw <b>${s.d}</b>`:'')}
+$('#ov-btn').onclick=()=>{hideResult();newGame()};
+$('#ov-close').onclick=hideResult;
+$('#newBtn').onclick=()=>{hideResult();newGame()};
+const N=20,SPEED={slow:150,normal:110,fast:80};
+const GOLD=['#fff6d6','#e8c26a','#7a5615'],STEEL=['#ffffff','#b8c1ce','#4a5466'],COPPER=['#ffd9c2','#e0763a','#6e2a0e'];
+const cv=$('#cv'),ctx=cv.getContext('2d'),diffEl=bindDiff('sn','normal'),pauseBtn=$('#pause');
+let snake,dir,queue,food,score,best=store.get('sn_best',0),state='ready',timer=null,gid=0,size=0,flash=0;
+function resize(){const r=cv.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=cv.width;size=cv.width/N;draw()}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(cv);else window.addEventListener('resize',resize);
+function showScore(){$('#scores').innerHTML=`Score <b>${score}</b> · Best <b>${best}</b>`}
+function newGame(){gid++;clearTimeout(timer);snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];dir={x:1,y:0};queue=[];score=0;flash=0;placeFood();state='ready';pauseBtn.textContent='⏸ Pause';setStatus('Press an arrow key or swipe to start');showScore();resize()}
+function placeFood(){const free=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!snake.some(s=>s.x===x&&s.y===y))free.push({x,y});food=free.length?rand(free):null}
+function interval(){return Math.max(55,SPEED[diffEl.value]||110)-Math.min(40,Math.floor((snake.length-3)/4)*3)}
+function run(){const id=gid;clearTimeout(timer);const tick=()=>{if(id!==gid||state!=='run')return;step();if(state==='run')timer=setTimeout(tick,interval())};timer=setTimeout(tick,interval())}
+function start(){if(state==='ready'||state==='paused'){state='run';pauseBtn.textContent='⏸ Pause';setStatus('Eat the copper fruit — avoid walls and your tail');draw();run()}}
+function pause(){if(state==='run'){state='paused';clearTimeout(timer);pauseBtn.textContent='▶ Resume';setStatus('Paused — press Space or tap to continue');draw()}else if(state==='paused')start();else if(state==='ready')start()}
+function turn(x,y){if(state==='over')return;const last=queue.length?queue[queue.length-1]:dir;if(!(last.x===-x&&last.y===-y)&&!(last.x===x&&last.y===y)&&queue.length<3)queue.push({x,y});if(state!=='run')start()}
+function step(){if(queue.length)dir=queue.shift();const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  const eating=food&&h.x===food.x&&h.y===food.y;const body=eating?snake:snake.slice(0,-1);
+  if(h.x<0||h.y<0||h.x>=N||h.y>=N||body.some(s=>s.x===h.x&&s.y===h.y))return die();
+  snake.unshift(h);if(eating){score+=10;flash=6;placeFood();if(!food)return die(true)}else snake.pop();
+  if(flash)flash--;showScore();draw()}
+function die(won){state='over';clearTimeout(timer);const rec=score>best;if(rec){best=score;store.set('sn_best',best)}showScore();draw();
+  setStatus(won?'You filled the board!':'Game over');const id=gid;setTimeout(()=>{if(id===gid)showResult(won?'Perfect! 🏆':(rec?'New best! 🏆':'Game over'),`Score ${score} · Best ${best} · Length ${snake.length}`)},500)}
+function ball(x,y,r,c){const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(.45,c[1]);g.addColorStop(1,c[2]);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function draw(){if(!size||!snake)return;const W=cv.width;
+  const bg=ctx.createLinearGradient(0,0,W,W);bg.addColorStop(0,'#1d2433');bg.addColorStop(1,'#0f131b');ctx.fillStyle=bg;ctx.fillRect(0,0,W,W);
+  ctx.strokeStyle='rgba(169,179,194,.07)';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<N;i++){const p=Math.round(i*size)+.5;ctx.moveTo(p,0);ctx.lineTo(p,W);ctx.moveTo(0,p);ctx.lineTo(W,p)}ctx.stroke();
+  if(food){const cx=(food.x+.5)*size,cy=(food.y+.55)*size,r=size*.36;ctx.save();ctx.shadowColor='#e0763a';ctx.shadowBlur=size*.7;ball(cx,cy,r,COPPER);ctx.restore();
+    ctx.strokeStyle='#6fb3a3';ctx.lineWidth=Math.max(1,size*.1);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx,cy-r*.9);ctx.quadraticCurveTo(cx+r*.2,cy-r*1.5,cx+r*.8,cy-r*1.45);ctx.stroke()}
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=size*.25;ctx.shadowOffsetY=size*.08;
+  for(let i=snake.length-1;i>0;i--){const s=snake[i],t=i/snake.length;ball((s.x+.5)*size,(s.y+.5)*size,size*(.3+.14*(1-t)),i%2?GOLD:STEEL)}
+  const h=snake[0],hx=(h.x+.5)*size,hy=(h.y+.5)*size;ball(hx,hy,size*.5*(flash?1.08:1),GOLD);ctx.restore();
+  const px=-dir.y,py=dir.x,ex=hx+dir.x*size*.16,ey=hy+dir.y*size*.16;
+  for(const s of[1,-1]){const x=ex+px*s*size*.2,y=ey+py*s*size*.2;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,size*.11,0,7);ctx.fill();ctx.fillStyle='#0b0d12';ctx.beginPath();ctx.arc(x+dir.x*size*.04,y+dir.y*size*.04,size*.06,0,7);ctx.fill()}
+  if(state==='over'){ctx.fillStyle='rgba(120,30,20,.25)';ctx.fillRect(0,0,W,W)}
+  if(state==='ready'||state==='paused'){ctx.fillStyle='rgba(8,10,14,.35)';ctx.fillRect(0,0,W,W);ctx.fillStyle='#f7e7b4';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='700 '+Math.round(size*1.1)+'px system-ui,sans-serif';ctx.fillText(state==="ready"?"STEEL SNAKE":"PAUSED",W/2,size*5);
+    ctx.font='600 '+Math.round(size*.6)+'px system-ui,sans-serif';ctx.fillStyle='#cfd6df';ctx.fillText(state==='ready'?'Arrow keys / WASD or swipe to start':'Space or tap to continue',W/2,size*6.6)}}
+const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;const k=KEYS[e.key];if(k){e.preventDefault();turn(k[0],k[1]);return}
+  if(e.code==='Space'||e.key==='p'||e.key==='P'){e.preventDefault();pause()}else if(e.key==='Enter'&&state==='over'){hideResult();newGame()}});
+let tx=0,ty=0,tt=0;const wrap=$('#wrap');
+wrap.addEventListener('touchstart',e=>{const t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;tt=Date.now()},{passive:true});
+wrap.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+wrap.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<18){if(Date.now()-tt<400)pause();return}
+  if(Math.abs(dx)>Math.abs(dy))turn(dx>0?1:-1,0);else turn(0,dy>0?1:-1)});
+wrap.addEventListener('click',e=>{if(e.pointerType!=='touch'&&state!=='run')start()});
+pauseBtn.onclick=()=>{pauseBtn.blur();pause()};
+diffEl.addEventListener('change',()=>{if(state==='run')run()});
+newGame();
+</script>
+</body>
+</html>

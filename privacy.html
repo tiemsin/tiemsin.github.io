@@ -8,7 +8,15 @@
   <title>Privacy Policy — Teams-In</title>
   <meta name="description" content="How Teams-In handles your information.">
   <meta name="theme-color" content="#0b0d12">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://jlt67x.com/privacy.html">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Teams-In">
+  <meta property="og:title" content="Privacy Policy — Teams-In"><meta property="og:description" content="How Teams-In handles your information.">
+  <meta property="og:image" content="https://jlt67x.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,6 +39,9 @@ a{color:var(--gold)}
 .logo-mark{font-size:26px}
 .logo-text{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:.08em;background:var(--metal-steel);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .logo-text span{background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.topnav{display:flex;gap:18px;margin-left:12px}
+.topnav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.topnav a:hover,.topnav a.on{color:var(--text)}
 .back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);text-decoration:none;font-size:14px;font-weight:600}
 .back:hover{border-color:var(--gold);color:var(--gold-hi)}
 .page{max-width:820px;margin:0 auto;padding:40px 20px 10px}
@@ -56,6 +67,7 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.2}
 .footer-links{display:flex;flex-wrap:wrap;gap:18px}
 .footer-links a{color:var(--muted);text-decoration:none}
 .footer-links a:hover,.footer-links a.on{color:var(--gold-hi)}
+@media (max-width:760px){.topnav{display:none}}
 @media (max-width:640px){.doc{padding:22px 18px}.back span{display:none}}
   </style>
 </head>
@@ -63,6 +75,7 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.2}
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html" aria-label="Teams-In home"><span class="logo-mark" aria-hidden="true">🎮</span><span class="logo-text">TEAMS<span>-IN</span></span></a>
+      <nav class="topnav" aria-label="Site"><a href="index.html#arcade">Games</a><a href="index.html#tools">Teaching Tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
       <a class="back" href="index.html">← <span>Back to games</span></a>
     </div>
   </header>
@@ -83,6 +96,8 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.2}
       <h2 id="device">2. Information stored on your device</h2>
       <p>Our games save a few small items in your browser’s local storage so the site works the way you left it — for example your win/loss scores, your chosen difficulty level and a short-lived list of available games. This information stays on your device; it is not sent to us. You can delete it at any time by clearing your browser’s site data.</p>
 
+      <p>If you install Teams-In to your home screen or play offline, your browser also keeps copies of the site’s pages and pictures so they open without a connection. These copies are refreshed automatically and can be removed by clearing site data. Some games remember simple answers for the current visit only — for example, Crowd Cue’s age question is stored for the browser session.</p>
+
       <h2 id="ads">3. Advertising (Google AdSense)</h2>
       <p>We use Google AdSense to show ads, which keeps the site free.</p>
       <ul>
@@ -96,6 +111,7 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.2}
       <h2 id="third">4. Other third-party services</h2>
       <ul>
         <li><b>GitHub Pages</b> hosts the website, and the site asks GitHub’s public API for the current list of games. GitHub may log technical data such as your IP address (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>).</li>
+        <li><b>Google Analytics</b> may be used to count visits and see which games are popular, using cookies or similar technology. It does not tell us who you are. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>.</li>
         <li><b>Google Fonts</b> supplies the fonts used on the site (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>).</li>
         <li><b>Google Play.</b> The My Apps section shows app icons hosted by Google and links to Google Play. When you follow a link to Google Play, Google’s own terms and privacy policy apply.</li>
         <li>Game opponents (such as the chess engine) run entirely inside your browser. Your moves are not sent anywhere.</li>
@@ -123,6 +139,7 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.2}
       <span>© <span id="year">2026</span> Teams-In. All rights reserved.</span>
       <nav class="footer-links" aria-label="Footer">
         <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
         <a href="privacy.html" class="on" aria-current="page">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
         <a href="contact.html">Contact Us</a>

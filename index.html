@@ -1,19 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3675455883094537"
-     crossorigin="anonymous"></script>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teams-In — Free Arcade Games, Board Games, Teaching Tools &amp; Apps</title>
-  <meta name="description" content="Teams-In: free arcade games, board games and teaching tools that run instantly in your browser, plus Android apps on Google Play.">
+  <title>Teams-In — Free Online Games, Board Games &amp; Teaching Tools</title>
+  <meta name="description" content="Play free arcade games, classic board games like chess, checkers and Connect Four, and interactive math and science teaching tools right in your browser. No downloads, no sign-up.">
+  <link rel="canonical" href="https://jlt67x.com/">
   <meta name="theme-color" content="#0b0d12">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+
+  <!-- Share previews (Facebook, WhatsApp, X, iMessage…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Teams-In">
+  <meta property="og:title" content="Teams-In — Free Online Games &amp; Teaching Tools">
+  <meta property="og:description" content="Arcade games, chess and classic board games, and hands-on teaching tools. Free, instant, no sign-up.">
+  <meta property="og:url" content="https://jlt67x.com/">
+  <meta property="og:image" content="https://jlt67x.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Icons + installable app -->
+  <link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "name": "Teams-In", "url": "https://jlt67x.com/",
+        "description": "Free arcade games, board games and teaching tools that run in your browser." },
+      { "@type": "Organization", "name": "Teams-In", "url": "https://jlt67x.com/",
+        "logo": "https://jlt67x.com/icon-512.png", "email": "zoletiemsin@gmail.com" }
+    ]
+  }
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3675455883094537" crossorigin="anonymous"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- GOOGLE ADSENSE: paste the code snippet from AdSense on the line below -->
-
   <style>
 :root{
   --bg:#0b0d12;--bg-2:#10131a;--panel:#161a22;--panel-2:#1c212b;--line:#2b303b;
@@ -252,6 +283,59 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+/* ---------- Additions (v2) ---------- */
+a.card{text-decoration:none}
+a.card:hover{text-decoration:none}
+.ad-slot{display:none}
+.ad-slot.on{display:block}
+.age-pill{position:absolute;top:10px;left:10px;z-index:2;padding:3px 9px;border-radius:999px;background:rgba(11,13,18,.8);border:1px solid rgba(224,118,58,.7);color:#ffcfb0;font-size:11px;font-weight:800;letter-spacing:.04em}
+.tag.age{color:#ffcfb0;background:rgba(224,118,58,.12);border-color:rgba(224,118,58,.35)}
+.install-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(232,194,106,.5);background:rgba(232,194,106,.1);color:var(--gold-hi);font:600 14px var(--font-body);cursor:pointer;white-space:nowrap}
+.install-btn:hover{background:rgba(232,194,106,.2)}
+.install-btn[hidden]{display:none}
+
+/* Game details under the player */
+.modal-info{margin-top:14px;display:grid;gap:14px}
+.mi-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mi-top .spacer{flex:1}
+.mi-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font:600 13px var(--font-body);cursor:pointer;text-decoration:none}
+.mi-btn:hover{border-color:var(--gold);color:var(--gold-hi);text-decoration:none}
+.mi-about{margin:0;color:#d3dae3;font-size:15px;max-width:80ch}
+.mi-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mi-box{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mi-box h3{margin:0 0 8px;font-size:15px;color:var(--gold-hi);letter-spacing:.02em}
+.mi-box ol,.mi-box ul{margin:0;padding-left:20px;color:#cfd6df;font-size:14px}
+.mi-box li{margin:3px 0}
+.mi-controls{margin:0;font-size:13px;color:var(--muted)}
+
+/* Guides under the grid (real text for readers and search engines) */
+.guides{margin-top:34px}
+.guides h2{font-size:22px;margin-bottom:6px}
+.guides>p{margin:0 0 14px;color:var(--muted)}
+.guide{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.guide summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"+";margin-left:auto;font:700 20px var(--font-display);color:var(--gold)}
+.guide[open] summary::after{content:"–"}
+.guide summary .gi{width:40px;height:40px;border-radius:10px;overflow:hidden;flex:none;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,var(--c1,#d9b45a),var(--c2,#1c212b))}
+.guide summary .gi img{width:100%;height:100%;object-fit:cover}
+.guide summary strong{display:block;font-family:var(--font-display);font-size:16px}
+.guide summary small{display:block;color:var(--muted);font-size:13px}
+.guide .gbody{padding:0 16px 16px 68px;color:#cfd6df;font-size:14.5px}
+.guide .gbody p{margin:0 0 8px}
+.guide .gbody ol,.guide .gbody ul{margin:6px 0 10px;padding-left:20px}
+.guide .gbody .play{display:inline-block;margin-top:4px;font-weight:700}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:200;padding:10px 18px;border-radius:999px;background:#1f2530;border:1px solid rgba(232,194,106,.5);color:var(--gold-hi);font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.noscript{max-width:720px;margin:30px auto;padding:18px 20px;border:1px solid rgba(232,194,106,.4);border-radius:14px;background:var(--panel);text-align:center}
+.more-link{display:inline-block;margin-top:14px;font-weight:600}
+@media (max-width:640px){
+  .guide .gbody{padding:0 14px 14px}
+  .install-btn span{display:none}
+  .mi-top .spacer{display:none}
+}
   </style>
 </head>
 <body>
@@ -266,12 +350,13 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
         <a href="#board" data-nav="board">Board Games</a>
         <a href="#tools" data-nav="tools">Teaching Tools</a>
         <a href="#apps" data-nav="apps">My Apps</a>
-        <a href="#about">About</a>
+        <a href="about.html">About</a>
       </nav>
       <label class="search">
         <span class="sr-only">Search</span>
         <input id="search" type="search" placeholder="Search games, tools &amp; apps…" autocomplete="off">
       </label>
+      <button class="install-btn" id="installBtn" type="button" hidden>📲 <span>Install</span></button>
     </div>
   </header>
 
@@ -279,9 +364,8 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
     <section class="wrap intro">
       <h1>TEAMS-IN</h1>
       <p class="tagline">Play. Learn. Level up.</p>
-      <p class="intro-sub">Free arcade games, board games and hands-on teaching tools that open instantly in your browser — plus Android apps on Google Play. No downloads, no sign-up.</p>
+      <p class="intro-sub">Free arcade games, classic board games and hands-on teaching tools that open instantly in your browser — plus Android apps on Google Play. No downloads, no sign-up.</p>
 
-      <!-- ===== SECTION TABS ===== -->
       <div class="tabs" role="tablist" aria-label="Sections">
         <button class="tab" type="button" role="tab" id="tab-arcade" data-tab="arcade" aria-controls="games" aria-selected="true">
           <span class="tab-ico" aria-hidden="true">🕹️</span>
@@ -306,16 +390,18 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
       </div>
     </section>
 
-    <!-- AD SLOT 1: TOP BANNER (728x90) -->
+    <noscript>
+      <div class="noscript">Teams-In needs JavaScript to show its games. Please turn it on, or read <a href="about.html">about Teams-In</a>.</div>
+    </noscript>
+
+    <!-- AD SLOT: TOP BANNER (shown only when a slot ID is set in ADS_CONFIG) -->
     <div class="wrap ad-slot ad-banner" aria-label="Advertisement">
       <span class="ad-label">Advertisement</span>
-      <div class="ad-inner" id="ad-top" data-ad="top"><div class="ad-placeholder">Ad space · 728 × 90</div></div>
+      <div class="ad-inner" id="ad-top" data-ad="top"></div>
     </div>
 
-    <!-- ============ HERO / FEATURED ============ -->
     <section class="hero wrap" id="featured" aria-live="polite"></section>
 
-    <!-- ============ LIST + RIGHT-SIDE COLUMN ============ -->
     <section class="wrap layout" id="games" role="tabpanel">
       <div class="layout-main">
         <div class="section-head">
@@ -325,55 +411,59 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
         <div class="filters" id="filters" aria-label="Filter by category"></div>
         <div class="grid" id="grid"></div>
         <div class="empty" id="empty" hidden></div>
+        <section class="guides" id="guides" aria-labelledby="guides-title"></section>
       </div>
 
       <aside class="layout-side">
         <div class="ad-slot ad-rect" aria-label="Advertisement">
           <span class="ad-label">Advertisement</span>
-          <div class="ad-inner" id="ad-side" data-ad="side"><div class="ad-placeholder">Ad space · 300 × 250</div></div>
+          <div class="ad-inner" id="ad-side" data-ad="side"></div>
         </div>
         <div class="panel">
-          <h3>🔥 Most Popular</h3>
+          <h3>🕘 Continue playing</h3>
+          <ol class="toplist" id="recentlist"></ol>
+        </div>
+        <div class="panel">
+          <h3>⭐ Top Picks</h3>
           <ol class="toplist" id="toplist"></ol>
         </div>
         <div class="panel">
-          <h3>⭐ Newest</h3>
+          <h3>🆕 Newest</h3>
           <ol class="toplist" id="newlist"></ol>
         </div>
         <div class="ad-slot ad-tall" aria-label="Advertisement">
           <span class="ad-label">Advertisement</span>
-          <div class="ad-inner" id="ad-side-tall" data-ad="sideTall"><div class="ad-placeholder">Ad space · 300 × 600</div></div>
+          <div class="ad-inner" id="ad-side-tall" data-ad="sideTall"></div>
         </div>
       </aside>
     </section>
 
-    <!-- AD SLOT 4: BOTTOM BANNER (728x90) -->
     <div class="wrap ad-slot ad-banner" aria-label="Advertisement">
       <span class="ad-label">Advertisement</span>
-      <div class="ad-inner" id="ad-bottom" data-ad="bottom"><div class="ad-placeholder">Ad space · 728 × 90</div></div>
+      <div class="ad-inner" id="ad-bottom" data-ad="bottom"></div>
     </div>
 
-    <!-- ============ ABOUT ============ -->
     <section class="wrap about" id="about">
       <div class="about-head">
         <h2>About Teams-In</h2>
-        <p>Teams-In is a free collection of browser games and learning tools, plus Android apps from the same developer. Everything on the site runs right on the page, so you can jump in on any device in seconds.</p>
+        <p>Teams-In is a free collection of browser games and learning tools, plus Android apps from the same independent developer. Everything runs right on the page, so you can jump in on any phone, tablet or computer in seconds.</p>
+        <a class="more-link" href="about.html">Read more about Teams-In →</a>
       </div>
       <div class="features">
         <div class="feature">
           <div class="fi" aria-hidden="true">⚡</div>
           <h3>Instant play</h3>
-          <p>No apps to install and nothing to download. Pick a game or tool and it opens straight away.</p>
+          <p>No apps to install and nothing to download. Pick a game or tool and it opens straight away — you can even install Teams-In to your home screen.</p>
         </div>
         <div class="feature">
           <div class="fi" aria-hidden="true">🎓</div>
           <h3>Made for learning</h3>
-          <p>Teaching Tools turn lessons into hands-on activities for the classroom, homework and self-study.</p>
+          <p>Teaching Tools turn lessons on geometry, number facts and electric circuits into hands-on activities for the classroom, homework and self-study.</p>
         </div>
         <div class="feature">
           <div class="fi" aria-hidden="true">🛡️</div>
           <h3>Free, no sign-up</h3>
-          <p>No accounts and no personal details needed. Your scores stay on your own device.</p>
+          <p>No accounts and no personal details needed. Your scores and settings stay on your own device.</p>
         </div>
       </div>
       <div class="cta">
@@ -404,12 +494,12 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
           <li><a href="#board" data-goto="board">Board Games</a></li>
           <li><a href="#tools" data-goto="tools">Teaching Tools</a></li>
           <li><a href="#apps" data-goto="apps">My Apps</a></li>
-          <li><a href="#about">About</a></li>
         </ul>
       </div>
       <div>
         <h4>Legal &amp; Help</h4>
         <ul>
+          <li><a href="about.html">About Us</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="contact.html">Contact Us</a></li>
@@ -417,12 +507,12 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <span>© <span id="year"></span> Teams-In. All rights reserved. · <a class="to-top" href="privacy.html">Privacy</a> · <a class="to-top" href="terms.html">Terms</a> · <a class="to-top" href="contact.html">Contact</a></span>
+      <span>© <span id="year"></span> Teams-In. All rights reserved.</span>
       <a class="to-top" href="#top">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- ============ PLAYER MODAL ============ -->
+  <!-- ============ PLAYER ============ -->
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-dialog">
       <div class="modal-head">
@@ -431,133 +521,87 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
         <button class="icon-btn" id="modal-close" type="button" aria-label="Close player">✕ Close</button>
       </div>
       <div class="modal-frame" id="modal-frame"></div>
-      <!-- AD SLOT 5: MODAL BANNER (728x90) -->
+      <div class="modal-info" id="modal-info"></div>
       <div class="ad-slot ad-banner" aria-label="Advertisement">
         <span class="ad-label">Advertisement</span>
-        <div class="ad-inner" id="ad-modal" data-ad="modal"><div class="ad-placeholder">Ad space · 728 × 90</div></div>
+        <div class="ad-inner" id="ad-modal" data-ad="modal"></div>
       </div>
     </div>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="games.js"></script>
   <script>
   /* =====================================================================
-     HOW TO ADD CONTENT (notes for the site owner — not shown on the page)
+     TEAMS-IN — SITE SETTINGS (notes for the site owner, not shown on page)
      ---------------------------------------------------------------------
-     Upload files to the root of the GitHub repository. The file-name
-     prefix decides which tab the file appears in:
-
-       com1....html  → Arcade Games     e.g. com1space-race.html + com1space-race.png
-       com2....html  → Board Games      e.g. com2chess.html      + com2chess.png
-       com3....html  → Teaching Tools   e.g. com3fractions.html  + com3fractions.png
-
-     MY APPS tab: open apps.html and paste the Google Play link of each
-     new app where it says "PASTE NEW APPS BELOW". Nothing to change here.
-
-     • The icon must have the SAME name as the page (PNG recommended,
-       512 × 512 px, square). WebP / JPG / SVG / GIF also work.
-     • The title is made from the file name without the prefix:
-       com1space-race.html → "Space Race"
-     • HTML files WITHOUT a com1/com2/com3 prefix are ignored (e.g. privacy.html, terms.html, contact.html, apps.html).
-     • Optional: add an entry to MANUAL_GAMES below for a custom title,
-       description, category, controls, "added" date or featured: true.
+     ADD A GAME / TOOL:  upload  comX....html  +  comX....png (512 × 512)
+         com1 → Arcade Games   com2 → Board Games   com3 → Teaching Tools
+       It appears automatically. To give it a description and "How to
+       play" steps, add an entry in games.js (optional).
+     ADD AN APP:  paste its Google Play link in apps.html.
+     Full guide: README.md
      ===================================================================== */
 
-  /* ===== PART 1: ADS SETTINGS ===== */
+  var SITE_URL = "https://jlt67x.com/";
+
+  /* Google AdSense. Auto ads already run from the code in <head>.
+     To also use the fixed ad boxes on this page, create "Display ad"
+     units in AdSense and paste each unit's data-ad-slot number below.
+     Boxes without a number stay hidden (no empty "Ad space" boxes). */
   var ADS_CONFIG = {
-    publisherId: "",          // e.g. "ca-pub-1234567890123456"
+    publisherId: "ca-pub-3675455883094537",
     slots: { top: "", side: "", sideTall: "", bottom: "", modal: "", feed: "" }
   };
 
-  /* ===== PART 2: SECTIONS + AUTO-DISCOVERY ===== */
+  /* Google Analytics 4 (optional, free). Paste your Measurement ID,
+     e.g. "G-AB12CD34EF", to count visitors and see which games are played. */
+  var ANALYTICS_ID = "";
+
   var SECTIONS = {
     arcade: { prefix: "com1", title: "Arcade Games",   defaultGenre: "Arcade",   noun: "game",
-              playLabel: "▶ Play now",  badge: "Featured game", controlsLabel: "🎮 Controls: ",
-              emptyIcon: "🕹️", emptyText: "Games are on their way — check back soon!" },
-    board:  { prefix: "com2", title: "Board Games",    defaultGenre: "Strategy",    noun: "game",
-              playLabel: "▶ Play now",  badge: "Featured board game", controlsLabel: "🎮 Controls: ",
-              emptyIcon: "♟️", emptyText: "Board games are on their way — check back soon!" },
+              playLabel: "▶ Play now",  badge: "Featured game", howLabel: "How to play",
+              emptyIcon: "🕹️", emptyText: "Games are on their way — check back soon!",
+              guideIntro: "Quick guides to every arcade game on Teams-In." },
+    board:  { prefix: "com2", title: "Board Games",    defaultGenre: "Strategy", noun: "game",
+              playLabel: "▶ Play now",  badge: "Featured board game", howLabel: "How to play",
+              emptyIcon: "♟️", emptyText: "Board games are on their way — check back soon!",
+              guideIntro: "Rules and tips for each classic board game, all playable against the computer." },
     tools:  { prefix: "com3", title: "Teaching Tools", defaultGenre: "Teaching", noun: "tool",
-              playLabel: "▶ Open tool", badge: "Featured tool", controlsLabel: "📘 How to use: ",
-              emptyIcon: "🎓", emptyText: "Teaching tools are coming soon — check back shortly!" },
+              playLabel: "▶ Open tool", badge: "Featured tool", howLabel: "How to use",
+              emptyIcon: "🎓", emptyText: "Teaching tools are coming soon — check back shortly!",
+              guideIntro: "What each tool teaches and how to use it in class or at home." },
     apps:   { prefix: null,   title: "My Apps",        defaultGenre: "Android",  noun: "app",
-              playLabel: "Get it on Google Play ↗", badge: "Featured app", controlsLabel: "",
-              emptyIcon: "📱", emptyText: "Apps are coming soon — check back shortly!" }
+              playLabel: "Get it on Google Play ↗", badge: "Featured app", howLabel: "",
+              emptyIcon: "📱", emptyText: "Apps are coming soon — check back shortly!", guideIntro: "" }
   };
 
-  var APPS_FILE = "apps.html";   // the file where you paste Google Play links
+  var APPS_FILE = "apps.html";
 
   var AUTO_GAMES_CONFIG = {
-    owner: "tiemsin",
-    repo: "tiemsin.github.io",
-    branch: "main",
+    owner: "tiemsin", repo: "tiemsin.github.io", branch: "main",
     defaultControls: "Keyboard / Mouse / Touch",
-    cacheMinutes: 2,
+    cacheMinutes: 5,
     iconExtensions: ["png", "webp", "jpg", "jpeg", "svg", "gif"]
   };
 
-  /* ===== PART 3: OPTIONAL DETAILS (custom text, category, dates) =====
-     The tab comes from the url prefix (com1 / com2 / com3). Icons: same name + .png */
-  var MANUAL_GAMES = [
-    { id: "snake", title: "Steel Snake", genre: "Arcade", emoji: "🐍", colors: ["#d9b45a", "#4a3a14"],
-      desc: "The classic snake game with a shiny metallic twist. Eat, grow, and don't hit yourself!",
-      controls: "Arrow keys / WASD · Swipe on mobile · Space to pause",
-      type: "embed", url: "com1snake.html", added: "2026-12-01", plays: 1200, featured: true },
-
-    /* ---- Board games (com2) ---- */
-    { id: "tic-tac-toe", title: "Tic Tac Toe", genre: "Classic", emoji: "❌", colors: ["#aeb8c7", "#3b4455"],
-      desc: "Classic three-in-a-row against a computer that never blinks on Hard.",
-      controls: "Tap or click a square", type: "embed", url: "com2tic-tac-toe.html", added: "2026-12-01", plays: 980 },
-    { id: "connect-four", title: "Connect Four", genre: "Strategy", emoji: "🔴", colors: ["#8da2c0", "#2f3d57"],
-      desc: "Drop gold discs and line up four before the computer does.",
-      controls: "Tap a column · Keys 1–7", type: "embed", url: "com2connect-four.html", added: "2026-12-01", plays: 940 },
-    { id: "checkers", title: "Checkers", genre: "Strategy", emoji: "⚫", colors: ["#d9b45a", "#4a3a14"],
-      desc: "Jump, capture and crown kings in classic checkers with forced captures.",
-      controls: "Tap a glowing piece, then a highlighted square", type: "embed", url: "com2checkers.html", added: "2026-12-01", plays: 910 },
-    { id: "reversi", title: "Reversi", genre: "Strategy", emoji: "⚪", colors: ["#6fb3a3", "#1f4a42"],
-      desc: "Outflank and flip discs to own the board. Simple to learn, deep to master.",
-      controls: "Tap a ringed square to place a disc", type: "embed", url: "com2reversi.html", added: "2026-12-01", plays: 870 },
-    { id: "gomoku", title: "Gomoku", genre: "Strategy", emoji: "⚫", colors: ["#d98a5b", "#6e3419"],
-      desc: "Five in a row on a 15×15 board — block the computer and build your line.",
-      controls: "Tap an intersection to place a stone", type: "embed", url: "com2gomoku.html", added: "2026-12-01", plays: 760 },
-    { id: "mancala", title: "Mancala", genre: "Classic", emoji: "🫘", colors: ["#d9b45a", "#4a3a14"],
-      desc: "Sow seeds around the board, earn extra turns and capture your way to victory.",
-      controls: "Tap a pit on your side", type: "embed", url: "com2mancala.html", added: "2026-12-01", plays: 720 },
-    { id: "dots-and-boxes", title: "Dots and Boxes", genre: "Pencil & Paper", emoji: "🔲", colors: ["#9a8ccf", "#352e5c"],
-      desc: "Draw lines, close boxes and take another turn. Don't hand over a chain!",
-      controls: "Tap between two dots to draw a line", type: "embed", url: "com2dots-and-boxes.html", added: "2026-12-01", plays: 690 },
-    { id: "peg-solitaire", title: "Peg Solitaire", genre: "Puzzle", emoji: "🟡", colors: ["#d9b45a", "#4a3a14"],
-      desc: "Jump pegs until only one is left — in the centre for a perfect game.",
-      controls: "Tap a peg, then a glowing hole · Undo anytime", type: "embed", url: "com2peg-solitaire.html", added: "2026-12-01", plays: 650 },
-    { id: "snakes-and-ladders", title: "Snakes and Ladders", genre: "Dice", emoji: "🐍", colors: ["#6fb3a3", "#1f4a42"],
-      desc: "Roll the die, climb ladders, dodge snakes and race the computer to 100.",
-      controls: "Roll button · Space or Enter to roll", type: "embed", url: "com2snakes-and-ladders.html", added: "2026-12-01", plays: 830 },
-    { id: "battleship", title: "Battleship", genre: "Strategy", emoji: "🚢", colors: ["#8da2c0", "#2f3d57"],
-      desc: "Hunt down the enemy fleet before it finds yours.",
-      controls: "Tap a square in enemy waters to fire", type: "embed", url: "com2battleship.html", added: "2026-12-01", plays: 900 }
-  ];
-
-  /* ===== PART 4: SITE CODE ===== */
+  /* ===== SITE CODE ===== */
   (function () {
     "use strict";
-
-    var grid = document.getElementById("grid");
-    var filtersEl = document.getElementById("filters");
-    var countEl = document.getElementById("count");
-    var emptyEl = document.getElementById("empty");
-    var searchEl = document.getElementById("search");
-    var featuredEl = document.getElementById("featured");
-    var sectionTitle = document.getElementById("section-title");
-    var modal = document.getElementById("modal");
-    var modalTitle = document.getElementById("modal-title");
-    var modalFrame = document.getElementById("modal-frame");
-    var lastFocus = null;
-
+    var $ = function (id) { return document.getElementById(id); };
+    var grid = $("grid"), filtersEl = $("filters"), countEl = $("count"), emptyEl = $("empty"),
+        searchEl = $("search"), featuredEl = $("featured"), sectionTitle = $("section-title"),
+        guidesEl = $("guides"), modal = $("modal"), modalTitle = $("modal-title"),
+        modalFrame = $("modal-frame"), modalInfo = $("modal-info"), toastEl = $("toast");
+    var lastFocus = null, current = null;
     var state = { tab: "arcade", genre: "All", query: "" };
-    var AD_EVERY = 8;
+    var AD_EVERY = 8, NEW_DAYS = 14;
     var PALETTES = [["#d9b45a","#4a3a14"],["#8da2c0","#2f3d57"],["#9a8ccf","#352e5c"],["#6fb3a3","#1f4a42"],["#d98a5b","#6e3419"],["#aeb8c7","#3b4455"]];
     var EMOJIS = { arcade: ["🕹️","👾","🎯","⚡","🧩","🏆","🚀","🎲"], board: ["♟️","🎲","⚫","🃏","🧩","🏁","👑","🔷"], tools: ["📐","🧪","🔬","📊","🧮","🌍","📚","✏️"] };
+    var CATALOG = window.TEAMSIN_GAMES || {};
     var APPS = [];
 
+    /* ---------- helpers ---------- */
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
         return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -565,35 +609,29 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
     }
     function hashString(str) { var h = 0; for (var i = 0; i < str.length; i++) { h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; } return Math.abs(h); }
     function baseName(url) { return String(url || "").split("?")[0].split("#")[0].replace(/^.*\//, "").replace(/\.html?$/i, ""); }
-
-    // "com1chess.html" -> "arcade", "com2fractions.html" -> "tools", anything else -> null
     function sectionOf(url) {
       var b = baseName(url).toLowerCase();
       for (var key in SECTIONS) if (SECTIONS[key].prefix && b.indexOf(SECTIONS[key].prefix) === 0) return key;
       return null;
     }
     function stripPrefix(name) { return name.replace(/^com[1-3][-_ ]?/i, ""); }
-    function slugToTitle(filename) {
-      var t = stripPrefix(baseName(filename)).replace(/[-_]+/g, " ").replace(/\b\w/g, function (ch) { return ch.toUpperCase(); }).trim();
-      return t || filename;
-    }
-    function filenameToId(filename) {
-      return stripPrefix(baseName(filename)).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "item";
-    }
-    function isNew(g) {
-      if (!g.added) return false;
-      var days = (Date.now() - new Date(g.added).getTime()) / 86400000;
-      return days >= 0 && days <= 14;
-    }
+    function slugToTitle(f) { return stripPrefix(baseName(f)).replace(/[-_]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }).trim() || f; }
+    function filenameToId(f) { return stripPrefix(baseName(f)).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "item"; }
+    function isNew(g) { if (!g.added) return false; var d = (Date.now() - new Date(g.added).getTime()) / 86400000; return d >= 0 && d <= NEW_DAYS; }
+    function colorVars(g) { var c = g.colors || ["#d9b45a", "#1c212b"]; return "--c1:" + esc(c[0]) + ";--c2:" + esc(c[1]); }
     function art(g) {
       return g.thumb
-        ? '<img class="game-icon" src="' + esc(g.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-emoji="' + esc(g.emoji || "🎮") + '"' +
+        ? '<img class="game-icon" src="' + esc(g.thumb) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-emoji="' + esc(g.emoji || "🎮") + '"' +
           (g.thumb2 ? ' data-fallback="' + esc(g.thumb2) + '"' : "") + ">"
         : esc(g.emoji || "🎮");
     }
-    function colorVars(g) { var c = g.colors || ["#d9b45a", "#1c212b"]; return "--c1:" + esc(c[0]) + ";--c2:" + esc(c[1]); }
+    function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { toastEl.classList.remove("show"); }, 2600); }
+    var store = {
+      get: function (k, d) { try { var v = localStorage.getItem("teamsin_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      set: function (k, v) { try { localStorage.setItem("teamsin_" + k, JSON.stringify(v)); } catch (e) {} }
+    };
 
-    // If an icon fails to load, show the emoji instead
+    // Missing icon → try the fallback picture, then the emoji
     document.addEventListener("error", function (e) {
       var img = e.target;
       if (img && img.tagName === "IMG" && img.classList.contains("game-icon")) {
@@ -603,113 +641,136 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
       }
     }, true);
 
-    function buildIconMap(files) {
-      var exts = AUTO_GAMES_CONFIG.iconExtensions.map(function (x) { return x.toLowerCase(); });
-      var map = {}, rank = {};
-      files.forEach(function (f) {
-        if (!f || f.type !== "file") return;
-        var m = /^(.*)\.([a-z0-9]+)$/i.exec(f.name); if (!m) return;
-        var r = exts.indexOf(m[2].toLowerCase()); if (r === -1) return;
-        var key = m[1].toLowerCase();
-        if (!(key in rank) || r < rank[key]) { rank[key] = r; map[key] = f.name; }
-      });
-      return map;
+    /* ---------- catalog ---------- */
+    function catalogFor(file) {
+      var b = baseName(file).toLowerCase();
+      for (var k in CATALOG) if (Object.prototype.hasOwnProperty.call(CATALOG, k) && baseName(k).toLowerCase() === b) return CATALOG[k];
+      return null;
     }
-    function iconFor(url, iconMap) { return (iconMap && iconMap[baseName(url).toLowerCase()]) || ""; }
-
-    function prepare(g) {
-      var copy = {}; for (var k in g) if (Object.prototype.hasOwnProperty.call(g, k)) copy[k] = g[k];
-      copy.section = copy.section || sectionOf(copy.url) || "arcade";
-      copy.genre = copy.genre || SECTIONS[copy.section].defaultGenre;
-      return copy;
+    function makeGame(file, icon) {
+      var section = sectionOf(file); if (!section) return null;
+      var c = catalogFor(file) || {}, h = hashString(file.toLowerCase()), title = c.title || slugToTitle(file);
+      var E = EMOJIS[section] || EMOJIS.arcade;
+      return {
+        id: filenameToId(file), url: file, section: section, type: "embed",
+        title: title, genre: c.genre || SECTIONS[section].defaultGenre,
+        emoji: c.emoji || E[h % E.length], colors: c.colors || PALETTES[h % PALETTES.length],
+        desc: c.desc || ((section === "tools" ? "Open " : "Play ") + title + " right in your browser."),
+        about: c.about || "", howto: c.howto || [], learn: c.learn || [],
+        controls: c.controls || AUTO_GAMES_CONFIG.defaultControls,
+        age: c.age || "", added: c.added || "", featured: !!c.featured, pick: c.pick || 999,
+        thumb: icon || (baseName(file) + ".png")
+      };
     }
-
-    var GAMES = MANUAL_GAMES.map(prepare);
+    function uniqueIds(list) {
+      var seen = {};
+      list.forEach(function (g) { if (seen[g.id]) g.id = g.id + "-" + g.section; seen[g.id] = true; });
+      return list;
+    }
+    // Before GitHub answers, show every game listed in games.js
+    var GAMES = uniqueIds(Object.keys(CATALOG).map(function (f) { return makeGame(f); }).filter(Boolean));
 
     function inTab(tab) { return tab === "apps" ? APPS : GAMES.filter(function (g) { return g.section === tab; }); }
     function allItems() { return GAMES.concat(APPS); }
+    function byId(id) { return allItems().filter(function (x) { return x.id === id; })[0]; }
     function matches(g, q) {
       if (!q) return true;
-      return (g.title + " " + (g.genre || "") + " " + (g.desc || "")).toLowerCase().indexOf(q) !== -1;
+      return (g.title + " " + g.genre + " " + g.desc + " " + (g.about || "")).toLowerCase().indexOf(q) !== -1;
     }
 
-    /* ---------- Rendering ---------- */
+    /* ---------- rendering ---------- */
     function renderTabs() {
       Object.keys(SECTIONS).forEach(function (key) {
-        var t = document.getElementById("tab-" + key);
-        t.setAttribute("aria-selected", String(key === state.tab));
-        document.getElementById("count-" + key).textContent = inTab(key).length;
+        $("tab-" + key).setAttribute("aria-selected", String(key === state.tab));
+        $("count-" + key).textContent = inTab(key).length;
       });
       document.querySelectorAll("[data-nav]").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-nav") === state.tab); });
       sectionTitle.textContent = SECTIONS[state.tab].title;
     }
+    function playHref(g) { return g.type === "link" ? g.url : g.url; }
+    function linkAttrs(g) { return g.type === "link" ? ' target="_blank" rel="noopener"' : ""; }
 
     function renderHero() {
       var list = inTab(state.tab);
-      var g = list.filter(function (x) { return x.featured; })[0] || list[0];
+      var g = list.filter(function (x) { return x.featured; })[0] || list.slice().sort(function (a, b) { return a.pick - b.pick; })[0];
       if (!g) { featuredEl.hidden = true; featuredEl.innerHTML = ""; return; }
       var S = SECTIONS[g.section];
       featuredEl.hidden = false;
       featuredEl.innerHTML =
         '<div class="hero-card" style="' + colorVars(g) + '"><div>' +
-          '<span class="badge">' + esc(S.badge) + '</span>' +
+          '<span class="badge">' + esc(S.badge) + "</span>" +
           "<h2>" + esc(g.title) + "</h2><p>" + esc(g.desc) + "</p>" +
-          '<button class="btn btn-play" type="button" data-play="' + esc(g.id) + '">' + esc(S.playLabel) + '</button>' +
+          '<a class="btn btn-play" href="' + esc(playHref(g)) + '"' + linkAttrs(g) + ' data-play="' + esc(g.id) + '">' + esc(S.playLabel) + "</a>" +
         '</div><div class="hero-art" aria-hidden="true">' + art(g) + "</div></div>";
     }
-
     function renderFilters() {
       var genres = ["All"];
       inTab(state.tab).forEach(function (g) { if (g.genre && genres.indexOf(g.genre) === -1) genres.push(g.genre); });
       if (genres.indexOf(state.genre) === -1) state.genre = "All";
-      filtersEl.innerHTML = genres.length < 3 ? "" : genres.map(function (name) {
-        return '<button class="chip" type="button" data-genre="' + esc(name) + '" aria-pressed="' + (name === state.genre) + '">' + esc(name) + "</button>";
+      filtersEl.innerHTML = genres.length < 3 ? "" : genres.map(function (n) {
+        return '<button class="chip" type="button" data-genre="' + esc(n) + '" aria-pressed="' + (n === state.genre) + '">' + esc(n) + "</button>";
       }).join("");
     }
-
     function adCard(n) {
       return '<div class="ad-slot ad-banner ad-card" aria-label="Advertisement"><span class="ad-label">Advertisement</span>' +
-        '<div class="ad-inner" id="ad-feed-' + n + '" data-ad="feed"><div class="ad-placeholder">Ad space · in-feed</div></div></div>';
+        '<div class="ad-inner" id="ad-feed-' + n + '" data-ad="feed"></div></div>';
     }
+    function tagClass(g) { return g.section === "arcade" ? "" : " " + g.section.replace(/s$/, ""); }
 
     function renderGrid() {
-      var q = state.query.trim().toLowerCase();
-      var S = SECTIONS[state.tab];
-      var all = inTab(state.tab);
+      var q = state.query.trim().toLowerCase(), S = SECTIONS[state.tab], all = inTab(state.tab);
       var list = all.filter(function (g) { return (state.genre === "All" || g.genre === state.genre) && matches(g, q); });
-
+      var feedOn = adsOn && ADS_CONFIG.slots.feed;
       var html = "";
       list.forEach(function (g, i) {
         html +=
-          '<button class="card" type="button" data-play="' + esc(g.id) + '">' +
+          '<a class="card" href="' + esc(playHref(g)) + '"' + linkAttrs(g) + ' data-play="' + esc(g.id) + '">' +
             (isNew(g) ? '<span class="new-pill">NEW</span>' : "") +
+            (g.age ? '<span class="age-pill">' + esc(g.age) + "</span>" : "") +
             '<div class="thumb" style="' + colorVars(g) + '">' + art(g) + "</div>" +
-            '<div class="card-body"><span class="tag' + (g.section === "arcade" ? "" : " " + g.section.replace(/s$/, "")) + '">' + esc(g.genre) + "</span>" +
-            "<h3>" + esc(g.title) + "</h3><p>" + esc(g.desc || "") + "</p>" +
-            (g.section === "apps" ? '<span class="gp">Get it on Google Play ↗</span>' : "") + "</div></button>";
-        if ((i + 1) % AD_EVERY === 0 && i + 1 < list.length) html += adCard((i + 1) / AD_EVERY);
+            '<div class="card-body"><span class="tag' + tagClass(g) + '">' + esc(g.genre) + "</span>" +
+            "<h3>" + esc(g.title) + "</h3><p>" + esc(g.desc) + "</p>" +
+            (g.section === "apps" ? '<span class="gp">Get it on Google Play ↗</span>' : "") + "</div></a>";
+        if (feedOn && (i + 1) % AD_EVERY === 0 && i + 1 < list.length) html += adCard((i + 1) / AD_EVERY);
       });
       grid.innerHTML = html;
       countEl.textContent = list.length + " " + S.noun + (list.length === 1 ? "" : "s");
-
-      if (list.length) { emptyEl.hidden = true; }
+      if (list.length) emptyEl.hidden = true;
       else {
         emptyEl.hidden = false;
         if (q) {
           var btns = "";
-          Object.keys(SECTIONS).forEach(function (other) {
-            if (other === state.tab) return;
-            var n = inTab(other).filter(function (g) { return matches(g, q); }).length;
-            if (n) btns += ' <button class="btn btn-ghost" type="button" data-goto="' + other + '">See ' + n + " in " + esc(SECTIONS[other].title) + "</button>";
+          Object.keys(SECTIONS).forEach(function (o) {
+            if (o === state.tab) return;
+            var n = inTab(o).filter(function (g) { return matches(g, q); }).length;
+            if (n) btns += ' <button class="btn btn-ghost" type="button" data-goto="' + o + '">See ' + n + " in " + esc(SECTIONS[o].title) + "</button>";
           });
-          emptyEl.innerHTML = '<span class="em-ico">🔍</span>No ' + S.noun + 's match “' + esc(state.query.trim()) + '”.' + (btns ? "<br>" + btns : "");
-        } else if (all.length) {
-          emptyEl.innerHTML = '<span class="em-ico">🔍</span>Nothing in this category yet.';
-        } else {
-          emptyEl.innerHTML = '<span class="em-ico">' + S.emptyIcon + "</span>" + esc(S.emptyText);
-        }
+          emptyEl.innerHTML = '<span class="em-ico">🔍</span>No ' + S.noun + "s match “" + esc(state.query.trim()) + "”." + (btns ? "<br>" + btns : "");
+        } else if (all.length) emptyEl.innerHTML = '<span class="em-ico">🔍</span>Nothing in this category yet.';
+        else emptyEl.innerHTML = '<span class="em-ico">' + S.emptyIcon + "</span>" + esc(S.emptyText);
       }
       fillAds(grid);
+    }
+
+    function listHTML(items, ordered) {
+      if (!items || !items.length) return "";
+      var t = ordered ? "ol" : "ul";
+      return "<" + t + ">" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</" + t + ">";
+    }
+    function renderGuides() {
+      var S = SECTIONS[state.tab];
+      var list = inTab(state.tab).filter(function (g) { return g.about; }).sort(function (a, b) { return a.pick - b.pick; });
+      if (state.tab === "apps" || !list.length) { guidesEl.innerHTML = ""; guidesEl.hidden = true; return; }
+      guidesEl.hidden = false;
+      guidesEl.innerHTML = '<h2 id="guides-title">' + esc(S.title) + " guides</h2><p>" + esc(S.guideIntro) + "</p>" +
+        list.map(function (g) {
+          return '<details class="guide"><summary><span class="gi" style="' + colorVars(g) + '">' + art(g) + "</span>" +
+            "<span><strong>" + esc(g.title) + "</strong><small>" + esc(g.desc) + "</small></span></summary>" +
+            '<div class="gbody"><p>' + esc(g.about) + "</p>" +
+            (g.learn.length ? "<b>What you'll practise</b>" + listHTML(g.learn) : "") +
+            (g.howto.length ? "<b>" + esc(S.howLabel) + "</b>" + listHTML(g.howto, true) : "") +
+            '<a class="play" href="' + esc(g.url) + '" data-play="' + esc(g.id) + '">' + esc(S.playLabel) + " — " + esc(g.title) + "</a></div></details>";
+        }).join("");
     }
 
     function miniItem(g) {
@@ -717,21 +778,19 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
         '<span class="mini" style="' + colorVars(g) + '">' + art(g) + "</span>" +
         '<span><span class="t">' + esc(g.title) + "</span><small>" + esc(g.genre) + "</small></span></button></li>";
     }
-
     function renderSidebar() {
       var list = state.tab === "apps" ? [] : inTab(state.tab);
-      var popular = list.slice().sort(function (a, b) { return (b.plays || 0) - (a.plays || 0); }).slice(0, 5);
-      var newest = list.filter(function (g) { return g.added; })
-        .sort(function (a, b) { return new Date(b.added) - new Date(a.added); }).slice(0, 5);
-      document.getElementById("toplist").innerHTML = popular.map(miniItem).join("");
-      document.getElementById("newlist").innerHTML = newest.map(miniItem).join("");
+      var picks = list.slice().sort(function (a, b) { return a.pick - b.pick || a.title.localeCompare(b.title); }).slice(0, 5);
+      var newest = list.filter(function (g) { return g.added; }).sort(function (a, b) { return new Date(b.added) - new Date(a.added) || a.pick - b.pick; }).slice(0, 5);
+      var recent = store.get("recent", []).map(byId).filter(Boolean).slice(0, 5);
+      $("toplist").innerHTML = picks.map(miniItem).join("");
+      $("newlist").innerHTML = newest.map(miniItem).join("");
+      $("recentlist").innerHTML = recent.map(miniItem).join("");
     }
-
     function rerenderAll() {
-      GAMES.sort(function (a, b) { return String(a.title || "").localeCompare(String(b.title || ""), undefined, { sensitivity: "base" }); });
-      renderTabs(); renderHero(); renderFilters(); renderGrid(); renderSidebar();
+      GAMES.sort(function (a, b) { return String(a.title).localeCompare(String(b.title), undefined, { sensitivity: "base" }); });
+      renderTabs(); renderHero(); renderFilters(); renderGrid(); renderGuides(); renderSidebar();
     }
-
     function setTab(tab, opts) {
       if (!SECTIONS[tab]) return;
       opts = opts || {};
@@ -741,130 +800,132 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
       if (opts.scroll) document.querySelector(".tabs").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    /* ---------- Player ---------- */
-    function openGame(id) {
-      var g = allItems().filter(function (x) { return x.id === id; })[0];
+    /* ---------- player ---------- */
+    function infoHTML(g) {
+      var S = SECTIONS[g.section];
+      var h = '<div class="mi-top"><span class="tag' + tagClass(g) + '">' + esc(g.genre) + "</span>" +
+        (g.age ? '<span class="tag age">Ages ' + esc(g.age) + "</span>" : "") +
+        '<span class="spacer"></span>' +
+        '<button class="mi-btn" type="button" data-share="' + esc(g.id) + '">🔗 Share</button>' +
+        '<a class="mi-btn" href="' + esc(g.url) + '" target="_blank" rel="noopener">↗ Open full page</a></div>';
+      if (g.about) h += '<p class="mi-about">' + esc(g.about) + "</p>";
+      var cols = "";
+      if (g.howto.length) cols += '<div class="mi-box"><h3>' + esc(S.howLabel) + "</h3>" + listHTML(g.howto, true) + "</div>";
+      if (g.learn.length) cols += "<div class=\"mi-box\"><h3>What you'll practise</h3>" + listHTML(g.learn) + "</div>";
+      if (cols) h += '<div class="mi-cols">' + cols + "</div>";
+      if (g.controls) h += '<p class="mi-controls">🎮 ' + esc(g.controls) + "</p>";
+      return h;
+    }
+    function remember(id) {
+      var r = store.get("recent", []).filter(function (x) { return x !== id; });
+      r.unshift(id); store.set("recent", r.slice(0, 8));
+    }
+    function openGame(id, fromHash) {
+      var g = byId(id);
       if (!g) return;
       if (g.type === "link") { window.open(g.url, "_blank", "noopener"); return; }
-      lastFocus = document.activeElement;
+      if (!fromHash) { try { history.pushState(null, "", "#play-" + g.id); } catch (e) {} }
+      current = g; lastFocus = document.activeElement;
       modalTitle.textContent = g.title;
       modalFrame.innerHTML = "";
       var f = document.createElement("iframe");
-      f.src = g.url + (g.url.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
+      f.src = g.url;
       f.title = g.title;
       f.setAttribute("allow", "fullscreen; gamepad; autoplay");
+      f.setAttribute("referrerpolicy", "same-origin");
       f.addEventListener("load", function () { try { f.focus(); if (f.contentWindow) f.contentWindow.focus(); } catch (e) {} });
       modalFrame.appendChild(f);
-      var hint = modal.querySelector(".modal-controls");
-      if (!hint) { hint = document.createElement("div"); hint.className = "modal-controls"; modalFrame.insertAdjacentElement("afterend", hint); }
-      hint.textContent = g.controls ? SECTIONS[g.section].controlsLabel + g.controls : "";
+      modalInfo.innerHTML = infoHTML(g);
       modal.hidden = false;
       fillAds(modal);
       document.body.style.overflow = "hidden";
-      document.getElementById("modal-close").focus();
+      $("modal-close").focus();
+      remember(g.id);
+      track("play_game", { game_id: g.id, section: g.section });
     }
-    function closeGame() {
+    function closeGame(fromHistory) {
       if (modal.hidden) return;
-      modal.hidden = true; modalFrame.innerHTML = ""; document.body.style.overflow = "";
+      modal.hidden = true; modalFrame.innerHTML = ""; current = null;
+      document.body.style.overflow = "";
+      if (!fromHistory && location.hash.indexOf("#play-") === 0) { try { history.replaceState(null, "", "#" + state.tab); } catch (e) {} }
+      renderSidebar();
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     function fullscreen() {
       var f = modalFrame.querySelector("iframe"); if (!f) return;
       var req = f.requestFullscreen || f.webkitRequestFullscreen; if (req) req.call(f);
     }
-
-    /* ---------- Auto-discover com1 / com2 files in the GitHub repo ---------- */
-    function buildAutoGame(fileObj, iconMap) {
-      var name = fileObj.name, h = hashString(name), section = sectionOf(name);
-      var title = slugToTitle(name);
-      return {
-        id: filenameToId(name), title: title, section: section,
-        genre: SECTIONS[section].defaultGenre,
-        emoji: EMOJIS[section][h % EMOJIS[section].length],
-        colors: PALETTES[h % PALETTES.length],
-        desc: (section === "tools" ? "Open " : "Play ") + title + " right in your browser.",
-        controls: AUTO_GAMES_CONFIG.defaultControls,
-        type: "embed", url: name, thumb: iconFor(name, iconMap),
-        added: "", plays: 100 + (h % 500)
-      };
+    function share(id) {
+      var g = byId(id); if (!g) return;
+      var url = SITE_URL + "#play-" + g.id;
+      if (navigator.share) { navigator.share({ title: g.title + " — Teams-In", text: g.desc, url: url }).catch(function () {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast("Link copied — paste it anywhere to share"); }, function () { prompt("Copy this link:", url); });
+      else prompt("Copy this link:", url);
+    }
+    function openFromHash() {
+      var id = location.hash.slice(6), g = byId(id);
+      if (!g) return false;
+      if (g.section !== state.tab) setTab(g.section, { keepHash: true });
+      if (g.type !== "link" && (modal.hidden || !current || current.id !== g.id)) openGame(id, true);
+      return true;
+    }
+    function onHistory() {
+      var h = location.hash.slice(1);
+      if (h.indexOf("play-") === 0) { openFromHash(); return; }
+      if (!modal.hidden) closeGame(true);
+      if (SECTIONS[h]) setTab(h, { keepHash: true });
     }
 
-    function discoverGitHubGames() {
-      var cfg = AUTO_GAMES_CONFIG;
-      if (!cfg.owner || !cfg.repo) return;
-      var cacheKey = "teams_in_gh_v3_" + cfg.owner + "_" + cfg.repo + "_" + cfg.branch;
-      var maxAgeMs = (cfg.cacheMinutes || 2) * 60 * 1000;
-      try {
-        var cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
-        if (cached && (Date.now() - cached.ts) < maxAgeMs && Array.isArray(cached.names)) {
-          mergeDiscovered(cached.names, cached.icons || {}); return;
-        }
-      } catch (e) {}
-
-      var url = "https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) +
-        "/contents/" + (cfg.branch ? "?ref=" + encodeURIComponent(cfg.branch) : "");
-      fetch(url, { headers: { "Accept": "application/vnd.github+json" } })
-        .then(function (res) { if (!res.ok) throw new Error("GitHub API " + res.status); return res.json(); })
-        .then(function (files) {
-          if (!Array.isArray(files)) return;
-          var names = files.filter(function (f) { return f && f.type === "file"; }).map(function (f) { return f.name; });
-          var icons = buildIconMap(files);
-          try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), names: names, icons: icons })); } catch (e) {}
-          mergeDiscovered(names, icons);
-        })
-        .catch(function () { /* offline or rate-limited: the MANUAL_GAMES list still shows */ });
-    }
-
-    function mergeDiscovered(names, iconMap) {
-      var present = {};
-      names.forEach(function (n) { present[n.toLowerCase()] = true; });
-
-      var byUrl = {}, byId = {}, merged = [];
-      // Manual entries: keep only those whose file exists in the repo (or external links)
-      MANUAL_GAMES.forEach(function (raw) {
-        var g = prepare(raw);
-        if (g.type !== "link" && !present[String(g.url).toLowerCase()]) return;
-        if (!g.thumb && g.type !== "link") g.thumb = iconFor(g.url, iconMap);
-        byUrl[String(g.url).toLowerCase()] = true; byId[g.id.toLowerCase()] = true;
-        merged.push(g);
-      });
-      // Auto entries: every com1*/com2* .html file
+    /* ---------- discover games in the GitHub repo ---------- */
+    function buildIconMap(names) {
+      var exts = AUTO_GAMES_CONFIG.iconExtensions, map = {}, rank = {};
       names.forEach(function (n) {
-        if (!/\.html?$/i.test(n) || !sectionOf(n)) return;
-        if (byUrl[n.toLowerCase()]) return;
-        var g = buildAutoGame({ name: n }, iconMap);
-        if (byId[g.id]) g.id = g.id + "-" + g.section;
-        byUrl[n.toLowerCase()] = true; byId[g.id] = true;
-        merged.push(g);
+        var m = /^(.*)\.([a-z0-9]+)$/i.exec(n); if (!m) return;
+        var r = exts.indexOf(m[2].toLowerCase()); if (r === -1) return;
+        var k = m[1].toLowerCase();
+        if (!(k in rank) || r < rank[k]) { rank[k] = r; map[k] = n; }
       });
-
-      GAMES = merged;
+      return map;
+    }
+    function mergeDiscovered(names) {
+      var icons = buildIconMap(names), list = [];
+      names.forEach(function (n) {
+        if (!/\.html?$/i.test(n)) return;
+        var g = makeGame(n, icons[baseName(n).toLowerCase()] || ""); if (g) list.push(g);
+      });
+      if (!list.length) return;           // keep the games.js list if the repo answer looks wrong
+      GAMES = uniqueIds(list);
       rerenderAll();
       if (location.hash.indexOf("#play-") === 0) openFromHash();
     }
-
-    function openFromHash() {
-      var id = location.hash.slice(6);
-      var g = allItems().filter(function (x) { return x.id === id; })[0];
-      if (g) { if (g.section !== state.tab) setTab(g.section, { keepHash: true }); if (g.type !== "link") openGame(id); }
+    function discoverGitHubGames() {
+      var cfg = AUTO_GAMES_CONFIG;
+      var key = "teams_in_gh_v4_" + cfg.owner + "_" + cfg.repo + "_" + cfg.branch;
+      try {
+        var c = JSON.parse(sessionStorage.getItem(key) || "null");
+        if (c && Date.now() - c.ts < cfg.cacheMinutes * 60000 && Array.isArray(c.names)) { mergeDiscovered(c.names); return; }
+      } catch (e) {}
+      fetch("https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) +
+            "/contents/?ref=" + encodeURIComponent(cfg.branch), { headers: { Accept: "application/vnd.github+json" } })
+        .then(function (r) { if (!r.ok) throw new Error("GitHub " + r.status); return r.json(); })
+        .then(function (files) {
+          if (!Array.isArray(files)) return;
+          var names = files.filter(function (f) { return f && f.type === "file" && typeof f.name === "string"; }).map(function (f) { return f.name; });
+          try { sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), names: names })); } catch (e) {}
+          mergeDiscovered(names);
+        })
+        .catch(function () { /* offline or rate-limited — games.js list stays */ });
     }
 
-    /* ---------- My Apps: read Google Play links from apps.html ---------- */
-    function prettyPkg(pkg) {
-      var last = pkg.split(".").pop().replace(/\d+$/, "");
-      return last.replace(/[-_]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }) || pkg;
-    }
+    /* ---------- My Apps (apps.html) ---------- */
+    function prettyPkg(pkg) { return pkg.split(".").pop().replace(/\d+$/, "").replace(/[-_]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }) || pkg; }
+    function safeIcon(u) { return /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com\//i.test(u) || /^[\w.\-]+\.(png|webp|jpe?g)$/i.test(u) ? u : ""; }
     function parseApps(html) {
       var doc = new DOMParser().parseFromString(html, "text/html");
-      // Accept the list even if the <ol id="apps"> line was deleted or the tags got mixed up
       var items = doc.querySelectorAll("#apps li");
       if (!items.length) items = doc.querySelectorAll("li");
+      if (!items.length) items = Array.prototype.map.call(doc.querySelectorAll('a[href*="play.google.com"]'), function (a) { var w = doc.createElement("li"); w.appendChild(a.cloneNode(true)); return w; });
       var out = [], seen = {};
-      if (!items.length) {
-        items = Array.prototype.map.call(doc.querySelectorAll('a[href*="play.google.com"]'), function (a) {
-          var wrap = doc.createElement("li"); wrap.appendChild(a.cloneNode(true)); return wrap;
-        });
-      }
       Array.prototype.forEach.call(items, function (li) {
         var a = li.querySelector(':scope > a[href*="play.google.com"]') || li.querySelector('a[href*="play.google.com"]');
         var link = a ? a.getAttribute("href") : ((li.textContent.match(/https?:\/\/play\.google\.com\/\S+/) || [])[0] || "");
@@ -874,33 +935,30 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
         var name = a ? a.textContent.trim() : "";
         if (!name || /^https?:/i.test(name)) name = li.getAttribute("data-name") || prettyPkg(pkg);
         var p = li.querySelector("p"), desc = p ? p.textContent.trim() : "";
-        var icon = (li.getAttribute("data-icon") || "").trim();
-        var h = hashString(pkg);
+        var icon = safeIcon((li.getAttribute("data-icon") || "").trim()), h = hashString(pkg);
         out.push({
-          id: "app-" + pkg.replace(/[^a-z0-9]+/gi, "-").toLowerCase(), section: "apps", pkg: pkg,
-          title: name, genre: li.getAttribute("data-category") || SECTIONS.apps.defaultGenre,
-          emoji: "📱", colors: PALETTES[h % PALETTES.length],
-          desc: desc || "Get " + name + " on Google Play.",
-          type: "link", url: "https://play.google.com/store/apps/details?id=" + pkg,
+          id: "app-" + pkg.replace(/[^a-z0-9]+/gi, "-").toLowerCase(), section: "apps", pkg: pkg, type: "link",
+          title: name.slice(0, 60), genre: (li.getAttribute("data-category") || SECTIONS.apps.defaultGenre).slice(0, 24),
+          emoji: "📱", colors: PALETTES[h % PALETTES.length], desc: (desc || "Get " + name + " on Google Play.").slice(0, 200),
+          url: "https://play.google.com/store/apps/details?id=" + pkg,
           thumb: icon || (pkg + ".png"), thumb2: icon ? (pkg + ".png") : "",
-          featured: li.hasAttribute("data-featured")
+          featured: li.hasAttribute("data-featured"), pick: 999, howto: [], learn: []
         });
       });
       return out;
     }
     function loadApps() {
       if (!window.fetch || !window.DOMParser) return;
-      fetch(APPS_FILE + "?t=" + Date.now(), { cache: "no-store" })
+      fetch(APPS_FILE, { cache: "no-cache" })
         .then(function (r) { if (!r.ok) throw new Error("apps " + r.status); return r.text(); })
-        .then(function (html) { APPS = parseApps(html); rerenderAll(); })
-        .catch(function () { /* no apps.html yet — the tab shows "coming soon" */ });
+        .then(function (html) { APPS = parseApps(html); rerenderAll(); if (location.hash.indexOf("#play-app-") === 0) openFromHash(); })
+        .catch(function () {});
     }
 
-    /* ---------- Google AdSense ---------- */
+    /* ---------- Ads ---------- */
     var adsOn = /^ca-pub-\d+$/.test(ADS_CONFIG.publisherId || "");
     function loadAdSense() {
-      if (!adsOn) return;
-      if (document.querySelector('script[src*="adsbygoogle.js"]')) return;   // snippet already in <head>
+      if (!adsOn || document.querySelector('script[src*="adsbygoogle.js"]')) return;
       var s = document.createElement("script");
       s.async = true; s.crossOrigin = "anonymous";
       s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ADS_CONFIG.publisherId);
@@ -909,58 +967,83 @@ h1,h2,h3,h4{font-family:var(--font-display);margin:0 0 .5em;line-height:1.15}
     function fillAds(root) {
       if (!adsOn || !root) return;
       Array.prototype.forEach.call(root.querySelectorAll("[data-ad]"), function (el) {
-        if (el.getAttribute("data-filled")) return;
         var slot = (ADS_CONFIG.slots || {})[el.getAttribute("data-ad")];
-        if (!slot) return;
+        if (!slot || el.getAttribute("data-filled")) return;
         el.innerHTML = '<ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="' + esc(ADS_CONFIG.publisherId) +
           '" data-ad-slot="' + esc(slot) + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
         el.setAttribute("data-filled", "1");
+        var box = el.closest(".ad-slot"); if (box) box.classList.add("on");
         try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
       });
     }
 
-    /* ---------- Events ---------- */
-    document.addEventListener("click", function (e) {
-      var play = e.target.closest("[data-play]");
-      if (play) { openGame(play.getAttribute("data-play")); return; }
+    /* ---------- Analytics (optional) ---------- */
+    function track(name, params) { if (window.gtag) try { window.gtag("event", name, params || {}); } catch (e) {} }
+    function loadAnalytics() {
+      if (!/^G-[A-Z0-9]{4,}$/.test(ANALYTICS_ID)) return;
+      var s = document.createElement("script"); s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ANALYTICS_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date()); window.gtag("config", ANALYTICS_ID);
+    }
 
+    /* ---------- Install as an app ---------- */
+    var installEvt = null, installBtn = $("installBtn");
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; installBtn.hidden = false; });
+    installBtn.addEventListener("click", function () {
+      if (!installEvt) return;
+      installEvt.prompt(); installEvt.userChoice.finally(function () { installEvt = null; installBtn.hidden = true; });
+    });
+    window.addEventListener("appinstalled", function () { installBtn.hidden = true; toast("Teams-In installed — find it on your home screen"); });
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    }
+
+    /* ---------- events ---------- */
+    document.addEventListener("click", function (e) {
+      var sh = e.target.closest("[data-share]");
+      if (sh) { share(sh.getAttribute("data-share")); return; }
+      var play = e.target.closest("[data-play]");
+      if (play) {
+        var g = byId(play.getAttribute("data-play"));
+        if (g && g.type === "link") return;                       // normal link to Google Play
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;   // let "open in new tab" work
+        e.preventDefault(); openGame(play.getAttribute("data-play")); return;
+      }
       var tab = e.target.closest("[data-tab]");
       if (tab) { setTab(tab.getAttribute("data-tab")); return; }
-
       var go = e.target.closest("[data-goto], [data-nav]");
       if (go) { e.preventDefault(); setTab(go.getAttribute("data-goto") || go.getAttribute("data-nav"), { scroll: true }); return; }
-
       var chip = e.target.closest("[data-genre]");
       if (chip) { state.genre = chip.getAttribute("data-genre"); renderFilters(); renderGrid(); return; }
-
       if (e.target === modal || e.target.closest("#modal-close")) closeGame();
       if (e.target.closest("#modal-full")) fullscreen();
     });
-
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeGame();
       var t = e.target.closest && e.target.closest("[role=tab]");
       if (t && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
         var keys = Object.keys(SECTIONS), i = keys.indexOf(state.tab);
         var next = keys[(i + (e.key === "ArrowRight" ? 1 : keys.length - 1)) % keys.length];
-        setTab(next); document.getElementById("tab-" + next).focus();
+        setTab(next); $("tab-" + next).focus();
       }
     });
-
-    window.addEventListener("hashchange", function () {
-      var h = location.hash.slice(1);
-      if (SECTIONS[h]) setTab(h, { keepHash: true });
-      else if (h.indexOf("play-") === 0) openFromHash();
+    window.addEventListener("hashchange", onHistory);
+    window.addEventListener("popstate", onHistory);
+    var searchTimer;
+    searchEl.addEventListener("input", function () {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { state.query = searchEl.value.slice(0, 80); renderGrid(); }, 120);
     });
 
-    searchEl.addEventListener("input", function () { state.query = searchEl.value; renderGrid(); });
-
-    /* ---------- Init ---------- */
-    document.getElementById("year").textContent = new Date().getFullYear();
+    /* ---------- start ---------- */
+    $("year").textContent = new Date().getFullYear();
     var startHash = location.hash.slice(1);
     if (SECTIONS[startHash]) state.tab = startHash;
     rerenderAll();
-    loadAdSense();
+    loadAdSense(); loadAnalytics();
     fillAds(document.querySelector("main"));
     if (startHash.indexOf("play-") === 0) openFromHash();
     discoverGitHubGames();

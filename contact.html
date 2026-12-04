@@ -8,7 +8,15 @@
   <title>Contact Us — Teams-In</title>
   <meta name="description" content="Get in touch with Teams-In.">
   <meta name="theme-color" content="#0b0d12">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://jlt67x.com/contact.html">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Teams-In">
+  <meta property="og:title" content="Contact Us — Teams-In"><meta property="og:description" content="Get in touch with Teams-In.">
+  <meta property="og:image" content="https://jlt67x.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,6 +39,9 @@ a{color:var(--gold)}
 .logo-mark{font-size:26px}
 .logo-text{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:.08em;background:var(--metal-steel);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .logo-text span{background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.topnav{display:flex;gap:18px;margin-left:12px}
+.topnav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.topnav a:hover,.topnav a.on{color:var(--text)}
 .back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);text-decoration:none;font-size:14px;font-weight:600}
 .back:hover{border-color:var(--gold);color:var(--gold-hi)}
 .page{max-width:820px;margin:0 auto;padding:40px 20px 10px}
@@ -68,6 +79,7 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.2}
 .footer-links{display:flex;flex-wrap:wrap;gap:18px}
 .footer-links a{color:var(--muted);text-decoration:none}
 .footer-links a:hover,.footer-links a.on{color:var(--gold-hi)}
+@media (max-width:760px){.topnav{display:none}}
 @media (max-width:640px){.doc{padding:22px 18px}.back span{display:none}}
   </style>
 </head>
@@ -75,6 +87,7 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.2}
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html" aria-label="Teams-In home"><span class="logo-mark" aria-hidden="true">🎮</span><span class="logo-text">TEAMS<span>-IN</span></span></a>
+      <nav class="topnav" aria-label="Site"><a href="index.html#arcade">Games</a><a href="index.html#tools">Teaching Tools</a><a href="about.html">About</a><a href="contact.html" class="on" aria-current="page">Contact</a></nav>
       <a class="back" href="index.html">← <span>Back to games</span></a>
     </div>
   </header>
@@ -109,6 +122,7 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.2}
       <span>© <span id="year">2026</span> Teams-In. All rights reserved.</span>
       <nav class="footer-links" aria-label="Footer">
         <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
         <a href="contact.html" class="on" aria-current="page">Contact Us</a>
