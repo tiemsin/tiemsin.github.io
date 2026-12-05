@@ -15,7 +15,7 @@ Website: **https://jlt67x.com** · Hosted free on GitHub Pages · Domain on Clou
    | `com3` | Teaching Tools | `com3fractions.html` |
 
 2. Add a **512 × 512 PNG icon with the same name**: `com1space-race.png`
-3. Upload both files (drag them into the repo → **Commit changes**). The game appears on the site within a minute or two. The sitemap updates itself.
+3. Upload both files (drag them into the repo → **Commit changes**). The game appears on the site within a minute or two. Then add its URL to `sitemap.xml` and add it to the matching category page (`arcade/index.html`, `board-games/index.html`, or `teaching-tools/index.html`) so search engines and visitors can discover it.
 
 ### Make it look great (recommended)
 Open **`games.js`**, copy one block, change the file name to match yours exactly, and edit the text:
@@ -34,7 +34,7 @@ Optional fields: `learn` (teaching tools), `age: "16+"`, `featured: true` (big b
 Real descriptions matter — they help Google show your games and help AdSense approval.
 
 ### Also recommended for new game pages
-Paste these lines right after `<meta charset="utf-8">` in the new game's HTML (change the words):
+Every game page should have a unique title, meta description, canonical URL, social preview metadata and relevant structured data. Use the existing game pages as examples. At minimum, add these lines in the `<head>` (change the words):
 
 ```html
 <meta name="description" content="One or two sentences about the game.">
@@ -46,6 +46,15 @@ Paste these lines right after `<meta charset="utf-8">` in the new game's HTML (c
 `teamsin.js` shows a small "More free games on Teams-In" link when someone opens the game directly from Google.
 
 ---
+
+## 🔎 Search visibility checklist
+
+* Keep each page's `<title>`, meta description and canonical URL unique and accurate.
+* Keep `robots.txt` and `sitemap.xml` at the repository root.
+* Add new games to the matching category landing page and sitemap.
+* Give games and tools useful original descriptions in `games.js`; avoid keyword stuffing.
+* Keep important content and links in the initial HTML so crawlers can discover them without running the site's interactive JavaScript.
+* Check indexing and search performance in Google Search Console.
 
 ## 📱 Add an Android app
 Open **`apps.html`** → ✏️ → paste a block **above** the line `⬆ Paste the next app here`:
@@ -87,12 +96,12 @@ Add the site in **Google Search Console** (search.google.com/search-console) and
 | `stockfish.js` | Chess engine (GPLv3) used by `com2Chess.html` | No |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png`, `favicon.png`, `apple-touch-icon.png` | Install-as-app + offline | No |
 | `og-image.png` | Picture shown when the site is shared | Optional |
-| `sitemap.xml`, `robots.txt` | For Google (sitemap updates itself) | No |
-| `.github/…` | Automatic sitemap updater | No |
+| `sitemap.xml`, `robots.txt` | Help search engines discover public pages | Update sitemap when adding or removing pages |
+| `arcade/`, `board-games/`, `teaching-tools/`, `android-apps/` | Search-friendly category landing pages | Update when adding content |
 | `.nojekyll`, `.gitignore`, `.well-known/security.txt`, `CNAME`, `ads.txt`, `app-ads.txt` | Settings | No |
 
-### One-time setting for the automatic sitemap
-Repo **Settings → Actions → General → Workflow permissions → Read and write permissions → Save**.
+### Submit your sitemap
+In [Google Search Console](https://search.google.com/search-console/), verify the `jlt67x.com` Domain property and submit `https://jlt67x.com/sitemap.xml`. Request indexing for the homepage and important new pages after publishing. Google decides when pages are crawled and indexed; submission does not guarantee immediate inclusion.
 
 ## 🔒 Security checklist
 * Two-factor sign-in (2FA) on GitHub, Cloudflare and the Gmail account linked to GitHub.
