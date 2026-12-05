@@ -271,6 +271,46 @@ window.TEAMSIN_GAMES = {
     learn: ["Quick addition and subtraction", "Times tables recall", "Mixed operations including division", "Mental math speed and accuracy"],
     howto: ["Choose a mode: Add & Subtract, Times Tables, or Mixed.", "Tap the bubble with the right answer, or press 1–4.", "Wrong pops and missed answers cost a life — you have three.", "The game speeds up as your level rises."],
     controls: "Tap a bubble or press 1–4 · Keys 1–3 choose a mode"
+  },
+  "com3Wave_Lab.html": {
+    title: "Wave Lab: Light & Sound", genre: "Physics", emoji: "🔊", pick: 8, added: "2026-12-04",
+    desc: "See and hear sound waves, explore the light spectrum and race a thunderclap against a lightning flash.",
+    about: "Wave Lab brings light and sound waves to life. Watch a speaker push air particles into compressions and rarefactions while a red particle shows that the air only vibrates in place, and play the real tone. Switch to light to explore the electromagnetic spectrum from radio to gamma rays, see the wave shorten as it enters water, glass or diamond, then time the thunder in a lightning storm to work out how far away it is.",
+    learn: ["Sound as a longitudinal wave (compressions and rarefactions)", "Light as a transverse electromagnetic wave", "The wave equation v = fλ", "How frequency and amplitude change pitch and loudness", "The electromagnetic spectrum", "Why light is so much faster than sound"],
+    howto: ["Sound tab: change the frequency and amplitude and press Play tone to hear it.", "Try Water, Steel and Vacuum to see how the medium changes the wave.", "Light tab: pick part of the spectrum and a block of material.", "Light vs Sound: press Strike! or try a Mystery storm and calculate the distance.", "Practice: solve wave questions with hints and worked answers."],
+    controls: "Tap tabs, sliders and buttons · Turn your sound on for the tone"
+  },
+  "com3Force_Lab.html": {
+    title: "Force Lab: F = ma", genre: "Physics", emoji: "🛒", pick: 9, added: "2026-12-04",
+    desc: "Push a cart with different forces, masses and friction and discover F = ma.",
+    about: "Force Lab is a virtual experiment on Newton's second law. Choose a pushing force, a mass and a friction level, then watch the cart race down a 30 metre track while force arrows show the push, the friction and the net force. A live velocity-time graph shows the acceleration as the slope, and every run is recorded in a results table so students can spot that doubling the force doubles the acceleration and doubling the mass halves it.",
+    learn: ["Newton's second law, F = ma", "Net (resultant) force", "How friction affects motion", "Reading acceleration from a velocity-time graph", "Rearranging F = ma to find force, mass or acceleration"],
+    howto: ["Set the force, mass and friction, then press Go.", "Change the force during a run — try setting it to zero.", "Compare runs in the graph and results table.", "Use the Formula tab triangle to find F, m or a.", "Practise with questions at three levels."],
+    controls: "Sliders and buttons · Works on any screen"
+  },
+  "com3Newtons_Laws.html": {
+    title: "Newton's Laws Lab", genre: "Physics", emoji: "🍎", pick: 10, added: "2026-12-04",
+    desc: "Slide pucks, crash-test seatbelts, push skaters apart and launch a rocket.",
+    about: "Newton's Laws Lab demonstrates all three laws of motion with hands-on simulations. Slide a puck on carpet, wood, ice and frictionless space to see inertia, and brake a car with and without a seatbelt. Race a light box against a heavy one with the same push, then push two skaters apart and fire a rocket engine to see equal and opposite action-reaction forces. A quiz checks understanding with explanations for every answer.",
+    learn: ["Newton's first law and inertia", "Why seatbelts are needed", "Newton's second law: same force, different mass", "Newton's third law: action and reaction pairs", "Balanced and unbalanced forces"],
+    howto: ["Open each law's tab and pick a scene.", "Change the settings and predict what will happen before you press the button.", "Read the force arrows and readouts.", "Finish with the quiz — every answer has an explanation."],
+    controls: "Tap tabs, sliders and buttons"
+  },
+  "com3Series_Circuit.html": {
+    title: "Series Circuit Lab", genre: "Physics", emoji: "🔋", pick: 11, added: "2026-12-04",
+    desc: "Build a series circuit and see the voltage drop and current in every resistor.",
+    about: "Series Circuit Lab is an animated circuit simulator and calculator. Choose the battery voltage and up to five resistors (or light bulbs), and the lab shows the total resistance, the current through every resistor and the voltage drop across each one — with an energy staircase chart, a results table and a full step-by-step worked solution. Click a resistor to break it and see the whole circuit stop.",
+    learn: ["Total resistance in series: R = R1 + R2 + …", "The same current flows through every resistor", "Voltage drop across each resistor: V = I × R", "Voltage drops add up to the battery voltage", "Power in each resistor"],
+    howto: ["Set the battery voltage and the number of resistors.", "Drag each resistor's slider, or press Random values.", "Read the table and the step-by-step working.", "Click a resistor in the diagram to break it.", "Practise with generated circuit questions."],
+    controls: "Sliders and buttons · Click a resistor to break it"
+  },
+  "com3Parallel_Circuit.html": {
+    title: "Parallel Circuit Lab", genre: "Physics", emoji: "🔀", pick: 12, added: "2026-12-04",
+    desc: "Build a parallel circuit and see the voltage and current in every branch.",
+    about: "Parallel Circuit Lab is an animated circuit simulator and calculator. Choose the battery voltage and up to five branches with resistors or light bulbs, and see the full voltage across every branch, the current through each one, the total current from the battery and the total resistance — with a current-split chart, a results table and a full step-by-step worked solution. Break a branch and watch the others keep working.",
+    learn: ["Every branch gets the full battery voltage", "Branch current: I = V ÷ R", "Total current is the sum of the branch currents", "Total resistance: 1/R = 1/R1 + 1/R2 + …", "Why house wiring is parallel"],
+    howto: ["Set the battery voltage and the number of branches.", "Drag each resistor's slider, or press Random values.", "Read the table, current-split chart and working.", "Click a resistor to break its branch.", "Practise with generated circuit questions."],
+    controls: "Sliders and buttons · Click a resistor to break it"
   }
 
 };
