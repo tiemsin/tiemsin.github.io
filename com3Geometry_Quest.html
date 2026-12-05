@@ -570,6 +570,16 @@ kbd {
   .topbar { flex-direction: column; align-items: stretch; }
   .stats { justify-content: space-between; }
 }
+/* Phones: keep everything inside the screen */
+@media (max-width: 600px) {
+  .app-shell { padding: 12px; gap: 12px; }
+  .topbar { padding: 10px 12px; gap: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .stat-pill { min-width: 0; padding: 6px 4px; font-size: 10px; letter-spacing: 0; }
+  .stat-pill b { font-size: 18px; }
+  .workspace, .stage, .sidebar, .stage > * { min-width: 0; }
+  .topic-list { grid-template-columns: 1fr; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -919,7 +929,8 @@ function nq() {
   chkBtn.classList.remove('next-mode');
   fb('');
   stats();
-  $('#in').focus();
+  /* don't pop up the phone keyboard or jump the page; focus quietly on mouse/keyboard devices */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) $('#in').focus({ preventScroll: true });
 }
 
 function chk() {
@@ -999,6 +1010,5 @@ $('#themeToggle').onclick = () => {
 
 nq();
 </script>
-<script src="back-to-games.js" data-east-back></script>
 </body>
 </html>

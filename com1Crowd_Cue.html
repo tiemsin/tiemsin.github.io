@@ -277,7 +277,7 @@ function fountain(){
   ctx.fillStyle='#9fb2ad';ctx.beginPath();ctx.arc(x,y,48,0,7);ctx.fill();
   ctx.fillStyle='#3aa7c4';ctx.beginPath();ctx.arc(x,y,40,0,7);ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=2;
-  for(let i=0;i<3;i++){const r=(T*14+i*13)%39;ctx.globalAlpha=1-r/39;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke()}
+  for(let i=0;i<3;i++){const r=((T*14+i*13)%39+39)%39;ctx.globalAlpha=1-r/39;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke()}
   ctx.globalAlpha=1;ctx.fillStyle='#d8eef2';ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();
 }
 function hands(p,moving){
@@ -350,7 +350,7 @@ function finish(){
   show('over');
 }
 function loop(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now; /* never step time backwards */
   if(st!=='pause'&&st!=='denied'&&st!=='gate'){
     T+=dt;people.forEach(p=>upd(p,dt));separate();
     if(st==='play'){

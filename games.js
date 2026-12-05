@@ -251,10 +251,18 @@ window.TEAMSIN_GAMES = {
   "com3Electric_Circuit.html": {
     title: "Circuit Bench", genre: "Physics", emoji: "🔌", pick: 5, added: "2026-12-03",
     desc: "Build circuits with batteries, bulbs and switches and watch the current flow.",
-    about: "Circuit Bench is a virtual electronics workbench. Connect batteries, bulbs, switches and resistors, then watch how current moves through the circuit — shown as electron flow or conventional current. Try the built-in examples to compare series and parallel circuits and see why a bulb without a switch behaves differently.",
-    learn: ["What makes a complete (closed) circuit", "Series versus parallel circuits", "How switches, bulbs and resistors affect current", "Electron flow compared with conventional current"],
-    howto: ["Add parts and connect them to build a circuit.", "Turn on Show current to see it flow.", "Open Examples… for ready-made series and parallel circuits.", "Use Undo to step back, and Fit to recentre the bench."],
-    controls: "Click or tap to place and connect parts · Undo"
+    about: "Circuit Bench is a virtual electronics workbench. Connect batteries, bulbs, switches, resistors, fans, TVs and heaters, then watch current move through the circuit — shown as electron flow or conventional current. Add an ammeter in line or a voltmeter across a part to take real readings, and try the built-in examples to compare series and parallel circuits or see what a short circuit does.",
+    learn: ["What makes a complete (closed) circuit", "Series versus parallel circuits", "How switches, bulbs and resistors affect current", "Measuring current with an ammeter and voltage with a voltmeter", "Why short circuits are dangerous", "Electron flow compared with conventional current"],
+    howto: ["Drag parts from the toolbox onto the bench.", "Pull from a metal end to draw a wire, and drop it on another end to connect.", "Tap a switch to turn it on; tap any part to change, rotate or delete it.", "Open Examples… for series, parallel, meter and short-circuit setups.", "Scroll or pinch to zoom, and press Fit to recentre."],
+    controls: "Drag & tap · R rotate · Delete remove · Ctrl+Z undo · Scroll/pinch to zoom"
+  },
+  "com3Ohms_Law.html": {
+    title: "Ohm's Law Lab", genre: "Physics", emoji: "⚡", pick: 7, added: "2026-12-02",
+    desc: "Change voltage and resistance, watch the current respond and master V = I × R.",
+    about: "Ohm's Law Lab is a guided, interactive lesson on the relationship between voltage, current and resistance. Adjust a live circuit and watch the current change, record points to plot a current–voltage graph, compare electricity to water flowing in a pipe, use the formula triangle to rearrange V = I × R, then test yourself with practice questions that include hints and worked solutions.",
+    learn: ["Ohm's law: V = I × R", "How voltage and resistance change current", "Plotting and reading a current–voltage graph", "The water-pipe model of electricity", "Rearranging the formula to find V, I or R"],
+    howto: ["Start on the Circuit tab and move the sliders to change voltage and resistance.", "Open Graph and press Record point to collect evidence.", "Try the Water model and Formula triangle tabs to build intuition.", "Finish with Practice — use Hint or Show working if you get stuck."],
+    controls: "Tap tabs, sliders and buttons · Works on any screen"
   },
   "com3Sum_Rain.html": {
     title: "Sum Rain", genre: "Math", emoji: "🧮", pick: 6, added: "2026-12-03",

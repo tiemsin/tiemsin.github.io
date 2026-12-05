@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jlt67x.com/</loc></url>
   <url><loc>https://jlt67x.com/about.html</loc></url>
-  <url><loc>https://jlt67x.com/apps.html</loc></url>
   <url><loc>https://jlt67x.com/com1Crowd_Cue.html</loc></url>
   <url><loc>https://jlt67x.com/com1bubble-burst.html</loc></url>
   <url><loc>https://jlt67x.com/com1gold-rush-runner.html</loc></url>
@@ -28,7 +27,7 @@
   <url><loc>https://jlt67x.com/com2reversi.html</loc></url>
   <url><loc>https://jlt67x.com/com2snakes-and-ladders.html</loc></url>
   <url><loc>https://jlt67x.com/com2tic-tac-toe.html</loc></url>
-  <url><loc>https://jlt67x.com/com3Electric_Circuit.html</loc></url>
+  <url><loc>https://jlt67x.com/com3Electric_Circuit.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://jlt67x.com/com3Electromagnet_Lab.html</loc></url>
   <url><loc>https://jlt67x.com/com3Geometry_Quest.html</loc></url>
   <url><loc>https://jlt67x.com/com3Magnet_Lab.html</loc></url>
@@ -38,8 +37,8 @@
   <url><loc>https://jlt67x.com/contact.html</loc></url>
   <url><loc>https://jlt67x.com/privacy.html</loc></url>
   <url><loc>https://jlt67x.com/terms.html</loc></url>
-  <url><loc>https://jlt67x.com/arcade/</loc></url>
-  <url><loc>https://jlt67x.com/board-games/</loc></url>
-  <url><loc>https://jlt67x.com/teaching-tools/</loc></url>
-  <url><loc>https://jlt67x.com/android-apps/</loc></url>
+  <url><loc>https://jlt67x.com/arcade/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jlt67x.com/board-games/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jlt67x.com/teaching-tools/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://jlt67x.com/android-apps/</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>

@@ -49,7 +49,8 @@
       color: var(--ink);
       font-family: var(--font);
       display: grid;
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr); /* stop the canvas's pixel size from widening the page */
       padding: clamp(10px, 1.8vh, 20px) clamp(16px, 2.5vw, 32px);
       gap: clamp(10px, 1.6vh, 18px);
     }
@@ -196,15 +197,16 @@
       height: 100%;
       margin: 0 auto;
       min-height: 0;
+      container-type: size;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .stage {
-      height: 100%;
-      max-height: 100%;
-      width: auto;
+      /* largest 960:560 box that fits the space, on any screen shape */
+      width: min(100cqw, calc((100cqh - 14px) * 960 / 560)); /* room for the shadow */
+      height: auto;
       max-width: 100%;
       aspect-ratio: 960 / 560;
       display: flex;
@@ -228,6 +230,15 @@
     @media (max-width: 820px) {
       .controls-hint { display: none; }
       .topbar { padding: 8px 14px; }
+    }
+    /* Phones: compact header so it stays on screen */
+    @media (max-width: 560px) {
+      body { padding: 8px 10px; }
+      .topbar { gap: 8px; padding: 6px 8px; flex-wrap: wrap; justify-content: center; }
+      .topbar h1 { font-size: 20px; }
+      .hud-right { gap: 6px; flex-wrap: wrap; justify-content: center; min-width: 0; }
+      .btn-group { flex-wrap: wrap; justify-content: center; }
+      .btn-group button { padding: 6px 9px; font-size: 13px; }
     }
   </style>
 <script type="application/ld+json">
@@ -623,12 +634,13 @@
       ctx.globalAlpha = 0.92;
       for (var i = 0; i < clouds.length; i++) {
         var c = clouds[i], s = c.s;
+        /* one path, one fill: overlapping parts are painted once (no see-through boxes) */
         ctx.beginPath();
-        ctx.arc(c.x, c.y, 14 * s, 0, 6.283);
-        ctx.arc(c.x + 18 * s, c.y - 9 * s, 19 * s, 0, 6.283);
-        ctx.arc(c.x + 38 * s, c.y, 14 * s, 0, 6.283);
-        ctx.fill();
-        ctx.fillRect(c.x, c.y - 2 * s, 38 * s, 14 * s);
+        ctx.moveTo(c.x + 14 * s, c.y); ctx.arc(c.x, c.y, 14 * s, 0, 6.283);
+        ctx.moveTo(c.x + 37 * s, c.y - 9 * s); ctx.arc(c.x + 18 * s, c.y - 9 * s, 19 * s, 0, 6.283);
+        ctx.moveTo(c.x + 52 * s, c.y); ctx.arc(c.x + 38 * s, c.y, 14 * s, 0, 6.283);
+        ctx.rect(c.x, c.y - 2 * s, 38 * s, 14 * s);
+        ctx.fill('nonzero');
       }
       ctx.globalAlpha = 1;
     }
