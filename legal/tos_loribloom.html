@@ -1,53 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Loribloom – From Egg to Generations</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --accent-color: #2563eb;
+            --border-color: #e2e8f0;
+        }
 
-Terms of Service
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #0f172a;
+                --card-bg: #1e293b;
+                --text-primary: #f1f5f9;
+                --text-secondary: #cbd5e1;
+                --accent-color: #60a5fa;
+                --border-color: #334155;
+            }
+        }
 
-Last Updated: December 5, 2026
-Welcome to Loribloom – From Egg to Generations ("the Game"), developed and operated by JLT67X ("we," "us," or "our"). By downloading, accessing, or playing the Game, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Game.
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-1. Eligibility and Age Requirement
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
 
-• Minimum Age: The Game is intended for players aged 16 years and older. By playing the Game, you represent and warrant that you are at least 16 years old.
-• Parental Consent: If you are between 16 and 18 years old (or the age of legal majority in your jurisdiction), you confirm that your parent or legal guardian has reviewed and agreed to these Terms.
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 3rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
 
-2. License to Use the Game
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
 
-We grant you a personal, non-exclusive, non-transferable, revocable, limited license to download and play the Game on a compatible mobile device solely for your personal, non-commercial entertainment. You agree not to:
-• Reverse-engineer, decompile, disassemble, or modify the Game's source code or assets.
-• Use cheats, automation software (bots), hacks, or mods to manipulate gameplay, flying challenges, or virtual credit balances.
-• Exploit bugs or glitches in the incubation, breeding, or trading systems.
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
+        }
 
-3. Virtual Credits and In-Game Items
+        .last-updated {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
 
-The Game features a virtual economy consisting of in-game credits, incubators, bird care supplies, accessories, and virtual birds ("Virtual Items").
-• No Real-Money Value: All credits and Virtual Items are strictly fictional and have no real-world monetary value. They cannot be redeemed, exchanged, or cashed out for real money, goods, or services.
-• No Real-Money Purchases or Gambling: The Game does not offer real-money in-app purchases, loot boxes for real currency, or gambling mechanics. Credits are earned exclusively through gameplay (such as flying challenges, achievements, and generational milestones) or by voluntarily watching rewarded advertisements.
-• License Only: You do not own Virtual Items; you are granted a limited license to use them within the Game. We reserve the right to manage, regulate, modify, or eliminate Virtual Items at any time without liability.
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
 
-4. Advertisements
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
 
-• Voluntary Rewarded Ads: The Game integrates third-party advertising services (such as Google AdMob) to offer optional rewarded video advertisements. Watching ads is completely voluntary and is never forced during active gameplay.
-• Ad Availability: Credit rewards are granted only after the ad network confirms that a video advertisement has been watched to completion. We do not guarantee that advertisements will always be available and are not responsible for network interruptions or third-party ad content.
+        ul, ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+        }
 
-5. Bird Collection, Naming, and Trading
+        li {
+            margin-bottom: 0.5rem;
+        }
 
-• User-Generated Bird Names: Players may give custom names to birds in their personal aviary. You agree not to use names that are offensive, hateful, sexually explicit, defamatory, or infringe on third-party rights.
-• In-Game Trading: Any bird trading or collection mechanics are strictly for virtual in-game items. Selling, buying, or trading Game accounts or virtual birds for real-world currency outside the Game is strictly prohibited.
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
 
-6. Intellectual Property
+        a:hover {
+            text-decoration: underline;
+        }
 
-All artwork, animations, bird designs, music, sound effects, text, and software code in LoriBloom – From Egg to Generations are owned by JLT67X or its licensors and are protected by copyright and intellectual property laws.
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
 
-7. Disclaimer of Warranties and Limitation of Liability
+        @media (max-width: 600px) {
+            .container {
+                padding: 2rem 1.25rem;
+            }
+            h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
 
-• As-Is Basis: The Game is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind. We do not guarantee that the Game will be uninterrupted, error-free, or that game progress will never be lost due to device changes or technical issues.
-• Limitation of Liability: To the maximum extent permitted by law, [Your Developer/Studio Name] shall not be liable for any indirect, incidental, or consequential damages arising out of your use of or inability to use the Game.
+    <div class="container">
+        <header>
+            <h1>Terms of Service</h1>
+            <p class="last-updated">Last Updated: December 5, 2026</p>
+        </header>
 
-8. Changes to These Terms
+        <main>
+            <p>Welcome to <strong>Loribloom – From Egg to Generations</strong> ("the Game"), developed and operated by <strong>JLT67X</strong> ("we," "us," or "our"). By downloading, accessing, or playing the Game, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Game.</p>
 
-We may update these Terms from time to time. Continued use of the Game after updates are posted constitutes your acceptance of the revised Terms.
+            <h2>1. Eligibility and Age Requirement</h2>
+            <ul>
+                <li><strong>Minimum Age:</strong> The Game is intended for players aged 16 years and older. By playing the Game, you represent and warrant that you are at least 16 years old.</li>
+                <li><strong>Parental Consent:</strong> If you are between 16 and 18 years old (or the age of legal majority in your jurisdiction), you confirm that your parent or legal guardian has reviewed and agreed to these Terms.</li>
+            </ul>
 
-9. Contact Us
+            <h2>2. License to Use the Game</h2>
+            <p>We grant you a personal, non-exclusive, non-transferable, revocable, limited license to download and play the Game on a compatible mobile device solely for your personal, non-commercial entertainment. You agree not to:</p>
+            <ul>
+                <li>Reverse-engineer, decompile, disassemble, or modify the Game's source code or assets.</li>
+                <li>Use cheats, automation software (bots), hacks, or mods to manipulate gameplay, flying challenges, or virtual credit balances.</li>
+                <li>Exploit bugs or glitches in the incubation, breeding, or trading systems.</li>
+            </ul>
 
-If you have any questions about these Terms, please contact us at:
-• Email: zoletiemsin@gmail.com
-• Website: https://jlt67x.com
+            <h2>3. Virtual Credits and In-Game Items</h2>
+            <p>The Game features a virtual economy consisting of in-game credits, incubators, bird care supplies, accessories, and virtual birds ("Virtual Items").</p>
+            <ul>
+                <li><strong>No Real-Money Value:</strong> All credits and Virtual Items are strictly fictional and have no real-world monetary value. They cannot be redeemed, exchanged, or cashed out for real money, goods, or services.</li>
+                <li><strong>No Real-Money Purchases or Gambling:</strong> The Game does not offer real-money in-app purchases, loot boxes for real currency, or gambling mechanics. Credits are earned exclusively through gameplay (such as flying challenges, achievements, and generational milestones) or by voluntarily watching rewarded advertisements.</li>
+                <li><strong>License Only:</strong> You do not own Virtual Items; you are granted a limited license to use them within the Game. We reserve the right to manage, regulate, modify, or eliminate Virtual Items at any time without liability.</li>
+            </ul>
+
+            <h2>4. Advertisements</h2>
+            <ul>
+                <li><strong>Voluntary Rewarded Ads:</strong> The Game integrates third-party advertising services (such as Google AdMob) to offer optional rewarded video advertisements. Watching ads is completely voluntary and is never forced during active gameplay.</li>
+                <li><strong>Ad Availability:</strong> Credit rewards are granted only after the ad network confirms that a video advertisement has been watched to completion. We do not guarantee that advertisements will always be available and are not responsible for network interruptions or third-party ad content.</li>
+            </ul>
+
+            <h2>5. Bird Collection, Naming, and Trading</h2>
+            <ul>
+                <li><strong>User-Generated Bird Names:</strong> Players may give custom names to birds in their personal aviary. You agree not to use names that are offensive, hateful, sexually explicit, defamatory, or infringe on third-party rights.</li>
+                <li><strong>In-Game Trading:</strong> Any bird trading or collection mechanics are strictly for virtual in-game items. Selling, buying, or trading Game accounts or virtual birds for real-world currency outside the Game is strictly prohibited.</li>
+            </ul>
+
+            <h2>6. Intellectual Property</h2>
+            <p>All artwork, animations, bird designs, music, sound effects, text, and software code in LoriBloom – From Egg to Generations are owned by JLT67X or its licensors and are protected by copyright and intellectual property laws.</p>
+
+            <h2>7. Disclaimer of Warranties and Limitation of Liability</h2>
+            <ul>
+                <li><strong>As-Is Basis:</strong> The Game is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind. We do not guarantee that the Game will be uninterrupted, error-free, or that game progress will never be lost due to device changes or technical issues.</li>
+                <li><strong>Limitation of Liability:</strong> To the maximum extent permitted by law, JLT67X shall not be liable for any indirect, incidental, or consequential damages arising out of your use of or inability to use the Game.</li>
+            </ul>
+
+            <h2>8. Changes to These Terms</h2>
+            <p>We may update these Terms from time to time. Continued use of the Game after updates are posted constitutes your acceptance of the revised Terms.</p>
+
+            <h2>9. Contact Us</h2>
+            <p>If you have any questions about these Terms, please contact us at:</p>
+            <ul>
+                <li><strong>Email:</strong> <a href="mailto:zoletiemsin@gmail.com">zoletiemsin@gmail.com</a></li>
+                <li><strong>Website:</strong> <a href="https://jlt67x.com" target="_blank" rel="noopener noreferrer">https://jlt67x.com</a></li>
+            </ul>
+        </main>
+
+        <footer>
+            &copy; <span id="year"></span> JLT67X. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
