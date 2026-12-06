@@ -1,0 +1,32 @@
+  "com3Solids_Lab.html": {
+    title: "Solids Lab", genre: "Math", emoji: "🧊", pick: 2, added: "2026-12-06",
+    desc: "Spin 3D solids, unfold their nets and fill them with water to master surface area and volume.",
+    about: "Solids Lab makes surface area and volume visual. Pick a cube, rectangular prism, cylinder, cone, sphere, hemisphere, square pyramid or triangular prism, change its measurements with sliders and watch it rotate in 3D with the formulas worked out step by step. Press Fill to pour water in and see the volume grow, or unfold the solid into its flat net so every face shows its own area. A practice mode generates fresh word problems with hints and full solutions.",
+    learn: ["Surface area as the total area of a solid's net", "Volume of prisms and cylinders: base area × height", "Why cones and pyramids hold one third of a prism", "Surface area and volume of spheres and hemispheres", "Finding a missing measurement from a known volume"],
+    howto: ["Explore 3D — choose a solid, drag the sliders, drag to rotate and press 💧 Fill.", "Unfold the net — watch the faces fly into a flat net and add up the areas.", "Practice — answer to 1 decimal place; use 💡 Hint or 📘 Show solution if stuck."],
+    controls: "Sliders and buttons · drag to rotate · type answers"
+  },
+  "com3Circle_Lab.html": {
+    title: "Circle Center Lab", genre: "Math", emoji: "⭕", pick: 3, added: "2026-12-06",
+    desc: "Find the center (h, k) and radius of a circle from its equation, its graph or points on it.",
+    about: "Circle Center Lab teaches how to find h and k — the center of a circle — and its radius. Drag a circle around a coordinate grid and watch the standard equation (x − h)² + (y − k)² = r² update live, with a moving point that shows why the equation is really Pythagoras. Step through completing the square to turn the general form into the center and radius, find the center from the ends of a diameter or from three points, then practise with fresh questions, hints and worked solutions.",
+    learn: ["The standard form (x − h)² + (y − k)² = r² and the sign flip", "Completing the square to convert the general form", "h = −D/2, k = −E/2 and r = √(h² + k² − F)", "Using the midpoint formula with a diameter", "Perpendicular bisectors meet at the center"],
+    howto: ["Explore — drag the orange center and the green radius handle.", "General form — press Next step to complete the square one line at a time.", "From points — drag the points or press Show me how.", "Practice — find h, k and r; use 💡 Hint or 📘 Show solution."],
+    controls: "Drag points on the grid · buttons · type answers"
+  },
+  "com3Pythagoras_Lab.html": {
+    title: "Pythagoras Lab", genre: "Math", emoji: "📐", pick: 4, added: "2026-12-06",
+    desc: "See a² + b² = c² come alive: pour squares, watch a sliding proof and solve real-life problems.",
+    about: "Pythagoras Lab shows why a² + b² = c² is true and how to use it. Drag the corners of a right triangle with squares built on every side, then pour the water from the two small squares into the big one — it fits exactly. Watch an animated rearrangement proof, then find missing sides in real situations such as a ladder against a wall, a TV screen size, a shortcut across a park and a wheelchair ramp. A practice mode covers hypotenuses, legs, distances and the converse of the theorem.",
+    learn: ["The hypotenuse and legs of a right triangle", "Why a² + b² = c² (area model and rearrangement proof)", "Finding the hypotenuse and finding a missing leg", "Real-life problems and the distance between two points", "Using the converse to test for right, acute or obtuse triangles"],
+    howto: ["Squares — drag the corners and press 💧 Pour; try the triple buttons.", "See the proof — watch the four triangles slide; change a and b.", "Find a side — pick a situation and an unknown, then move the sliders.", "Practice — answer to 1 decimal place; use 💡 Hint or 📘 Show solution."],
+    controls: "Drag corners · sliders · type answers"
+  },
+  "com3Light_Lab.html": {
+    title: "Light Lab", genre: "Physics", emoji: "🔦", pick: 1, added: "2026-12-06",
+    desc: "Bounce lasers off mirrors, bend light with Snell's law, split white light and form images with lenses.",
+    about: "Light Lab is an animated optics bench. Aim a laser at flat mirrors to discover that the angle of incidence equals the angle of reflection, build a periscope and solve a mirror puzzle. Send light between air, water, glass and diamond to see refraction, Snell's law, the critical angle and total internal reflection, with moving wave dots that slow down in dense materials. Then deflect light with a prism that splits white light into a spectrum, a glass block, and convex and concave lenses that form real and virtual images.",
+    learn: ["The law of reflection: i = r, measured from the normal", "Refraction and Snell's law: n₁ sin θ₁ = n₂ sin θ₂", "Critical angle and total internal reflection", "Deviation and dispersion of light by a prism", "Images formed by convex and concave lenses"],
+    howto: ["Reflection — drag the laser, its yellow tip and the mirror ends; try the puzzle.", "Refraction — pick two materials and change the angle; swap them to see TIR.", "Deflection — choose a prism, block or lens; drag the torch or the object arrow.", "Practice — angles in degrees to 1 decimal place."],
+    controls: "Drag lasers, mirrors and objects · menus and sliders · type answers"
+  }
