@@ -39,6 +39,13 @@ window.TEAMSIN_GAMES = {
     controls: "Arrow keys / WASD · Swipe on mobile · Space to pause"
   },
 
+  "com1hoop-rush.html": {
+    title: "Hoop Rush", genre: "Sports", emoji: "🏀", pick: 2, added: "2026-12-05",
+    desc: "Shoot free throws at a hoop that keeps sliding up and down — 60 seconds on the clock!",
+    about: "Hoop Rush is a fast basketball shooting game. Drag back from the ball like a slingshot, aim your arc and release — but the hoop never stops moving up and down, so you have to time every shot. The ball bounces realistically off the rim and backboard, a clean swish scores extra, and three baskets in a row put you ON FIRE for double points. The hoop speeds up the more you score.",
+    howto: ["Drag back from the ball (like a slingshot) to aim — the further you pull, the harder the shot.", "Release to shoot. Time it with the moving hoop!", "Basket = 2 points, clean swish = 3 points.", "3 baskets in a row = ON FIRE: double points until you miss.", "Score as much as you can in 60 seconds."],
+    controls: "Drag and release · or ↑↓ aim, ←→ power, Space to shoot"
+  },
   "com1merge-2048.html": {
     title: "Merge 2048", genre: "Puzzle", emoji: "🔢", pick: 2, added: "2026-12-03",
     desc: "Slide the tiles, merge equal numbers and build your way to 2048.",
@@ -251,18 +258,10 @@ window.TEAMSIN_GAMES = {
   "com3Electric_Circuit.html": {
     title: "Circuit Bench", genre: "Physics", emoji: "🔌", pick: 5, added: "2026-12-03",
     desc: "Build circuits with batteries, bulbs and switches and watch the current flow.",
-    about: "Circuit Bench is a virtual electronics workbench. Connect batteries, bulbs, switches, resistors, fans, TVs and heaters, then watch current move through the circuit — shown as electron flow or conventional current. Add an ammeter in line or a voltmeter across a part to take real readings, and try the built-in examples to compare series and parallel circuits or see what a short circuit does.",
-    learn: ["What makes a complete (closed) circuit", "Series versus parallel circuits", "How switches, bulbs and resistors affect current", "Measuring current with an ammeter and voltage with a voltmeter", "Why short circuits are dangerous", "Electron flow compared with conventional current"],
-    howto: ["Drag parts from the toolbox onto the bench.", "Pull from a metal end to draw a wire, and drop it on another end to connect.", "Tap a switch to turn it on; tap any part to change, rotate or delete it.", "Open Examples… for series, parallel, meter and short-circuit setups.", "Scroll or pinch to zoom, and press Fit to recentre."],
-    controls: "Drag & tap · R rotate · Delete remove · Ctrl+Z undo · Scroll/pinch to zoom"
-  },
-  "com3Ohms_Law.html": {
-    title: "Ohm's Law Lab", genre: "Physics", emoji: "⚡", pick: 7, added: "2026-12-02",
-    desc: "Change voltage and resistance, watch the current respond and master V = I × R.",
-    about: "Ohm's Law Lab is a guided, interactive lesson on the relationship between voltage, current and resistance. Adjust a live circuit and watch the current change, record points to plot a current–voltage graph, compare electricity to water flowing in a pipe, use the formula triangle to rearrange V = I × R, then test yourself with practice questions that include hints and worked solutions.",
-    learn: ["Ohm's law: V = I × R", "How voltage and resistance change current", "Plotting and reading a current–voltage graph", "The water-pipe model of electricity", "Rearranging the formula to find V, I or R"],
-    howto: ["Start on the Circuit tab and move the sliders to change voltage and resistance.", "Open Graph and press Record point to collect evidence.", "Try the Water model and Formula triangle tabs to build intuition.", "Finish with Practice — use Hint or Show working if you get stuck."],
-    controls: "Tap tabs, sliders and buttons · Works on any screen"
+    about: "Circuit Bench is a virtual electronics workbench. Connect batteries, bulbs, switches and resistors, then watch how current moves through the circuit — shown as electron flow or conventional current. Try the built-in examples to compare series and parallel circuits and see why a bulb without a switch behaves differently.",
+    learn: ["What makes a complete (closed) circuit", "Series versus parallel circuits", "How switches, bulbs and resistors affect current", "Electron flow compared with conventional current"],
+    howto: ["Add parts and connect them to build a circuit.", "Turn on Show current to see it flow.", "Open Examples… for ready-made series and parallel circuits.", "Use Undo to step back, and Fit to recentre the bench."],
+    controls: "Click or tap to place and connect parts · Undo"
   },
   "com3Sum_Rain.html": {
     title: "Sum Rain", genre: "Math", emoji: "🧮", pick: 6, added: "2026-12-03",
@@ -271,46 +270,6 @@ window.TEAMSIN_GAMES = {
     learn: ["Quick addition and subtraction", "Times tables recall", "Mixed operations including division", "Mental math speed and accuracy"],
     howto: ["Choose a mode: Add & Subtract, Times Tables, or Mixed.", "Tap the bubble with the right answer, or press 1–4.", "Wrong pops and missed answers cost a life — you have three.", "The game speeds up as your level rises."],
     controls: "Tap a bubble or press 1–4 · Keys 1–3 choose a mode"
-  },
-  "com3Wave_Lab.html": {
-    title: "Wave Lab: Light & Sound", genre: "Physics", emoji: "🔊", pick: 8, added: "2026-12-04",
-    desc: "See and hear sound waves, explore the light spectrum and race a thunderclap against a lightning flash.",
-    about: "Wave Lab brings light and sound waves to life. Watch a speaker push air particles into compressions and rarefactions while a red particle shows that the air only vibrates in place, and play the real tone. Switch to light to explore the electromagnetic spectrum from radio to gamma rays, see the wave shorten as it enters water, glass or diamond, then time the thunder in a lightning storm to work out how far away it is.",
-    learn: ["Sound as a longitudinal wave (compressions and rarefactions)", "Light as a transverse electromagnetic wave", "The wave equation v = fλ", "How frequency and amplitude change pitch and loudness", "The electromagnetic spectrum", "Why light is so much faster than sound"],
-    howto: ["Sound tab: change the frequency and amplitude and press Play tone to hear it.", "Try Water, Steel and Vacuum to see how the medium changes the wave.", "Light tab: pick part of the spectrum and a block of material.", "Light vs Sound: press Strike! or try a Mystery storm and calculate the distance.", "Practice: solve wave questions with hints and worked answers."],
-    controls: "Tap tabs, sliders and buttons · Turn your sound on for the tone"
-  },
-  "com3Force_Lab.html": {
-    title: "Force Lab: F = ma", genre: "Physics", emoji: "🛒", pick: 9, added: "2026-12-04",
-    desc: "Push a cart with different forces, masses and friction and discover F = ma.",
-    about: "Force Lab is a virtual experiment on Newton's second law. Choose a pushing force, a mass and a friction level, then watch the cart race down a 30 metre track while force arrows show the push, the friction and the net force. A live velocity-time graph shows the acceleration as the slope, and every run is recorded in a results table so students can spot that doubling the force doubles the acceleration and doubling the mass halves it.",
-    learn: ["Newton's second law, F = ma", "Net (resultant) force", "How friction affects motion", "Reading acceleration from a velocity-time graph", "Rearranging F = ma to find force, mass or acceleration"],
-    howto: ["Set the force, mass and friction, then press Go.", "Change the force during a run — try setting it to zero.", "Compare runs in the graph and results table.", "Use the Formula tab triangle to find F, m or a.", "Practise with questions at three levels."],
-    controls: "Sliders and buttons · Works on any screen"
-  },
-  "com3Newtons_Laws.html": {
-    title: "Newton's Laws Lab", genre: "Physics", emoji: "🍎", pick: 10, added: "2026-12-04",
-    desc: "Slide pucks, crash-test seatbelts, push skaters apart and launch a rocket.",
-    about: "Newton's Laws Lab demonstrates all three laws of motion with hands-on simulations. Slide a puck on carpet, wood, ice and frictionless space to see inertia, and brake a car with and without a seatbelt. Race a light box against a heavy one with the same push, then push two skaters apart and fire a rocket engine to see equal and opposite action-reaction forces. A quiz checks understanding with explanations for every answer.",
-    learn: ["Newton's first law and inertia", "Why seatbelts are needed", "Newton's second law: same force, different mass", "Newton's third law: action and reaction pairs", "Balanced and unbalanced forces"],
-    howto: ["Open each law's tab and pick a scene.", "Change the settings and predict what will happen before you press the button.", "Read the force arrows and readouts.", "Finish with the quiz — every answer has an explanation."],
-    controls: "Tap tabs, sliders and buttons"
-  },
-  "com3Series_Circuit.html": {
-    title: "Series Circuit Lab", genre: "Physics", emoji: "🔋", pick: 11, added: "2026-12-04",
-    desc: "Build a series circuit and see the voltage drop and current in every resistor.",
-    about: "Series Circuit Lab is an animated circuit simulator and calculator. Choose the battery voltage and up to five resistors (or light bulbs), and the lab shows the total resistance, the current through every resistor and the voltage drop across each one — with an energy staircase chart, a results table and a full step-by-step worked solution. Click a resistor to break it and see the whole circuit stop.",
-    learn: ["Total resistance in series: R = R1 + R2 + …", "The same current flows through every resistor", "Voltage drop across each resistor: V = I × R", "Voltage drops add up to the battery voltage", "Power in each resistor"],
-    howto: ["Set the battery voltage and the number of resistors.", "Drag each resistor's slider, or press Random values.", "Read the table and the step-by-step working.", "Click a resistor in the diagram to break it.", "Practise with generated circuit questions."],
-    controls: "Sliders and buttons · Click a resistor to break it"
-  },
-  "com3Parallel_Circuit.html": {
-    title: "Parallel Circuit Lab", genre: "Physics", emoji: "🔀", pick: 12, added: "2026-12-04",
-    desc: "Build a parallel circuit and see the voltage and current in every branch.",
-    about: "Parallel Circuit Lab is an animated circuit simulator and calculator. Choose the battery voltage and up to five branches with resistors or light bulbs, and see the full voltage across every branch, the current through each one, the total current from the battery and the total resistance — with a current-split chart, a results table and a full step-by-step worked solution. Break a branch and watch the others keep working.",
-    learn: ["Every branch gets the full battery voltage", "Branch current: I = V ÷ R", "Total current is the sum of the branch currents", "Total resistance: 1/R = 1/R1 + 1/R2 + …", "Why house wiring is parallel"],
-    howto: ["Set the battery voltage and the number of branches.", "Drag each resistor's slider, or press Random values.", "Read the table, current-split chart and working.", "Click a resistor to break its branch.", "Practise with generated circuit questions."],
-    controls: "Sliders and buttons · Click a resistor to break it"
   }
 
 };
