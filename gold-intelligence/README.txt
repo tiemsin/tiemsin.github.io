@@ -1,0 +1,27 @@
+GOLD INTELLIGENCE AI — PWA PACKAGE
+
+INSTALL / DEPLOY
+1. Extract this ZIP.
+2. Upload the entire `gold-intelligence-pwa` folder contents to a folder named
+   `gold-intelligence` in the root of your existing GitHub Pages repository.
+   The resulting structure should be:
+      gold-intelligence/index.html
+      gold-intelligence/manifest.webmanifest
+      gold-intelligence/service-worker.js
+      gold-intelligence/icons/icon-192.png
+      gold-intelligence/icons/icon-512.png
+3. Commit and push to GitHub.
+4. Visit https://jlt67x.com/gold-intelligence/ in Chrome on your Mac.
+5. Use Chrome's menu → Cast, save and share → Install page as app
+   (wording may vary), then keep it in the Dock.
+
+NOTES
+- Serve over HTTPS (GitHub Pages provides HTTPS) for PWA installation and service workers.
+- The service worker caches the app shell only. Live prices, charts, economic news,
+  and external API data still require an internet connection.
+- Your Twelve Data API key is used by the browser-side app. This is convenient for
+  testing but exposes the key to anyone who can inspect the page. For public production
+  use, move market-data requests behind a secure backend and rotate any key that
+  has already been exposed.
+- This is an informational technical-analysis tool, not a validated trading system.
+  Do not treat its signals as guaranteed or as personalized financial advice.

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Gold Intelligence AI | XAUUSD</title>
+<style>
+:root{--bg:#080e19;--panel:#101a2b;--panel2:#142238;--line:#26364d;--muted:#93a4ba;--text:#edf3fb;--green:#24c78a;--red:#ff6575;--yellow:#f5c451;--blue:#6da8ff;--gold:#e7bd62}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#1a2b43 0,#080e19 48%);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:18px 22px 90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f5d88c,#a97925);display:grid;place-items:center;color:#101827;font-weight:900;font-size:20px}.brand h1{font-size:17px;margin:0;letter-spacing:.4px}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px}.headright{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:11px}.live-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px}
+nav{display:flex;gap:6px;overflow:auto;padding:5px;background:#0b1422;border:1px solid var(--line);border-radius:13px;margin-bottom:17px}nav button{border:0;background:transparent;color:var(--muted);padding:10px 15px;border-radius:9px;white-space:nowrap;font-size:12px}nav button.active{background:#20324c;color:#fff}
+.grid{display:grid;gap:13px}.topgrid{grid-template-columns:1.25fr 1fr 1fr 1fr}.card{background:linear-gradient(145deg,rgba(20,34,56,.97),rgba(13,23,39,.97));border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0;box-shadow:0 8px 30px #0002}.label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px}.price{font-size:30px;font-weight:750;letter-spacing:-1px;margin:5px 0}.sub{font-size:11px;color:var(--muted)}.up{color:var(--green)}.down{color:var(--red)}.yellow{color:var(--yellow)}.blue{color:var(--blue)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 2px 10px}.section-title h2{font-size:14px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+.main-grid{grid-template-columns:minmax(0,1.8fr) minmax(290px,.9fr);align-items:stretch}.chart-card{padding:12px}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 2px 10px}.chart-head h2{font-size:14px;margin:0}.timeframes{display:flex;gap:4px;flex-wrap:wrap}.timeframes button,.smallbtn{border:1px solid var(--line);background:#0d1726;color:var(--muted);border-radius:7px;padding:6px 9px;font-size:11px}.timeframes button.active{background:#29415f;color:#fff;border-color:#3e5b7d}
+#chart{height:410px;width:100%;border-radius:9px;overflow:hidden;background:#0b1422}.signal-card{display:flex;flex-direction:column;gap:12px}.signal-top{display:flex;align-items:center;justify-content:space-between}.signal{font-size:25px;font-weight:850;letter-spacing:.4px}.signal.wait{color:var(--yellow)}.signal.buy{color:var(--green)}.signal.sell{color:var(--red)}.score{width:57px;height:57px;border-radius:50%;border:4px solid #52627a;display:grid;place-items:center;font-weight:800;font-size:15px}.score small{font-size:8px;color:var(--muted);display:block;text-align:center}.reason{color:#c3cfdd;font-size:12px;background:#0b1524;border:1px solid var(--line);padding:11px;border-radius:10px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level{background:#0c1727;border:1px solid var(--line);padding:9px;border-radius:9px}.level b{display:block;font-size:14px;margin-top:3px}.level span{font-size:10px;color:var(--muted)}
+.lower-grid{grid-template-columns:1fr 1fr 1fr}.rows{display:grid;gap:9px}.rowitem{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding-bottom:8px;border-bottom:1px solid #223149}.rowitem:last-child{border:0;padding-bottom:0}.rowitem span:first-child{color:var(--muted)}
+.tag{font-size:10px;border-radius:6px;padding:3px 7px;background:#25364d;color:#c8d7e9}.tag.high{background:#4a202b;color:#ff9aa5}.tag.med{background:#4a3a1c;color:#f6d17b}
+.bar{height:7px;background:#26364d;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d6a84e,#24c78a);border-radius:99px}
+.note{font-size:11px;color:var(--muted);line-height:1.55}.btn{background:#d9b45e;color:#111827;border:0;border-radius:9px;padding:10px 13px;font-weight:750;font-size:12px}.btn.secondary{background:#1c2d45;color:#dce8f7;border:1px solid var(--line)}.controls{display:flex;gap:8px;flex-wrap:wrap}.field{display:grid;gap:5px}.field label{font-size:10px;color:var(--muted)}.field input,.field select{width:100%;background:#0a1422;border:1px solid var(--line);border-radius:8px;padding:9px;color:var(--text);min-width:0}
+.page{display:none}.page.active{display:block}.calendar-frame{height:520px;width:100%;border:0;background:#0b1422;border-radius:10px}.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+footer{text-align:center;color:#71839b;font-size:11px;padding:22px 0 4px;letter-spacing:.5px}footer strong{color:#d5b66e;letter-spacing:1.4px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.modalbox{width:min(520px,100%);background:#101b2d;border:1px solid var(--line);border-radius:16px;padding:19px;max-height:90vh;overflow:auto}.modalbox h3{margin:0 0 7px}.modalbox .field{margin:12px 0}.close{float:right;background:transparent;color:var(--muted);border:0;font-size:20px}
+.warning{border:1px solid #6a5125;background:#2b2416;color:#f3d38b;border-radius:10px;padding:10px;font-size:11px;line-height:1.5}
+@media(max-width:900px){.topgrid{grid-template-columns:1fr 1fr}.main-grid{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.app{padding:12px 11px calc(80px + env(safe-area-inset-bottom))}.brand h1{font-size:14px}.brand p{font-size:10px}.logo{width:36px;height:36px}.headright .pill:first-child{display:none}header{margin-bottom:13px}.topgrid{gap:8px}.card{padding:12px;border-radius:12px}.price{font-size:23px}.label{font-size:9px}.sub{font-size:10px}.main-grid{gap:9px}.chart-card{padding:9px}#chart{height:330px}.chart-head{align-items:flex-start;flex-direction:column}.timeframes{width:100%}.timeframes button{flex:1;padding:7px 4px}.lower-grid{grid-template-columns:1fr}.section-title{margin-top:15px}.signal{font-size:22px}.levels{gap:6px}.level{padding:8px}.calendar-frame{height:600px}nav{position:sticky;top:0;z-index:5}nav button{padding:9px 11px}}
+</style>
+
+  <meta name="theme-color" content="#0b1220">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gold Intelligence">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">Au</div><div><h1>GOLD INTELLIGENCE AI</h1><p>XAUUSD · SCALPING & DAY TRADING</p></div></div>
+ <div class="headright"><span class="pill"><i class="live-dot"></i>Chart provider</span><button class="smallbtn" onclick="openSettings()">⚙ Settings</button></div>
+</header>
+<nav>
+ <button class="active" data-page="dashboard">Dashboard</button><button data-page="chartpage">Live Chart</button><button data-page="signals">AI Signals</button><button data-page="news">Economic News</button><button data-page="performance">Performance</button>
+</nav>
+
+<section id="dashboard" class="page active">
+ <div class="grid topgrid">
+  <div class="card"><div class="label">XAUUSD · chart reference</div><div class="price" id="price">—</div><div class="sub" id="priceStatus">Live price is shown by the chart provider below</div></div>
+  <div class="card"><div class="label">Market bias</div><div class="price yellow" id="bias">WAIT</div><div class="sub" id="biasSub">Connect a data feed for analysis</div></div>
+  <div class="card"><div class="label">Volatility</div><div class="price" id="volatility">—</div><div class="sub">ATR-based when data is connected</div></div>
+  <div class="card"><div class="label">Trading session</div><div class="price" style="font-size:20px" id="session">—</div><div class="sub" id="clock">Local time</div></div>
+ </div>
+ <div class="section-title"><h2>Market overview</h2><span>Refresh data after configuring a provider</span></div>
+ <div class="grid main-grid">
+  <div class="card chart-card"><div class="chart-head"><h2>XAUUSD · Interactive chart</h2><div class="timeframes"><button class="active" data-tf="5">5m</button><button data-tf="15">15m</button><button data-tf="30">30m</button><button data-tf="60">1h</button><button data-tf="240">4h</button><button data-tf="D">1D</button></div></div><div id="chart"></div><p class="note">Chart supplied by TradingView. Broker quotes may differ slightly. This embedded chart does not share its underlying candles with the signal engine.</p></div>
+  <div class="card signal-card">
+   <div class="signal-top"><div><div class="label">Current AI assessment</div><div class="signal wait" id="signal">WAIT</div></div><div class="score" id="score">—<small>SCORE</small></div></div>
+   <div class="reason" id="reason">No signal is issued until a market-data API is configured and sufficient candles are available. This prevents fabricated trade recommendations.</div>
+   <div class="levels">
+    <div class="level"><span>ENTRY ZONE</span><b id="entry">—</b></div><div class="level"><span>STOP LOSS</span><b id="stop">—</b></div>
+    <div class="level"><span>TAKE PROFIT 1</span><b id="tp1">—</b></div><div class="level"><span>TAKE PROFIT 2</span><b id="tp2">—</b></div>
+   </div>
+   <div class="rowitem"><span>Risk / Reward</span><b id="rr">—</b></div>
+   <div class="rowitem"><span>Data status</span><b id="dataStatus" class="yellow">Not connected</b></div>
+   <button class="btn secondary" onclick="openSettings()">Connect market data</button>
+  </div>
+ </div>
+ <div class="section-title"><h2>Key levels & conditions</h2><span>Calculated from connected candle data</span></div>
+ <div class="grid lower-grid">
+  <div class="card"><div class="label">Support & resistance</div><div class="rows" style="margin-top:12px"><div class="rowitem"><span>Resistance</span><b id="resistance">—</b></div><div class="rowitem"><span>Support</span><b id="support">—</b></div><div class="rowitem"><span>Previous day high</span><b id="pdh">—</b></div><div class="rowitem"><span>Previous day low</span><b id="pdl">—</b></div></div></div>
+  <div class="card"><div class="label">Analysis checklist</div><div class="rows" style="margin-top:12px"><div class="rowitem"><span>Trend alignment</span><b id="trendCheck">Pending</b></div><div class="rowitem"><span>Momentum</span><b id="momentumCheck">Pending</b></div><div class="rowitem"><span>Volatility</span><b id="atrCheck">Pending</b></div><div class="rowitem"><span>News risk</span><b class="yellow">Check calendar</b></div></div></div>
+  <div class="card"><div class="label">Setup quality score</div><div class="price" id="scoreLarge">—</div><div class="sub">Quality score, not a probability of winning</div><div class="bar"><i id="scoreBar"></i></div><p class="note">A score cannot guarantee an outcome. Avoid trading if the setup is invalidated or market data is stale.</p></div>
+ </div>
+</section>
+
+<section id="chartpage" class="page">
+ <div class="section-title"><h2>Live XAUUSD chart</h2><span>Change timeframe above the chart</span></div>
+ <div class="card chart-card"><div class="chart-head"><h2>Gold / US Dollar</h2><div class="timeframes"><button class="active" data-tf="5">5m</button><button data-tf="15">15m</button><button data-tf="30">30m</button><button data-tf="60">1h</button><button data-tf="240">4h</button><button data-tf="D">1D</button></div></div><div id="chart2" style="height:520px"></div><p class="note">For execution, verify the symbol and quote with your own broker. TradingView chart data may be delayed or sourced from a different venue.</p></div>
+</section>
+
+<section id="signals" class="page">
+ <div class="section-title"><h2>AI signal center</h2><span>Only calculated signals from connected data</span></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <div class="card"><div class="label">Signal</div><div class="signal wait" id="signal2">WAIT</div><p class="note" id="signalExplain">Connect a supported market-data feed to calculate a signal.</p></div>
+  <div class="card"><div class="label">Entry / invalidation</div><div class="rows" style="margin-top:12px"><div class="rowitem"><span>Entry</span><b id="entry2">—</b></div><div class="rowitem"><span>Stop loss</span><b id="stop2">—</b></div></div></div>
+  <div class="card"><div class="label">Profit targets</div><div class="rows" style="margin-top:12px"><div class="rowitem"><span>TP1</span><b id="tp12">—</b></div><div class="rowitem"><span>TP2</span><b id="tp22">—</b></div><div class="rowitem"><span>Risk / Reward</span><b id="rr2">—</b></div></div></div>
+ </div>
+ <div class="card" style="margin-top:13px"><div class="label">How the signal is evaluated</div><p class="note">This initial version uses a transparent technical checklist: EMA trend, RSI momentum, ATR volatility and recent swing levels. It does not yet claim to detect institutional order flow, true order blocks, liquidity intent, or profitable setups. Those require additional tested rules and suitable data.</p></div>
+</section>
+
+<section id="news" class="page">
+ <div class="section-title"><h2>Economic calendar</h2><span>TradingView calendar widget</span></div>
+ <div class="card"><div class="warning">Economic releases can cause rapid spreads, slippage and sharp gold-price moves. Check the event time and impact with your broker before trading. The calendar is an external widget and its availability depends on the provider.</div><div style="margin-top:12px" id="calendar"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://www.tradingview.com/external-embedding/embed-widget-events.js" async>{"colorTheme":"dark","isTransparent":true,"width":"100%","height":"500","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us","displayMode":"regular"}</script></div></div></div>
+</section>
+
+<section id="performance" class="page">
+ <div class="section-title"><h2>Signal performance journal</h2><span>Record paper-traded outcomes manually</span></div>
+ <div class="grid topgrid">
+  <div class="card"><div class="label">Recorded signals</div><div class="price" id="totalTrades">0</div></div><div class="card"><div class="label">Wins</div><div class="price up" id="wins">0</div></div><div class="card"><div class="label">Losses</div><div class="price down" id="losses">0</div></div><div class="card"><div class="label">Win rate</div><div class="price" id="winrate">—</div></div>
+ </div>
+ <div class="card" style="margin-top:13px"><h3 style="font-size:13px;margin:0 0 12px">Add a paper-trade result</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px"><div class="field"><label>Direction</label><select id="tradeDirection"><option>BUY</option><option>SELL</option></select></div><div class="field"><label>Outcome</label><select id="tradeOutcome"><option>Win</option><option>Loss</option><option>Break-even</option></select></div><div class="field"><label>R multiple</label><input id="tradeR" type="number" step=".1" value="1.5"></div><div class="field"><label>Note</label><input id="tradeNote" placeholder="Setup / session"></div></div><button class="btn" style="margin-top:12px" onclick="addTrade()">Save result</button><div id="tradeList" class="rows" style="margin-top:16px"></div><p class="note">This journal is stored in this browser only. It does not connect to your broker or verify executed trades.</p></div>
+</section>
+
+<footer>Built with care · Developer <strong>JLT67X</strong></footer>
+</div>
+
+<div class="modal" id="settingsModal"><div class="modalbox"><button class="close" onclick="closeSettings()">×</button><h3>Market data settings</h3><p class="note">Connect Twelve Data to calculate basic indicators from real candles. A Twelve Data API key is required. For a public production app, move this key to a secure backend; a key entered here is visible in your browser.</p>
+ <div class="field"><label>Twelve Data API key</label><input id="apiKey" type="password" placeholder="Paste your API key"></div>
+ <div class="field"><label>Symbol</label><input id="symbol" value="XAU/USD"></div>
+ <div class="field"><label>Interval for signal engine</label><select id="interval"><option value="5min">5 minutes</option><option value="15min">15 minutes</option><option value="1h">1 hour</option><option value="4h">4 hours</option></select></div>
+ <div class="warning">API plan limitations, symbol availability, request limits, and data delays vary. If XAU/USD is not supported by your account, use a provider that supplies your broker's XAUUSD feed. The chart and analysis feed may not match exactly.</div>
+ <div class="controls" style="margin-top:14px"><button class="btn" onclick="saveSettings()">Save & analyze</button><button class="btn secondary" onclick="clearSettings()">Disconnect</button></div>
+ <p id="settingsMsg" class="note"></p></div></div>
+
+<script>
+const chartConfig = (container, interval="5") => {
+ const old=container.querySelector("iframe"); if(old) old.remove();
+ const wrap=document.createElement("div");wrap.className="tradingview-widget-container";wrap.style.height="100%";
+ const inner=document.createElement("div");inner.className="tradingview-widget-container__widget";inner.style.height="100%";
+ const script=document.createElement("script");script.type="text/javascript";script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";script.async=true;
+ script.text=JSON.stringify({autosize:true,symbol:"OANDA:XAUUSD",interval,timezone:"America/Chicago",theme:"dark",style:"1",locale:"en",allow_symbol_change:true,calendar:false,support_host:"https://www.tradingview.com",hide_side_toolbar:false,withdateranges:true,details:false,hotlist:false,studies:["STD;EMA","STD;RSI"]});
+ wrap.append(inner,script);container.append(wrap);
+};
+chartConfig(document.getElementById("chart"));chartConfig(document.getElementById("chart2"));
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(b.dataset.page).classList.add("active");}));
+document.querySelectorAll("[data-tf]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tf]").forEach(x=>x.classList.remove("active"));document.querySelectorAll('[data-tf="'+b.dataset.tf+'"]').forEach(x=>x.classList.add("active"));const c1=document.getElementById("chart"),c2=document.getElementById("chart2");if(c1)chartConfig(c1,b.dataset.tf);if(c2)chartConfig(c2,b.dataset.tf);}));
+function updateClock(){const d=new Date();document.getElementById("clock").textContent=d.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"});const h=d.getHours();document.getElementById("session").textContent=h>=1&&h<8?"Asian":h>=8&&h<13?"London":h>=13&&h<17?"London / New York":h>=17&&h<22?"New York":"Quiet hours";}
+updateClock();setInterval(updateClock,30000);
+function openSettings(){document.getElementById("settingsModal").classList.add("show");document.getElementById("apiKey").value=sessionStorage.getItem("tdkey")||"";document.getElementById("symbol").value=localStorage.getItem("tdsymbol")||"XAU/USD";document.getElementById("interval").value=localStorage.getItem("tdinterval")||"5min";}
+function closeSettings(){document.getElementById("settingsModal").classList.remove("show")}
+function clearSettings(){sessionStorage.removeItem("tdkey");localStorage.removeItem("tdsymbol");document.getElementById("settingsMsg").textContent="Market data disconnected. Signal set to WAIT.";resetAnalysis();}
+function saveSettings(){const k=document.getElementById("apiKey").value.trim();if(!k){document.getElementById("settingsMsg").textContent="Enter an API key first.";return}sessionStorage.setItem("tdkey",k);localStorage.setItem("tdsymbol",document.getElementById("symbol").value.trim());localStorage.setItem("tdinterval",document.getElementById("interval").value);document.getElementById("settingsMsg").textContent="Settings saved for this browser session. Requesting candles…";loadAnalysis();}
+function resetAnalysis(){["entry","stop","tp1","tp2","rr","entry2","stop2","tp12","tp22","rr2","resistance","support","pdh","pdl"].forEach(id=>document.getElementById(id).textContent="—");document.getElementById("signal").textContent="WAIT";document.getElementById("signal2").textContent="WAIT";document.getElementById("dataStatus").textContent="Not connected";document.getElementById("reason").textContent="No market data connected. No trade recommendation is available."}
+function ema(values,period){let k=2/(period+1),out=[];values.forEach((v,i)=>out.push(i===0?v:v*k+out[i-1]*(1-k)));return out}
+function rsi(values,p=14){let gains=0,loss=0;for(let i=1;i<=p;i++){let d=values[i]-values[i-1];if(d>0)gains+=d;else loss-=d}let avgG=gains/p,avgL=loss/p;for(let i=p+1;i<values.length;i++){let d=values[i]-values[i-1];avgG=(avgG*(p-1)+Math.max(d,0))/p;avgL=(avgL*(p-1)+Math.max(-d,0))/p}return avgL===0?100:100-100/(1+avgG/avgL)}
+async function loadAnalysis(){const key=sessionStorage.getItem("tdkey"),symbol=localStorage.getItem("tdsymbol")||"XAU/USD",interval=localStorage.getItem("tdinterval")||"5min";if(!key)return;try{document.getElementById("dataStatus").textContent="Fetching…";const url=`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(symbol)}&interval=${interval}&outputsize=120&apikey=${encodeURIComponent(key)}`;const res=await fetch(url);const json=await res.json();if(!res.ok||json.status==="error"||!json.values)throw new Error(json.message||"No candle data returned. Check symbol, API plan and key.");const candles=json.values.slice().reverse().map(x=>({o:+x.open,h:+x.high,l:+x.low,c:+x.close,t:x.datetime}));if(candles.length<60)throw new Error("At least 60 candles are needed for this analysis.");analyze(candles);document.getElementById("dataStatus").textContent="Connected · "+new Date().toLocaleTimeString();document.getElementById("dataStatus").className="up";document.getElementById("priceStatus").textContent="Analysis feed: "+symbol+" · "+interval+" candles";}catch(e){document.getElementById("dataStatus").textContent="Feed error";document.getElementById("dataStatus").className="down";document.getElementById("settingsMsg").textContent=e.message;document.getElementById("reason").textContent="Analysis unavailable: "+e.message;}}
+function fmt(n){return Number.isFinite(n)?n.toFixed(2):"—"}
+function analyze(a){const c=a.map(x=>x.c),last=a[a.length-1],e20=ema(c,20),e50=ema(c,50),r=rsi(c),trs=a.slice(1).map((x,i)=>Math.max(x.h-x.l,Math.abs(x.h-a[i].c),Math.abs(x.l-a[i].c))),atr=trs.slice(-14).reduce((s,x)=>s+x,0)/Math.min(14,trs.length),hi=Math.max(...a.slice(-30).map(x=>x.h)),lo=Math.min(...a.slice(-30).map(x=>x.l));let bull=e20.at(-1)>e50.at(-1)&&last.c>e20.at(-1),bear=e20.at(-1)<e50.at(-1)&&last.c<e20.at(-1),momBull=r>50&&r<70,momBear=r<50&&r>30;let direction=bull&&momBull?"BUY":bear&&momBear?"SELL":"WAIT",score=direction==="WAIT"?Math.min(64,Math.round(45+Math.abs(r-50)*.5)):Math.min(88,Math.round(68+(Math.abs(r-50)*.45)+(Math.abs(e20.at(-1)-e50.at(-1))/Math.max(atr,.0001))*3));if(score<70)direction="WAIT";const entry=last.c,dist=Math.max(atr*1.5,Math.abs(hi-lo)*.08),stop=direction==="BUY"?entry-dist:direction==="SELL"?entry+dist:null,tp1=direction==="BUY"?entry+dist*1.5:direction==="SELL"?entry-dist*1.5:null,tp2=direction==="BUY"?entry+dist*2.5:direction==="SELL"?entry-dist*2.5:null;document.getElementById("price").textContent=fmt(last.c);document.getElementById("bias").textContent=bull?"BULLISH":bear?"BEARISH":"MIXED";document.getElementById("bias").className="price "+(bull?"up":bear?"down":"yellow");document.getElementById("biasSub").textContent="EMA20 / EMA50 on "+localStorage.getItem("tdinterval");document.getElementById("volatility").textContent=fmt(atr);document.getElementById("signal").textContent=direction;document.getElementById("signal").className="signal "+direction.toLowerCase();document.getElementById("signal2").textContent=direction;document.getElementById("signal2").className="signal "+direction.toLowerCase();document.getElementById("score").innerHTML=score+'<small>SCORE</small>';document.getElementById("scoreLarge").textContent=score+"/100";document.getElementById("scoreBar").style.width=score+"%";document.getElementById("entry").textContent=direction==="WAIT"?"—":fmt(entry);document.getElementById("stop").textContent=stop?fmt(stop):"—";document.getElementById("tp1").textContent=tp1?fmt(tp1):"—";document.getElementById("tp2").textContent=tp2?fmt(tp2):"—";document.getElementById("rr").textContent=direction==="WAIT"?"—":"1:1.5 / 1:2.5";["entry2","entry"].forEach(id=>document.getElementById(id).textContent=direction==="WAIT"?"—":fmt(entry));["stop2","stop"].forEach(id=>document.getElementById(id).textContent=stop?fmt(stop):"—");["tp12","tp1"].forEach(id=>document.getElementById(id).textContent=tp1?fmt(tp1):"—");["tp22","tp2"].forEach(id=>document.getElementById(id).textContent=tp2?fmt(tp2):"—");["rr2","rr"].forEach(id=>document.getElementById(id).textContent=direction==="WAIT"?"—":"1:1.5 / 1:2.5");document.getElementById("resistance").textContent=fmt(hi);document.getElementById("support").textContent=fmt(lo);document.getElementById("trendCheck").textContent=bull?"Bullish":bear?"Bearish":"Mixed";document.getElementById("momentumCheck").textContent="RSI "+fmt(r);document.getElementById("atrCheck").textContent="ATR "+fmt(atr);let why=direction==="WAIT"?"Trend and momentum do not currently align strongly enough. Wait for a clearer setup.":`${direction} bias: EMA20/EMA50 trend and RSI (${fmt(r)}) are aligned on the selected interval. ATR-based illustrative stop distance is used.`;document.getElementById("reason").textContent=why+" This is a basic indicator screen, not a validated strategy; confirm higher timeframes, spread, news and structure manually.";document.getElementById("signalExplain").textContent=why;}
+let trades=JSON.parse(localStorage.getItem("jltTrades")||"[]");function renderTrades(){let w=trades.filter(t=>t.outcome==="Win").length,l=trades.filter(t=>t.outcome==="Loss").length;document.getElementById("totalTrades").textContent=trades.length;document.getElementById("wins").textContent=w;document.getElementById("losses").textContent=l;document.getElementById("winrate").textContent=w+l?Math.round(w/(w+l)*100)+"%":"—";document.getElementById("tradeList").innerHTML=trades.slice().reverse().map(t=>`<div class="rowitem"><span>${t.date} · ${t.direction} · ${t.note||"Paper trade"}</span><b class="${t.outcome==="Win"?"up":t.outcome==="Loss"?"down":""}">${t.outcome} (${t.r}R)</b></div>`).join("")||'<div class="empty">No paper-trade results recorded yet.</div>'}
+function addTrade(){trades.push({direction:document.getElementById("tradeDirection").value,outcome:document.getElementById("tradeOutcome").value,r:document.getElementById("tradeR").value,date:new Date().toLocaleDateString(),note:document.getElementById("tradeNote").value});localStorage.setItem("jltTrades",JSON.stringify(trades));renderTrades()}renderTrades();
+</script>
+
+<script>
+  // Register the app-shell service worker for installability and offline shell access.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js").catch((err) => {
+        console.warn("Service worker registration failed:", err);
+      });
+    });
+  }
+</script>
+
+</body></html>
