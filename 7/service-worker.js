@@ -1,4 +1,4 @@
-const CACHE_NAME = "gold-intelligence-shell-v1";
+const CACHE_NAME = "gold-intelligence-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",

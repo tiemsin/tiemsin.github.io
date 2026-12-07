@@ -92,7 +92,9 @@ footer{text-align:center;color:#71839b;font-size:11px;padding:22px 0 4px;letter-
 
 <section id="news" class="page">
  <div class="section-title"><h2>Economic calendar</h2><span>TradingView calendar widget</span></div>
- <div class="card"><div class="warning">Economic releases can cause rapid spreads, slippage and sharp gold-price moves. Check the event time and impact with your broker before trading. The calendar is an external widget and its availability depends on the provider.</div><div style="margin-top:12px" id="calendar"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://www.tradingview.com/external-embedding/embed-widget-events.js" async>{"colorTheme":"dark","isTransparent":true,"width":"100%","height":"500","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us","displayMode":"regular"}</script></div></div></div>
+ <div class="card"><div class="warning">Economic releases can cause rapid spreads, slippage and sharp gold-price moves. Check the event time and impact with your broker before trading. The calendar is an external widget and its availability depends on the provider.</div><div style="margin-top:12px" id="calendar">
+   <div class="empty" id="calendarStatus">Open this tab while connected to the internet to load the economic calendar.</div>
+ </div></div>
 </section>
 
 <section id="performance" class="page">
@@ -124,7 +126,22 @@ const chartConfig = (container, interval="5") => {
  wrap.append(inner,script);container.append(wrap);
 };
 chartConfig(document.getElementById("chart"));chartConfig(document.getElementById("chart2"));
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(b.dataset.page).classList.add("active");}));
+let calendarLoaded=false;
+function loadEconomicCalendar(){
+ if(calendarLoaded)return;
+ const host=document.getElementById("calendar");
+ if(!host)return;
+ calendarLoaded=true;
+ host.innerHTML='<div class="tradingview-widget-container" style="width:100%"><div class="tradingview-widget-container__widget"></div><div class="empty" id="calendarFallback">Loading TradingView economic calendar… If it does not appear, check your internet connection, browser content blockers, or TradingView availability.</div></div>';
+ const script=document.createElement("script");
+ script.type="text/javascript";
+ script.src="https://www.tradingview.com/external-embedding/embed-widget-events.js";
+ script.async=true;
+ script.text=JSON.stringify({"colorTheme":"dark","isTransparent":true,"width":"100%","height":"500","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us","displayMode":"regular"});
+ script.onerror=()=>{const fallback=document.getElementById("calendarFallback");if(fallback)fallback.textContent="The TradingView calendar could not be loaded. Check your connection or try opening TradingView's economic calendar in a new tab."};
+ host.querySelector(".tradingview-widget-container").appendChild(script);
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(b.dataset.page).classList.add("active");if(b.dataset.page==="news")loadEconomicCalendar();}));
 document.querySelectorAll("[data-tf]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tf]").forEach(x=>x.classList.remove("active"));document.querySelectorAll('[data-tf="'+b.dataset.tf+'"]').forEach(x=>x.classList.add("active"));const c1=document.getElementById("chart"),c2=document.getElementById("chart2");if(c1)chartConfig(c1,b.dataset.tf);if(c2)chartConfig(c2,b.dataset.tf);}));
 function updateClock(){const d=new Date();document.getElementById("clock").textContent=d.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"});const h=d.getHours();document.getElementById("session").textContent=h>=1&&h<8?"Asian":h>=8&&h<13?"London":h>=13&&h<17?"London / New York":h>=17&&h<22?"New York":"Quiet hours";}
 updateClock();setInterval(updateClock,30000);

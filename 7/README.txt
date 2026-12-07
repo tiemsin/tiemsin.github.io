@@ -25,3 +25,4 @@ NOTES
   has already been exposed.
 - This is an informational technical-analysis tool, not a validated trading system.
   Do not treat its signals as guaranteed or as personalized financial advice.
+\n\nCALENDAR NOTE\nThe economic calendar is provided by TradingView, not Twelve Data. The Twelve Data API key is used only for market candle data and technical analysis. The calendar now loads when you open the Economic News tab. An internet connection is required.\n
