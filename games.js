@@ -302,5 +302,13 @@ window.TEAMSIN_GAMES = {
     learn: ["The law of reflection: i = r, measured from the normal", "Refraction and Snell's law: n₁ sin θ₁ = n₂ sin θ₂", "Critical angle and total internal reflection", "Deviation and dispersion of light by a prism", "Images formed by convex and concave lenses"],
     howto: ["Reflection — drag the laser, its yellow tip and the mirror ends; try the puzzle.", "Refraction — pick two materials and change the angle; swap them to see TIR.", "Deflection — choose a prism, block or lens; drag the torch or the object arrow.", "Practice — angles in degrees to 1 decimal place."],
     controls: "Drag lasers, mirrors and objects · menus and sliders · type answers"
+  },
+  "com3Super_Calculator.html": {
+    title: "Super Calculator", genre: "Math", emoji: "🧮", pick: 1, added: "2026-12-08",
+    desc: "Scientific calculator plus step-by-step geometry, physics, electrical and business calculators with formulas and explanations.",
+    about: "Super Calculator combines a full scientific calculator with more than 60 formula calculators, each showing the formula, a step-by-step worked solution and a plain-English explanation. Find the center (h, k) and radius of a circle, the hypotenuse, areas of 2D shapes and the surface area and volume of 3D solids. Solve physics problems such as F = ma, kinetic and potential energy, circular motion and projectiles. Work out Ohm's law, power, series and parallel resistors, cable voltage drop and battery current drain, and handle business maths such as percentages, profit margin, markup, discounts, interest and break-even.",
+    learn: ["Using a scientific calculator: trig, logs, powers, roots and factorials", "Circle center (h, k), Pythagoras, area, surface area and volume", "Newton's laws, energy, circular and projectile motion", "Ohm's law, power, series/parallel circuits and voltage drop", "Percentages, profit, margin, markup and interest"],
+    howto: ["Pick a tab: Scientific, Geometry, Physics, Electrical or Business.", "Choose a calculator, then the version you need (for example Find voltage).", "Type your numbers — the answer, formula and steps update instantly.", "Scientific mode works with your keyboard too: Enter = equals, Esc = clear."],
+    controls: "Tap the keys or type · choose a calculator · enter numbers"
   }
 };
