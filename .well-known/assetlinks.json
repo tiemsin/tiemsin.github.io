@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jlt67.wordsprig",
+      "sha256_cert_fingerprints": [
+        "A8:0F:78:9E:F4:D8:09:07:68:4D:3F:4B:7E:85:BE:92:79:3F:99:EA:29:1B:AF:23:34:BA:10:7A:E3:8A:11:D1",
+        "B4:C0:D5:10:36:D0:F9:CC:C0:2C:93:9F:86:50:B9:2F:0A:64:71:90:92:B9:CB:6C:C9:0D:71:09:1F:CA:5F:66",
+        "37:A0:5D:FE:61:12:C7:43:FB:2E:40:F0:90:D1:86:FE:24:FC:C6:7E:9B:E5:CD:D5:76:70:A6:0B:F6:EE:40:59"
+      ]
+    }
+  }
+]
