@@ -1,8 +1,0 @@
-  "com3ACDC_Lab.html": {
-    title: "AC→DC Converter Lab", genre: "Physics", emoji: "🔌", pick: 2, added: "2026-12-12",
-    desc: "Build a power supply that turns 120 VAC into 5 VDC: place a bridge rectifier and filter capacitor and watch the waveforms live.",
-    about: "AC→DC Converter Lab lets you build a real power supply on a virtual circuit bench. A step-down transformer turns 120 V mains into 4.8 V AC; you drag in four diodes to make a bridge rectifier and a filter capacitor to smooth the output. Animated current flow shows which diodes conduct on each half-cycle, a live oscilloscope shows the AC input, the pulsating DC and the filtered output, and the meters report the average voltage and ripple as you try different capacitor sizes.",
-    learn: ["What a transformer does: stepping 120 V AC down to a lower voltage", "How diodes in a bridge rectifier turn AC into DC", "Half-wave versus full-wave rectification", "How a filter capacitor smooths DC and reduces ripple", "Reading AC and DC waveforms on an oscilloscope"],
-    howto: ["Drag a diode onto a dashed slot, or click a part and then a slot.", "Place D1 + D4, then D2 + D3, then add the filter capacitor.", "Click a placed diode to reverse it; double-click any part to remove it.", "Change the capacitor size and use Slow motion to watch the ripple."],
-    controls: "Drag or click parts · click to flip · slider for slow motion"
-  }
